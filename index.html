@@ -981,6 +981,173 @@
   .perm-app-row .pa-name{ flex:1; min-width:0; font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .perm-app-row select{ width:auto; min-width:118px; padding:6px 10px; font-size:12.5px; }
   .perm-quick{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--text-faint); }
+
+  .pub-opt{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);cursor:pointer}
+  .pub-opt b{font-size:14.5px}.pub-opt span{font-size:12.5px;color:var(--text-dim)}
+  .pub-opt.on{border-color:var(--red);background:var(--red-dim)}
+  #pubBody{display:flex;flex-direction:column;gap:10px}
+  .shot-prev{display:flex;gap:8px;flex-wrap:wrap}.shot-prev img{height:70px;border-radius:6px;border:1px solid var(--border)}
+  .dev-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-soft)}
+  .dev-row:last-child{border-bottom:none}
+  .dev-av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--surface-3);display:grid;place-items:center;flex:none;font-weight:700}
+  .dev-st{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:12px;border:1px solid var(--border)}
+  .dev-st.approved{color:var(--green);border-color:rgba(95,184,122,.4)}.dev-st.pending{color:var(--amber);border-color:rgba(224,165,63,.4)}.dev-st.rejected{color:#ff8a7a;border-color:var(--red-dim)}
+
+  /* ---------- Kimlik çipi (üst çubuk) ---------- */
+  .user-chip{ display:flex; align-items:center; gap:9px; background:none; border:1px solid transparent; border-radius:8px; padding:4px 11px 4px 5px; color:var(--text); text-align:left; transition:.12s; }
+  .user-chip:hover{ background:var(--surface); border-color:var(--border-soft); }
+  .id-av{ width:32px; height:32px; border-radius:50%; object-fit:cover; background:var(--red); display:grid; place-items:center; font-weight:700; font-size:13px; flex:none; color:#fff; }
+  .id-text{ display:flex; flex-direction:column; min-width:0; line-height:1.3; }
+  .id-acc{ font-size:13px; font-weight:700; max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .id-acc em{ font-style:normal; font-size:9.5px; font-weight:600; color:var(--red-2); border:1px solid var(--red-dim); border-radius:8px; padding:0 5px; margin-left:6px; text-transform:uppercase; letter-spacing:.4px; }
+  .id-dev{ font-size:11.5px; color:var(--text-dim); display:flex; align-items:center; gap:4px; max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .id-dev svg{ flex:none; color:var(--red-2); }
+
+  /* ---------- Görsel seçiciler (Choose file yerine) ---------- */
+  .file-hidden{ position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .pick-row{ display:flex; align-items:center; gap:14px; }
+  .pick-icon{ width:72px; height:72px; border-radius:16px; background:var(--surface-3) center/cover; border:1px dashed var(--border); display:grid; place-items:center; font-size:26px; color:var(--text-faint); flex:none; }
+  .pick-icon.has{ border-style:solid; }
+  .pick-av{ width:84px; height:84px; border-radius:50%; background:var(--surface-3) center/cover; border:2px solid var(--border); display:grid; place-items:center; font-size:30px; font-weight:700; flex:none; object-fit:cover; }
+  .shot-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:10px; }
+  .shot-grid.drag{ outline:2px dashed var(--red); outline-offset:6px; border-radius:8px; }
+  .shot-tile{ position:relative; aspect-ratio:9/14; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:var(--surface-3); }
+  .shot-tile img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .shot-bar{ position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; gap:4px; padding:5px; background:linear-gradient(transparent,rgba(0,0,0,.8)); }
+  .shot-bar button{ background:rgba(20,20,21,.85); border:1px solid var(--border); color:#fff; border-radius:6px; width:28px; height:26px; font-size:13px; line-height:1; }
+  .shot-bar button:hover:not([disabled]){ background:var(--red); border-color:var(--red); }
+  .shot-bar button[disabled]{ opacity:.3; cursor:default; }
+  .shot-cover{ position:absolute; top:6px; left:6px; font-size:10px; font-weight:700; background:var(--red); color:#fff; padding:2px 7px; border-radius:8px; }
+  .shot-add{ aspect-ratio:9/14; border-radius:10px; border:1.5px dashed var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:var(--text-dim); cursor:pointer; transition:.12s; text-align:center; }
+  .shot-add:hover{ border-color:var(--red); color:var(--text); background:rgba(196,43,28,.06); }
+  .shot-add span{ font-size:26px; line-height:1; }
+  .shot-add small{ font-size:11.5px; } .shot-add small.dim{ color:var(--text-faint); font-size:10.5px; }
+  .pub-opt{ position:relative; }
+  .pub-now{ position:absolute; top:12px; right:14px; font-size:10.5px; font-weight:700; color:var(--green); border:1px solid rgba(95,184,122,.4); border-radius:10px; padding:1px 8px; }
+
+  /* ---------- Mağaza görünümü (uygulama içi önizleme) ---------- */
+  .sp{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; max-width:760px; }
+  .sp-hd{ display:flex; align-items:center; gap:13px; margin-bottom:14px; }
+  .sp-ico{ width:60px; height:60px; border-radius:14px; background:var(--red) center/cover; flex:none; display:grid; place-items:center; font-weight:700; font-size:20px; }
+  .sp-nm{ font-size:18px; font-weight:700; } .sp-mt{ font-size:12px; color:var(--text-faint); }
+  .sp-go{ margin-left:auto; background:var(--red); color:#fff; border-radius:8px; padding:8px 18px; font-weight:600; font-size:13px; }
+  .sp-shots{ display:flex; gap:9px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; }
+  .sp-shots img{ height:190px; border-radius:8px; border:1px solid var(--border); flex:none; }
+  .sp-desc{ color:var(--text-dim); font-size:13.5px; line-height:1.6; white-space:pre-wrap; }
+  .sp-dev{ display:flex; align-items:center; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-soft); font-size:12.5px; color:var(--text-dim); }
+  .sp-dev img,.sp-dev i{ width:30px; height:30px; border-radius:50%; object-fit:cover; background:var(--surface-3); display:grid; place-items:center; font-style:normal; }
+  .sp-dev b{ color:var(--text); }
+  .sc-top{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .sc-btns{ margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+  .sc-label{ font-size:12px; font-weight:600; color:var(--text-faint); text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
+  #detailView.ro .pub-actions, #detailView.ro #pubSettingsBtn{ display:none !important; }
+
+  /* ---------- Geliştirici hesabı ---------- */
+  .acc-hero{ display:flex; align-items:center; gap:16px; margin-bottom:18px; flex-wrap:wrap; }
+  .acc-hero .nm{ font-size:19px; font-weight:700; }
+  .acc-hero .meta-text{ margin-top:2px; }
+  .note{ font-size:12.5px; color:var(--text-dim); background:var(--surface-2); border:1px solid var(--border-soft); border-radius:8px; padding:9px 12px; line-height:1.5; }
+  .note.warn{ color:var(--amber); border-color:rgba(224,165,63,.35); background:rgba(224,165,63,.07); }
+
+  /* ---------- Duyurular (v2) ---------- */
+  .lv-info{ --c:90,157,224; --on:#fff; } .lv-important{ --c:226,64,42; --on:#fff; }
+  .lv-warn{ --c:224,165,63; --on:#241800; } .lv-success{ --c:95,184,122; --on:#06210f; }
+
+  #annBar{ position:relative; z-index:45; }
+  .ann{ position:relative; display:flex; align-items:flex-start; gap:14px; padding:14px 20px 14px 18px; color:var(--text);
+    background:linear-gradient(90deg, rgba(var(--c),.17), rgba(var(--c),.05) 55%, var(--bg-2));
+    border-bottom:1px solid rgba(var(--c),.28); box-shadow:inset 3px 0 0 rgb(var(--c)); }
+  .ann.has-x{ padding-right:48px; }
+  .ann-ico{ flex:none; width:36px; height:36px; border-radius:10px; display:grid; place-items:center; color:rgb(var(--c)); background:rgba(var(--c),.14); border:1px solid rgba(var(--c),.32); }
+  .ann-ico svg{ width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .ann-main{ flex:1; min-width:0; align-self:center; }
+  .ann-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .ann-head b{ font-family:var(--font-display); font-size:15.5px; font-weight:700; letter-spacing:-.1px; word-break:break-word; }
+  .ann-pin{ font-size:10.5px; font-weight:700; color:rgb(var(--c)); border:1px solid rgba(var(--c),.45); border-radius:9px; padding:0 7px; }
+  .ann-body{ margin-top:3px; font-size:13.5px; line-height:1.55; color:var(--text-dim); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word; }
+  .ann-body a, .ann-item-t a{ color:var(--text); text-decoration:underline; }
+  .ann-act{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  .ann-btn{ display:inline-flex; align-items:center; padding:6px 15px; border-radius:var(--radius); font-size:12.5px; font-weight:700; background:rgb(var(--c)); color:var(--on); text-decoration:none; border:1px solid rgb(var(--c)); transition:.12s filter; }
+  .ann-btn:hover{ filter:brightness(1.12); }
+  .ann-cd{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; padding:4px 11px; border-radius:var(--radius); background:rgba(0,0,0,.3); border:1px solid rgba(var(--c),.38); color:var(--text-dim); }
+  .ann-cd svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; flex:none; }
+  .ann-cd em{ font-style:normal; }
+  .ann-cd b{ font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; }
+  .ann-cd.done b{ color:rgb(var(--c)); } .ann-cd.done em{ display:none; }
+  .ann-img{ flex:none; width:clamp(140px,24%,220px); aspect-ratio:16/9; object-fit:cover; align-self:center; border-radius:var(--radius-lg); border:1px solid rgba(var(--c),.32); background:var(--surface-2); }
+  .ann-prev-frame .ann{ flex-wrap:wrap; }
+  .ann-prev-frame .ann-img{ order:5; flex-basis:100%; width:100%; aspect-ratio:16/8; }
+  .ann-x{ position:absolute; top:8px; right:10px; width:30px; height:30px; background:none; border:0; border-radius:50%; color:var(--text-dim); font-size:22px; line-height:1; }
+  .ann-x:hover{ background:rgba(255,255,255,.08); color:var(--text); }
+  .ann-more{ background:var(--surface); border-bottom:1px solid var(--border-soft); text-align:center; padding:5px; }
+  .ann-more button{ background:none; border:0; color:var(--text-dim); font-size:12px; text-decoration:underline; }
+  #annBell{ position:relative; } .ann-dot{ position:absolute; top:6px; right:7px; width:8px; height:8px; border-radius:50%; background:var(--red-2); box-shadow:0 0 0 2px var(--bg-2); }
+
+  .ann-card{ border:1px solid var(--border-soft); border-left:3px solid rgb(var(--c)); border-radius:var(--radius-lg); background:var(--surface); overflow:hidden; }
+  .ann-card.past{ opacity:.62; }
+  .ann-card-img{ display:block; width:100%; aspect-ratio:16/7; object-fit:cover; background:var(--surface-2); }
+  .ann-card-b{ padding:14px 16px 16px; }
+  .ann-card h4{ font-family:var(--font-display); font-size:15.5px; margin:9px 0 0; line-height:1.3; word-break:break-word; }
+  .ann-item-h{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .ann-item-t{ margin-top:6px; font-size:13.5px; color:var(--text-dim); line-height:1.65; word-break:break-word; }
+  .ann-pill{ font-size:11px; font-weight:700; border-radius:10px; padding:2px 9px; border:1px solid rgba(var(--c),.45); color:rgb(var(--c)); flex:none; }
+  .ann-past{ margin-top:4px; } .ann-past summary{ cursor:pointer; font-size:12.5px; color:var(--text-dim); padding:6px 0; }
+  .ann-past-l{ display:flex; flex-direction:column; gap:12px; margin-top:10px; }
+
+  .ann-adm-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .ann-adm-head .sub{ margin-bottom:0; max-width:560px; }
+  .ann-filters{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+  .ann-fchip{ background:var(--surface); border:1px solid var(--border); color:var(--text-dim); border-radius:20px; padding:5px 13px; font-size:12px; font-weight:600; }
+  .ann-fchip:hover{ border-color:#45454b; } .ann-fchip.on{ background:rgba(196,43,28,.16); border-color:var(--red); color:#fff; }
+  .ann-fchip small{ margin-left:5px; color:var(--text-faint); font-size:11px; }
+  .ann-row{ display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--border-soft); flex-wrap:wrap; }
+  .ann-thumb{ width:64px; height:40px; flex:none; border-radius:8px; overflow:hidden; display:grid; place-items:center; color:rgb(var(--c)); background:rgba(var(--c),.14); border:1px solid rgba(var(--c),.3); }
+  .ann-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .ann-thumb svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .ann-row-m{ flex:1; min-width:170px; }
+  .ann-row-t{ font-weight:600; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ann-row-s{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:5px; }
+  .ann-st{ font-size:11px; font-weight:700; border-radius:10px; padding:1px 8px; border:1px solid; flex:none; }
+  .ann-st.live{ color:var(--green); border-color:rgba(95,184,122,.45); } .ann-st.scheduled{ color:var(--blue); border-color:rgba(90,157,224,.45); }
+  .ann-st.draft{ color:var(--text-dim); border-color:var(--border); } .ann-st.expired{ color:var(--text-faint); border-color:var(--border-soft); }
+  .ann-tag{ font-size:11px; color:var(--text-faint); border:1px solid var(--border-soft); border-radius:8px; padding:0 6px; }
+  .ann-row-a{ display:flex; gap:6px; flex-wrap:wrap; }
+
+  .modal.ann-editor{ max-width:1080px; }
+  .ann-ed-body{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); }
+  .ann-ed-form{ padding:20px 22px; display:flex; flex-direction:column; gap:16px; border-right:1px solid var(--border-soft); min-width:0; }
+  .ann-ed-prev{ padding:20px 22px; background:var(--surface); min-width:0; }
+  .ann-prev-sticky{ position:sticky; top:72px; display:flex; flex-direction:column; gap:12px; }
+  .ann-prev-lab{ font-size:12px; font-weight:600; color:var(--text-dim); }
+  .ann-prev-frame{ border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; background:var(--bg-2); }
+  .ann-editor .modal-foot{ position:sticky; bottom:0; background:var(--bg-2); border-top:1px solid var(--border-soft); padding:14px 22px; flex-wrap:wrap; }
+  .ann-sec{ border-top:1px solid var(--border-soft); padding-top:16px; display:flex; flex-direction:column; gap:12px; }
+  .ann-sec-h{ font-size:13.5px; font-weight:700; font-family:var(--font-display); }
+  .ann-sec .hint{ font-size:11.5px; color:var(--text-faint); }
+  .ann-opt{ font-weight:400; color:var(--text-faint); }
+  .ann-count{ font-size:11px; color:var(--text-faint); text-align:right; font-family:var(--font-mono); margin-top:-2px; }
+  .ann-seg, .ann-chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .ann-seg button, .ann-chips button{ background:var(--surface); border:1px solid var(--border); color:var(--text-dim); border-radius:var(--radius); padding:7px 14px; font-size:12.5px; font-weight:600; }
+  .ann-seg button:hover, .ann-chips button:hover{ border-color:#45454b; color:var(--text); }
+  .ann-seg button.on{ border-color:rgb(var(--c,196,43,28)); background:rgba(var(--c,196,43,28),.16); color:#fff; }
+  .ann-chips button{ padding:4px 11px; font-size:12px; border-radius:20px; }
+  .ann-switch{ display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .ann-switch span small{ display:block; font-size:11.5px; color:var(--text-faint); font-weight:400; margin-top:1px; }
+  .ann-switch span{ font-size:13px; font-weight:600; }
+  .ann-img-pick{ display:flex; align-items:center; gap:14px; }
+  .ann-img-prev{ width:112px; aspect-ratio:16/9; flex:none; border-radius:8px; border:1px dashed var(--border); display:grid; place-items:center; overflow:hidden; color:var(--text-faint); font-size:11px; background:var(--surface); }
+  .ann-img-prev img{ width:100%; height:100%; object-fit:cover; display:block; }
+  input[type=datetime-local], input[type=url]{ background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:9px 12px; color:var(--text); font-size:13.5px; outline:none; font-family:inherit; width:100%; color-scheme:dark; transition:.15s border-color; }
+  input[type=datetime-local]:focus, input[type=url]:focus{ border-color:var(--red); }
+  .ann-two{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media(max-width:884px){
+    .ann{ padding:12px 14px; flex-wrap:wrap; gap:12px; } .ann.has-x{ padding-right:44px; }
+    .ann-img{ order:5; flex-basis:100%; width:100%; aspect-ratio:16/8; }
+  }
+  @media(max-width:860px){
+    .ann-ed-body{ grid-template-columns:1fr; } .ann-ed-form{ border-right:0; border-bottom:1px solid var(--border-soft); }
+    .ann-prev-sticky{ position:static; } .ann-two{ grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
@@ -1011,6 +1178,7 @@
 </div>
 <div class="boot-caption" id="bootCaption" style="display:none;"></div>
 
+<div id="annBar"></div>
 <div class="topbar">
   <button class="btn btn-icon btn-ghost mobile-menu-btn" id="mobileMenuBtn" title="Menü" aria-label="Menü">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -1030,6 +1198,8 @@
     <span class="kbd-hint">Ctrl K</span>
   </div>
   <div class="topbar-right">
+    <button class="btn btn-icon btn-ghost" id="annBell" title="Duyurular"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="ann-dot" id="annDot" style="display:none;"></span></button>
+    <button class="user-chip" id="userChip" title="Geliştirici hesabı"></button>
     <button class="btn btn-icon btn-ghost" id="cmdkBtn" title="Hızlı ara (Ctrl+K)">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l2.5 2.5L8 14"/><line x1="13" y1="14" x2="16" y2="14"/></svg>
     </button>
@@ -1067,6 +1237,10 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       Aktivite
     </button>
+    <button class="side-item" data-view="account">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Geliştirici hesabı
+    </button>
     <div class="side-sep"></div>
     <button class="side-item admin-only" data-view="settings" style="display:none;">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 005 15a1.65 1.65 0 00-1.51-1H3.4a2 2 0 010-4h.09A1.65 1.65 0 005 9a1.65 1.65 0 00-.33-1.82l-.06-.06A2 2 0 117.44 4.29l.06.06A1.65 1.65 0 009 5a1.65 1.65 0 001-1.51V3.4a2 2 0 014 0v.09A1.65 1.65 0 0015 5a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019 9c0 .67.39 1.27 1 1.51h.6a2 2 0 010 4h-.09A1.65 1.65 0 0019.4 15z"/></svg>
@@ -1099,6 +1273,7 @@
     <div id="detailView" class="page" style="display:none;"></div>
     <div id="releasesView" class="page" style="display:none;"></div>
     <div id="activityView" class="page" style="display:none;"></div>
+    <div id="accountView" class="page" style="display:none;"></div>
   </main>
 </div>
 
@@ -1133,6 +1308,10 @@
     <button class="side-item" data-view="activity">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       Aktivite
+    </button>
+    <button class="side-item" data-view="account">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Geliştirici hesabı
     </button>
     <div class="side-sep"></div>
     <div class="side-label">İşlemler</div>
@@ -1535,6 +1714,31 @@
   </div>
 </div>
 
+<!-- Yayın türü modalı -->
+<div class="overlay" id="pubOverlay">
+  <div class="modal">
+    <div class="modal-head"><h2 id="pubTitle">Yayınla</h2><button class="close-x" data-close="pubOverlay">&times;</button></div>
+    <div class="modal-body" id="pubBody"></div>
+    <div class="modal-foot" id="pubFoot"></div>
+  </div>
+</div>
+
+<div class="overlay" id="annOverlay">
+  <div class="modal wide">
+    <div class="modal-head"><h2>Duyurular</h2><button class="close-x" data-close="annOverlay">&times;</button></div>
+    <div class="modal-body" id="annBody"></div>
+    <div class="modal-foot" id="annFoot"></div>
+  </div>
+</div>
+
+<div class="overlay" id="annEditOverlay">
+  <div class="modal ann-editor">
+    <div class="modal-head"><h2 id="annEdTitle">Yeni duyuru</h2><button class="close-x" data-close="annEditOverlay">&times;</button></div>
+    <div class="ann-ed-body"><div class="ann-ed-form" id="annEdForm"></div><div class="ann-ed-prev"><div class="ann-prev-sticky" id="annEdPrev"></div></div></div>
+    <div class="modal-foot" id="annEdFoot"></div>
+  </div>
+</div>
+
 <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
@@ -1629,7 +1833,7 @@ function normApp(app){
   app.createdAt = app.createdAt || (app.versionHistory[0] && app.versionHistory[0].date) || new Date().toISOString();
   return app;
 }
-const TRACK_LABEL = { production:'Production', beta:'Beta', alpha:'Alpha', internal:'İç Test' };
+const TRACK_LABEL = { production:'Üretim', beta:'Kapalı Beta', alpha:'Alpha', internal:'İç Test' };
 
 /* ============================= ACTIVITY LOG ============================= */
 const LS_ACTIVITY = 'vonlab_console_activity';
@@ -2933,7 +3137,7 @@ function updateRepoBadge(){
 }
 
 /* ============================= DETAIL VIEW ============================= */
-const VIEW_IDS = ['dashboard','home','detail','releases','activity'];
+const VIEW_IDS = ['dashboard','home','detail','releases','activity','account'];
 let activeDetailTab = 'overview';
 function showView(name, opts={}){
   VIEW_IDS.forEach(v => { const el = document.getElementById(v+'View'); if(el) el.style.display = (v===name) ? 'block' : 'none'; });
@@ -2942,6 +3146,7 @@ function showView(name, opts={}){
   else if(name === 'home'){ renderStats(); renderFilterBar(); renderGrid(); }
   else if(name === 'releases') renderReleases();
   else if(name === 'activity') renderActivityPage();
+  else if(name === 'account') renderAccount();
   window.scrollTo(0,0);
   if(!opts.silent) history.pushState({view:name}, '', name==='home' ? '#' : '#'+name);
 }
@@ -3025,7 +3230,7 @@ function renderDetailBase(app){
         ${!app.published ? `<button class="btn btn-primary" id="publishBtn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
             Yayınla
-          </button>` : `<button class="btn btn-danger" id="unpublishBtn">Yayından Kaldır</button>`}
+          </button>` : `<button class="btn" id="pubSettingsBtn">Yayın ayarları</button><button class="btn btn-danger" id="unpublishBtn">Yayından Kaldır</button>`}
       </div>
     </div>
 
@@ -3075,28 +3280,9 @@ function renderDetailBase(app){
         </div>
       </div>` : `<div class="section-card"><h3>Canlı bağlantı</h3><div class="sub">Henüz yayında değil. Sürümler sekmesinden "Yayınla" ile başlayabilirsin.</div></div>`}
 
-      <div class="section-card">
-        <h3>Yayın kanalı</h3>
-        <div class="sub">GitHub Pages tek bir statik ortam sunar; kanal ve rollout burada sadece planlama/takip amaçlıdır, gerçek trafiği bölmez.</div>
-        <div class="field-row" style="margin-bottom:14px;">
-          <div class="field">
-            <label>Kanal</label>
-            <div class="radio-row" id="trackRow">
-              <div class="radio-opt ${app.track==='production'?'active':''}" data-track="production">Production</div>
-              <div class="radio-opt ${app.track==='beta'?'active':''}" data-track="beta">Beta</div>
-              <div class="radio-opt ${app.track==='alpha'?'active':''}" data-track="alpha">Alpha</div>
-              <div class="radio-opt ${app.track==='internal'?'active':''}" data-track="internal">İç Test</div>
-            </div>
-          </div>
-        </div>
-        <div class="field" style="margin-bottom:14px;">
-          <label>Rollout hedefi</label>
-          <div class="rollout-row">
-            <input type="range" min="0" max="100" step="5" id="rolloutRange" value="${app.rollout}">
-            <span class="rollout-val" id="rolloutVal">${app.rollout}%</span>
-          </div>
-        </div>
-        <button class="btn btn-primary btn-sm" id="trackSaveBtn">Kaydet</button>
+      <div class="section-card" id="storeCardWrap">
+        <h3>Yayın ve mağaza</h3>
+        <div id="storeCard" class="cred-empty-hint">Yükleniyor…</div>
       </div>
     </div>
 
@@ -3220,25 +3406,7 @@ function renderDetailBase(app){
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel===b.dataset.tab));
   }));
 
-  document.querySelectorAll('#trackRow .radio-opt').forEach(o => o.addEventListener('click', ()=>{
-    document.querySelectorAll('#trackRow .radio-opt').forEach(x=>x.classList.remove('active'));
-    o.classList.add('active');
-  }));
-  const rolloutRange = document.getElementById('rolloutRange');
-  if(rolloutRange) rolloutRange.addEventListener('input', ()=>{ document.getElementById('rolloutVal').textContent = rolloutRange.value + '%'; });
-  const trackSaveBtn = document.getElementById('trackSaveBtn');
-  if(trackSaveBtn) trackSaveBtn.addEventListener('click', async ()=>{
-    const track = document.querySelector('#trackRow .radio-opt.active').dataset.track;
-    const rollout = +document.getElementById('rolloutRange').value;
-    trackSaveBtn.disabled = true;
-    try{
-      const updated = await patchApp(app.id, a => { a.track = track; a.rollout = rollout; });
-      logActivity('track', app.name, `${TRACK_LABEL[track]} · %${rollout}`);
-      toast('Yayın kanalı güncellendi.');
-      renderDetail(updated);
-    }catch(err){ toast('Hata: '+err.message,'err'); }
-    finally{ trackSaveBtn.disabled = false; }
-  });
+  loadStoreCard(app);
 
   pendingStIcon = undefined;
   const stIconZone = document.getElementById('st_icon_dropzone');
@@ -3339,6 +3507,7 @@ function renderDetailBase(app){
       const list = (await loadManifest()).filter(a=>a.id !== app.id);
       await saveManifest(list);
       logActivity('delete', app.name, '');
+      if(app.store && app.store.listed) syncStore(app.id, null, null).catch(()=>{});
       toast('Uygulama silindi.');
       history.back();
       renderStats(); renderFilterBar(); renderGrid();
@@ -3346,21 +3515,9 @@ function renderDetailBase(app){
   });
 
   const publishBtn = document.getElementById('publishBtn');
-  if(publishBtn){
-    publishBtn.addEventListener('click', async ()=>{
-      const orig = publishBtn.innerHTML;
-      publishBtn.innerHTML = '<span class="spinner"></span> Yayınlanıyor'; publishBtn.disabled = true;
-      try{
-        const pages = await ghEnablePages(app.repo);
-        let url = pages.html_url || `https://${settings.username}.github.io/${app.repo}/`;
-        if(app.mode === 'single') url = url.replace(/\/?$/, '/') + `apps/${app.id}/`;
-        const updated = await patchApp(app.id, a => { a.published = true; a.pagesUrl = url; });
-        logActivity('publish', app.name, url);
-        toast('Uygulama yayınlandı. Canlıya alınması birkaç dakika sürebilir.');
-        renderDetail(updated); renderStats(); renderFilterBar(); renderGrid();
-      }catch(err){ toast('Yayınlama hatası: ' + err.message, 'err'); publishBtn.innerHTML = orig; publishBtn.disabled = false; }
-    });
-  }
+  if(publishBtn) publishBtn.addEventListener('click', ()=> openPublishModal(app));
+  const pubSettingsBtn = document.getElementById('pubSettingsBtn');
+  if(pubSettingsBtn) pubSettingsBtn.addEventListener('click', ()=> openPublishModal(app));
   const unpublishBtn = document.getElementById('unpublishBtn');
   if(unpublishBtn){
     unpublishBtn.addEventListener('click', async ()=>{
@@ -3368,8 +3525,9 @@ function renderDetailBase(app){
       unpublishBtn.disabled = true;
       try{
         if(app.mode === 'multi') await ghDisablePages(app.repo);
-        const updated = await patchApp(app.id, a => { a.published = false; a.pagesUrl=''; });
+        const updated = await patchApp(app.id, a => { a.published = false; a.pagesUrl=''; if(a.store) a.store.listed = false; });
         logActivity('unpublish', app.name, '');
+        if(app.store && app.store.listed){ const cur = await getStoreEntry(app.id).catch(()=>null); await syncStore(app.id, null, cur ? Object.assign({}, cur, { url:'', _listed:undefined }) : undefined); }
         toast('Yayından kaldırıldı.');
         renderDetail(updated); renderStats(); renderFilterBar(); renderGrid();
       }catch(err){ toast('Hata: '+err.message,'err'); unpublishBtn.disabled = false; }
@@ -3926,7 +4084,7 @@ checkTokenBanner(); updateRepoBadge();
 (function initRoute(){
   const hash = location.hash.replace('#','');
   if(hash && apps.find(a=>a.id===hash)){ openDetail(hash, {silent:true}); history.replaceState({view:'detail', id:hash}, '', '#'+hash); }
-  else if(['home','releases','activity','dashboard'].includes(hash)){ showView(hash, {silent:true}); history.replaceState({view:hash}, '', '#'+hash); }
+  else if(['home','releases','activity','dashboard','account'].includes(hash)){ showView(hash, {silent:true}); history.replaceState({view:hash}, '', '#'+hash); }
   else { showView('dashboard', {silent:true}); history.replaceState({view:'dashboard'}, '', '#dashboard'); }
 })();
 
@@ -4057,10 +4215,13 @@ document.getElementById('auth_submit').addEventListener('click', async ()=>{
     settings.isAdmin = isAdminUser(user);
     settings.loginUser = user.username;
     settings.perms = permsFromUser(user);
+    captureDev(user);
     settings.autoScan = true;
     localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
     applyAdminUI();
     hideAuthGate();
+    setAnnouncements(data.announcements);
+    autoStoreDeploy();
     await runFirstTimeSetup();
     toast('Hoş geldin, ' + username + '.');
   }catch(e){
@@ -4086,6 +4247,7 @@ function applyAdminUI(){
     el.style.display = show ? 'flex' : 'none';
   });
   applyPermsUI();
+  renderIdentity();
 }
 
 /* ---- Mobile drawer (hamburger menu): tüm gezinme ve işlem butonları burada ---- */
@@ -4093,8 +4255,7 @@ function openMobileDrawer(){
   document.getElementById('mobileDrawer').classList.add('open');
   document.getElementById('mobileDrawerScrim').classList.add('open');
   document.body.style.overflow = 'hidden';
-  const line = document.getElementById('drawerUserLine');
-  if(line) line.textContent = settings.loginUser ? (settings.loginUser + (settings.isAdmin ? ' · Yönetici' : '')) : (settings.username ? ('@' + settings.username) : '');
+  renderIdentity();
 }
 function closeMobileDrawer(){
   document.getElementById('mobileDrawer').classList.remove('open');
@@ -4244,9 +4405,13 @@ async function refreshSessionPerms(){
     }
     settings.isAdmin = isAdminUser(u);
     settings.perms = permsFromUser(u);
+    captureDev(u);
+    setAnnouncements(data.announcements);
     localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
     applyAdminUI();
     rerenderCurrentView();
+    autoStoreDeploy();
+    if(settings.isAdmin){ const n = list.filter(x => x && x.developer && x.developer.status === 'pending').length; if(n) toast(n + ' geliştirici hesabı isteği bekliyor → Hesap sekmesi'); }
   }catch(e){ /* sessizce geç, önbellekteki izinlerle devam */ }
 }
 /* Kullanıcı kendi oluşturduğu uygulamayı düzenleyebilsin. */
@@ -4424,6 +4589,901 @@ document.getElementById('usr_passToggle').addEventListener('click', (e)=>{
 document.querySelectorAll('[data-usr-all]').forEach(b => b.addEventListener('click', ()=>{
   document.querySelectorAll('#usr_appList select').forEach(sel => sel.value = b.dataset.usrAll);
 }));
+
+
+/* ============================= YAYIN TÜRÜ · GELİŞTİRİCİ HESABI · MAĞAZA =============================
+   Kapalı Beta : Pages açılır, mağazada görünmez; sadece bağlantıyı bilenler girer.
+   Üretim      : Onaylı geliştirici hesabı gerekir. Uygulama herkese açık "vonstore" deposundaki
+                 store.json'a yazılır ve VonStore.html'de listelenir.
+   Geliştirici : Account dosyasında users[].developer = { status:'pending'|'approved'|'rejected', name, photo }  */
+const STORE_REPO = 'vonstore';
+const APP_TYPES = ['Aksiyon','Macera','Bulmaca','Strateji','Simülasyon','Yarış','Spor','Rol','Eğitim','Araç','Diğer'];
+
+function imgToDataURL(file, max, q){
+  return new Promise((res, rej)=>{
+    const fr = new FileReader();
+    fr.onerror = ()=> rej(new Error('Dosya okunamadı'));
+    fr.onload = ()=>{
+      const im = new Image();
+      im.onerror = ()=> rej(new Error('Görsel açılamadı'));
+      im.onload = ()=>{
+        const s = Math.min(1, max / Math.max(im.width, im.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(im.width*s); c.height = Math.round(im.height*s);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', q));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+async function myDev(){
+  const d = await readAccountData();
+  const u = (d.users || []).find(x => x && x.username === settings.loginUser) || {};
+  const dv = u.developer || {};
+  if(isAdminUser(u)) return { status:'approved', name: dv.name || u.username, photo: dv.photo || '', admin:true, nameRequest:null, data:d };
+  return { status: dv.status || 'none', name: dv.name || '', photo: dv.photo || '', nameRequest: dv.nameRequest || null, data:d };
+}
+
+/* ---------------- Kimlik: üstte hesap adı, geliştirici hesabı varsa altında geliştirici adı ---------------- */
+const ICO_DEV = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
+function captureDev(u){
+  const dv = (u && u.developer) || {};
+  const admin = isAdminUser(u);
+  settings.dev = (admin || dv.status === 'approved')
+    ? { status:'approved', name: dv.name || (admin ? u.username : ''), photo: dv.photo || '' }
+    : { status: dv.status || 'none', name:'', photo:'' };
+  localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
+}
+function renderIdentity(){
+  const acc = settings.loginUser || (settings.username ? '@' + settings.username : '');
+  const dev = settings.dev && settings.dev.status === 'approved' && settings.dev.name ? settings.dev : null;
+  const initial = escapeHtml(((acc || '?').replace('@','')[0] || '?').toUpperCase());
+  const av = dev && dev.photo ? `<img class="id-av" src="${dev.photo}" alt="">` : `<div class="id-av">${initial}</div>`;
+  const chip = document.getElementById('userChip');
+  if(chip) chip.innerHTML = `${av}<span class="id-text"><span class="id-acc">${escapeHtml(acc)}${settings.isAdmin ? '<em>Yönetici</em>' : ''}</span>${dev ? `<span class="id-dev">${ICO_DEV}${escapeHtml(dev.name)}</span>` : ''}</span>`;
+  const line = document.getElementById('drawerUserLine');
+  if(line) line.innerHTML = `<div>${escapeHtml(acc)}${settings.isAdmin ? ' · Yönetici' : ''}</div>${dev ? `<div style="text-transform:none;letter-spacing:0;">${ICO_DEV} ${escapeHtml(dev.name)}</div>` : ''}`;
+}
+document.getElementById('userChip').addEventListener('click', ()=> showView('account'));
+
+/* ---------------- Mağaza deposu (store.json · drafts.json · index.html) ---------------- */
+function bgUrl(u){ return u ? `background-image:url('${String(u).replace(/'/g,'%27')}')` : ''; }
+async function readJsonRepo(path, def){
+  const f = await ghGetFile(STORE_REPO, path);
+  if(!f) return def;
+  try{ const full = f.content ? f : await ghGetBlob(STORE_REPO, f.sha); return JSON.parse(fromB64Utf8(full.content)); }
+  catch(e){ return def; }
+}
+/* entry: mağazada listelenecek kayıt (null = listeden çıkar). draft: taslak (undefined = dokunma, null = taslağı sil, nesne = taslak olarak sakla).
+   Taslaklar, Kapalı Beta'ya alınan uygulamanın mağaza bilgilerini (resimler dahil) kaybetmemek içindir; bağlantı içermez. */
+async function syncStore(appId, entry, draft){
+  await ghEnsureRepo(STORE_REPO);
+  const d = await readJsonRepo('store.json', { apps: [] });
+  d.apps = (d.apps || []).filter(a => a.id !== appId);
+  if(entry) d.apps.push(entry);
+  d.updated = new Date().toISOString();
+  await ghPutFile(STORE_REPO, 'store.json', JSON.stringify(d), 'mağaza listesi güncellendi');
+  if(draft !== undefined){
+    const dr = await readJsonRepo('drafts.json', { apps: [] });
+    const had = (dr.apps || []).some(a => a.id === appId);
+    if(draft === null && !had) return;
+    dr.apps = (dr.apps || []).filter(a => a.id !== appId);
+    if(draft) dr.apps.push(draft);
+    await ghPutFile(STORE_REPO, 'drafts.json', JSON.stringify(dr), 'mağaza taslağı güncellendi');
+  }
+}
+async function getStoreEntry(appId){
+  const d = await readJsonRepo('store.json', { apps: [] });
+  let e = (d.apps || []).find(a => a.id === appId);
+  if(e) return Object.assign({ _listed:true }, e);
+  const dr = await readJsonRepo('drafts.json', { apps: [] });
+  e = (dr.apps || []).find(a => a.id === appId);
+  return e ? Object.assign({ _listed:false }, e) : null;
+}
+async function syncDevToStore(username, oldName, name, photo){
+  try{
+    const d = await readJsonRepo('store.json', { apps: [] });
+    let ch = false;
+    (d.apps || []).forEach(a => {
+      if(a.dev && (a.dev.username === username || (!a.dev.username && a.dev.name === oldName))){
+        a.dev.name = name; a.dev.photo = photo; a.dev.username = username; ch = true;
+      }
+    });
+    if(ch){ d.updated = new Date().toISOString(); await ghPutFile(STORE_REPO, 'store.json', JSON.stringify(d), 'geliştirici bilgisi güncellendi'); }
+  }catch(e){ /* mağaza deposu henüz yoksa sorun değil */ }
+}
+
+/* ---- Mağaza sayfası (VonStore): konsolun içinde gömülü; dosya seçmeye gerek yok, yenilemeyle kaybolmaz ---- */
+const STORE_VER = '7';
+const STORE_HTML_B64 = 'PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InRyIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLCB2aWV3cG9ydC1maXQ9Y292ZXIiPgo8bWV0YSBuYW1lPSJ0aGVtZS1jb2xvciIgY29udGVudD0iIzBiMGIwYyI+Cjx0aXRsZT5Wb25TdG9yZTwvdGl0bGU+CjwhLS12b25zdG9yZS12ZXJzaW9uOjctLT4KPHN0eWxlPgo6cm9vdHstLWJnOiMwYjBiMGM7LS1zOiMxYzFjMWU7LS1zMjojMjMyMzI2Oy0tczM6IzJiMmIyZjstLWI6IzMzMzMzODstLWJzOiMyNjI2MmE7LS10OiNmNWY1ZjY7LS1kOiNiNmI2YmQ7LS1mOiM3YTdhODI7LS1yOiNjNDJiMWM7LS1yMjojZTI0MDJhOy0taGI6cmdiYSgxNiwxNiwxNywuOTIpOy0tZzE6IzE3MTcxODtmb250LWZhbWlseTonU2Vnb2UgVUkgVmFyaWFibGUgVGV4dCcsJ1NlZ29lIFVJJyxJbnRlcixzeXN0ZW0tdWksc2Fucy1zZXJpZn0KaHRtbFtkYXRhLXRoZW1lPWxpZ2h0XXstLWJnOiNmNGY0ZjY7LS1zOiNmZmY7LS1zMjojZjBmMGYzOy0tczM6I2U2ZTZlYTstLWI6I2Q0ZDRkYTstLWJzOiNlM2UzZTg7LS10OiMxYTFhMWM7LS1kOiM1NDU0NWM7LS1mOiM4NTg1OGQ7LS1oYjpyZ2JhKDI1NSwyNTUsMjU1LC45KTstLWcxOiNmZmZ9Cip7Ym94LXNpemluZzpib3JkZXItYm94O21hcmdpbjowO3BhZGRpbmc6MDstd2Via2l0LXRhcC1oaWdobGlnaHQtY29sb3I6dHJhbnNwYXJlbnR9Cmh0bWx7c2Nyb2xsLWJlaGF2aW9yOnNtb290aH0KYm9keXtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxODBkZWcsdmFyKC0tZzEpLHZhcigtLWJnKSA0MjBweCksdmFyKC0tYmcpO2NvbG9yOnZhcigtLXQpO21pbi1oZWlnaHQ6MTAwdmg7LXdlYmtpdC1mb250LXNtb290aGluZzphbnRpYWxpYXNlZH0KYnV0dG9ue2ZvbnQtZmFtaWx5OmluaGVyaXQ7Y3Vyc29yOnBvaW50ZXI7Y29sb3I6aW5oZXJpdH0KYXtjb2xvcjppbmhlcml0fQo6Oi13ZWJraXQtc2Nyb2xsYmFye3dpZHRoOjhweDtoZWlnaHQ6OHB4fTo6LXdlYmtpdC1zY3JvbGxiYXItdGh1bWJ7YmFja2dyb3VuZDp2YXIoLS1iKTtib3JkZXItcmFkaXVzOjZweH0KaGVhZGVye3Bvc2l0aW9uOnN0aWNreTt0b3A6MDt6LWluZGV4OjMwO2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7Z2FwOjEycHg7cGFkZGluZzoxMHB4IDIwcHg7cGFkZGluZy10b3A6bWF4KDEwcHgsZW52KHNhZmUtYXJlYS1pbnNldC10b3ApKTtiYWNrZ3JvdW5kOnZhcigtLWhiKTtiYWNrZHJvcC1maWx0ZXI6Ymx1cigxOHB4KSBzYXR1cmF0ZSgxNTAlKTtib3JkZXItYm90dG9tOjFweCBzb2xpZCB2YXIoLS1icyl9Ci5icmFuZHtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMHB4O2ZvbnQtd2VpZ2h0OjgwMDtmb250LXNpemU6MTlweDtjdXJzb3I6cG9pbnRlcjtmbGV4Om5vbmU7d2lkdGg6MTk2cHh9Ci5tYXJre3dpZHRoOjMycHg7aGVpZ2h0OjMycHg7Ym9yZGVyLXJhZGl1czo5cHg7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLHZhcigtLXIyKSx2YXIoLS1yKSk7ZGlzcGxheTpncmlkO3BsYWNlLWl0ZW1zOmNlbnRlcjtmb250LXNpemU6MTJweDtjb2xvcjojZmZmO2JveC1zaGFkb3c6MCA0cHggMTRweCByZ2JhKDE5Niw0MywyOCwuNCl9Ci5zZWFyY2h7cG9zaXRpb246cmVsYXRpdmU7ZmxleDoxO21heC13aWR0aDo1NjBweDtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDo5cHg7YmFja2dyb3VuZDp2YXIoLS1zKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWIpO2JvcmRlci1yYWRpdXM6MjZweDtwYWRkaW5nOjAgMTZweDt0cmFuc2l0aW9uOi4xNXN9Ci5zZWFyY2g6Zm9jdXMtd2l0aGlue2JvcmRlci1jb2xvcjp2YXIoLS1yKTtib3gtc2hhZG93OjAgMCAwIDNweCByZ2JhKDE5Niw0MywyOCwuMTgpfQouc2VhcmNoIGlucHV0e2ZsZXg6MTtiYWNrZ3JvdW5kOm5vbmU7Ym9yZGVyOjA7b3V0bGluZTowO2NvbG9yOnZhcigtLXQpO2ZvbnQtc2l6ZToxNC41cHg7cGFkZGluZzoxMXB4IDA7bWluLXdpZHRoOjB9Ci5zZWFyY2gga2Jke2ZvbnQ6MTFweCB1aS1tb25vc3BhY2UsbW9ub3NwYWNlO2NvbG9yOnZhcigtLWYpO2JvcmRlcjoxcHggc29saWQgdmFyKC0tYik7Ym9yZGVyLXJhZGl1czo1cHg7cGFkZGluZzoxcHggNnB4fQouc3Vne3Bvc2l0aW9uOmFic29sdXRlO2xlZnQ6MDtyaWdodDowO3RvcDpjYWxjKDEwMCUgKyA4cHgpO2JhY2tncm91bmQ6dmFyKC0tcyk7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1iKTtib3JkZXItcmFkaXVzOjE0cHg7b3ZlcmZsb3c6aGlkZGVuO2Rpc3BsYXk6bm9uZTtib3gtc2hhZG93OjAgMThweCA0MHB4IC0xMnB4IHJnYmEoMCwwLDAsLjYpfQouc3VnLm9ue2Rpc3BsYXk6YmxvY2t9LnN1ZyBkaXZ7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTFweDtwYWRkaW5nOjlweCAxNHB4O2N1cnNvcjpwb2ludGVyO2ZvbnQtc2l6ZToxNHB4fS5zdWcgZGl2OmhvdmVyLC5zdWcgZGl2LnNlbHtiYWNrZ3JvdW5kOnZhcigtLXMzKX0KLnN1ZyAuaWNve3dpZHRoOjMycHg7aGVpZ2h0OjMycHg7Ym9yZGVyLXJhZGl1czo4cHg7Zm9udC1zaXplOjEzcHh9LnN1ZyBzbWFsbHtjb2xvcjp2YXIoLS1mKTttYXJnaW4tbGVmdDphdXRvfQouaGJ0bntiYWNrZ3JvdW5kOnZhcigtLXMpO2JvcmRlcjoxcHggc29saWQgdmFyKC0tYik7Ym9yZGVyLXJhZGl1czo1MCU7d2lkdGg6MzhweDtoZWlnaHQ6MzhweDtmb250LXNpemU6MTVweDtkaXNwbGF5OmdyaWQ7cGxhY2UtaXRlbXM6Y2VudGVyO2ZsZXg6bm9uZTt0cmFuc2l0aW9uOi4xNXM7Y29sb3I6dmFyKC0tZCl9Ci5oYnRuOmhvdmVye2JvcmRlci1jb2xvcjojNTU1NTVjO2NvbG9yOnZhcigtLXQpfQouc2hlbGx7ZGlzcGxheTpmbGV4O21heC13aWR0aDoxNDgwcHg7bWFyZ2luOjAgYXV0b30KLnJhaWx7d2lkdGg6MjM2cHg7ZmxleDpub25lO3Bvc2l0aW9uOnN0aWNreTt0b3A6NjFweDthbGlnbi1zZWxmOmZsZXgtc3RhcnQ7aGVpZ2h0OmNhbGMoMTAwdmggLSA2MXB4KTtvdmVyZmxvdzphdXRvO3BhZGRpbmc6MTZweCAxMnB4fQoubml7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTRweDt3aWR0aDoxMDAlO3BhZGRpbmc6MTFweCAxNnB4O2JvcmRlcjowO2JhY2tncm91bmQ6bm9uZTtib3JkZXItcmFkaXVzOjI2cHg7Zm9udC1zaXplOjE0LjVweDtmb250LXdlaWdodDo1MDA7Y29sb3I6dmFyKC0tZCk7dGV4dC1hbGlnbjpsZWZ0O3RyYW5zaXRpb246LjEyc30KLm5pOmhvdmVye2JhY2tncm91bmQ6dmFyKC0tcyl9Lm5pLm9ue2JhY2tncm91bmQ6cmdiYSgxOTYsNDMsMjgsLjE4KTtjb2xvcjp2YXIoLS10KTtmb250LXdlaWdodDo3MDB9Ci5uaSAuZXtmb250LXNpemU6MThweDt3aWR0aDoyMnB4O3RleHQtYWxpZ246Y2VudGVyfQoucmFpbCBoNHtmb250LXNpemU6MTEuNXB4O3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTtsZXR0ZXItc3BhY2luZzouN3B4O2NvbG9yOnZhcigtLWYpO21hcmdpbjoxOHB4IDE2cHggNnB4fQoubmkuc217cGFkZGluZzo4cHggMTZweDtmb250LXNpemU6MTMuNXB4fQoubmkgc21hbGx7bWFyZ2luLWxlZnQ6YXV0bztjb2xvcjp2YXIoLS1mKTtmb250LXNpemU6MTEuNXB4fQptYWlue2ZsZXg6MTttaW4td2lkdGg6MDtwYWRkaW5nOjIwcHggMjRweCAxMDBweH0KLmJuYXZ7ZGlzcGxheTpub25lfQovKiBoZXJvICovCi5oZXJve3Bvc2l0aW9uOnJlbGF0aXZlO2JvcmRlci1yYWRpdXM6MjRweDtvdmVyZmxvdzpoaWRkZW47aGVpZ2h0OjM0MHB4O21hcmdpbi1ib3R0b206MzBweDtiYWNrZ3JvdW5kOnZhcigtLXMpO2JvcmRlcjoxcHggc29saWQgdmFyKC0tYnMpfQouc2xpZGV7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MDtvcGFjaXR5OjA7dHJhbnNpdGlvbjpvcGFjaXR5IC42cztkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6ZmxleC1lbmQ7cGFkZGluZzozNHB4IDM4cHggMzhweDtiYWNrZ3JvdW5kOmNlbnRlci9jb3Zlcjtwb2ludGVyLWV2ZW50czpub25lO2NvbG9yOiNmNWY1ZjZ9Ci5zbGlkZS5hcHB7Y3Vyc29yOnBvaW50ZXJ9Ci5zbGlkZS5vbntvcGFjaXR5OjE7cG9pbnRlci1ldmVudHM6YXV0b30KLnNsaWRlOjpiZWZvcmV7Y29udGVudDoiIjtwb3NpdGlvbjphYnNvbHV0ZTtpbnNldDowO2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDBkZWcscmdiYSgxMSwxMSwxMiwuOTYpIDYlLHJnYmEoMTEsMTEsMTIsLjU1KSA1NSUscmdiYSgxMSwxMSwxMiwuMikpLHJhZGlhbC1ncmFkaWVudChjaXJjbGUgYXQgODglIDglLHJnYmEoMTk2LDQzLDI4LC4zNSksdHJhbnNwYXJlbnQgNTUlKX0KLnNsaWRlPip7cG9zaXRpb246cmVsYXRpdmV9Ci5zbGlkZSAuaWNve3dpZHRoOjkycHg7aGVpZ2h0OjkycHg7Ym9yZGVyLXJhZGl1czoyMnB4O21hcmdpbi1yaWdodDoyMHB4O2JveC1zaGFkb3c6MCAxMHB4IDI4cHggcmdiYSgwLDAsMCwuNTUpO2ZvbnQtc2l6ZTozNHB4fQouc2xpZGUgaDJ7Zm9udC1zaXplOjMwcHg7bGluZS1oZWlnaHQ6MS4xNX0uc2xpZGUgcHtjb2xvcjojYzljOWQwO2ZvbnQtc2l6ZToxNC41cHg7bWFyZ2luLXRvcDo3cHg7bWF4LXdpZHRoOjYwMHB4O2Rpc3BsYXk6LXdlYmtpdC1ib3g7LXdlYmtpdC1saW5lLWNsYW1wOjI7LXdlYmtpdC1ib3gtb3JpZW50OnZlcnRpY2FsO292ZXJmbG93OmhpZGRlbn0KLnRhZ3tkaXNwbGF5OmlubGluZS1ibG9jaztmb250LXNpemU6MTEuNXB4O2ZvbnQtd2VpZ2h0OjgwMDtsZXR0ZXItc3BhY2luZzouOHB4O3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTtjb2xvcjp2YXIoLS1yMik7bWFyZ2luLWJvdHRvbTo4cHh9Ci5zbGlkZSAuY3Rhe21hcmdpbi1sZWZ0OmF1dG87YWxpZ24tc2VsZjpjZW50ZXJ9Ci5sdi1pbmZvey0tYzo5MCwxNTcsMjI0Oy0tb246I2ZmZn0ubHYtaW1wb3J0YW50ey0tYzoyMjYsNjQsNDI7LS1vbjojZmZmfS5sdi13YXJuey0tYzoyMjQsMTY1LDYzOy0tb246IzI0MTgwMH0ubHYtc3VjY2Vzc3stLWM6OTUsMTg0LDEyMjstLW9uOiMwNjIxMGZ9Ci5zbGlkZS5hbm46OmJlZm9yZXtiYWNrZ3JvdW5kOm5vbmV9Ci5zbGlkZS5hbm57YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTIwZGVnLHJnYmEodmFyKC0tYyksLjQ1KSxyZ2JhKHZhcigtLWMpLC4xNCkgNTUlLCMwYjBiMGMpLCMwYjBiMGN9Ci5zbGlkZS5hbm4uaW1ne2JhY2tncm91bmQtc2l6ZTpjb3ZlcjtiYWNrZ3JvdW5kLXBvc2l0aW9uOmNlbnRlcn0KLnNsaWRlLmFubi5pbWc6OmJlZm9yZXtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCg5MGRlZyxyZ2JhKDExLDExLDEyLC44OCkgMTIlLHJnYmEoMTEsMTEsMTIsLjUpIDYwJSxyZ2JhKDExLDExLDEyLC4xNSkpfQouc2xpZGUuYW5uIC5iaWd7cG9zaXRpb246YWJzb2x1dGU7cmlnaHQ6NDZweDt0b3A6NTAlO3RyYW5zZm9ybTp0cmFuc2xhdGVZKC01MCUpO29wYWNpdHk6LjM7bGluZS1oZWlnaHQ6MH0KLnNsaWRlLmFubiAuYmlnIHN2Z3t3aWR0aDoxNzBweDtoZWlnaHQ6MTcwcHg7ZmlsbDpub25lO3N0cm9rZTpyZ2IodmFyKC0tYykpO3N0cm9rZS13aWR0aDoxLjQ7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfQouc2xpZGUuYW5uLmltZyAuYmlne2Rpc3BsYXk6bm9uZX0KLnNsaWRlLmFubiAudHh7bWF4LXdpZHRoOm1pbig2NjBweCxjYWxjKDEwMCUgLSAyNDBweCkpfQouc2xpZGUuYW5uLmltZyAudHh7bWF4LXdpZHRoOm1pbig2NjBweCwxMDAlKX0KLnNsaWRlLmFubiBoMntmb250LXNpemU6MzRweH0KLnNsaWRlLmFubiBwe2Rpc3BsYXk6LXdlYmtpdC1ib3g7LXdlYmtpdC1saW5lLWNsYW1wOjM7LXdlYmtpdC1ib3gtb3JpZW50OnZlcnRpY2FsO292ZXJmbG93OmhpZGRlbjtmb250LXNpemU6MTZweDtsaW5lLWhlaWdodDoxLjY7Y29sb3I6I2U4ZThlZTttYXgtd2lkdGg6bm9uZTt3aGl0ZS1zcGFjZTpwcmUtd3JhcDt3b3JkLWJyZWFrOmJyZWFrLXdvcmR9Ci5zbGlkZS5hbm4gcCBhe2NvbG9yOiNmZmY7dGV4dC1kZWNvcmF0aW9uOnVuZGVybGluZX0KLnNsaWRlLmFubiAudGFne2NvbG9yOiNmZmY7YmFja2dyb3VuZDpyZ2JhKHZhcigtLWMpLC4zNSk7Ym9yZGVyOjFweCBzb2xpZCByZ2JhKHZhcigtLWMpLC42KTtwYWRkaW5nOjRweCAxMnB4O2JvcmRlci1yYWRpdXM6MTRweH0KLmFjdHtkaXNwbGF5OmZsZXg7Z2FwOjEwcHg7ZmxleC13cmFwOndyYXA7YWxpZ24taXRlbXM6Y2VudGVyO21hcmdpbi10b3A6MTRweH0KLmFidG57ZGlzcGxheTppbmxpbmUtZmxleDthbGlnbi1pdGVtczpjZW50ZXI7cGFkZGluZzo5cHggMjJweDtib3JkZXItcmFkaXVzOjIycHg7YmFja2dyb3VuZDpyZ2IodmFyKC0tYykpO2NvbG9yOnZhcigtLW9uKTtmb250LXdlaWdodDo3MDA7Zm9udC1zaXplOjEzLjVweDt0ZXh0LWRlY29yYXRpb246bm9uZTt0cmFuc2l0aW9uOi4xNXN9LmFidG46aG92ZXJ7ZmlsdGVyOmJyaWdodG5lc3MoMS4xMil9Ci5hY2R7ZGlzcGxheTppbmxpbmUtZmxleDthbGlnbi1pdGVtczpjZW50ZXI7Z2FwOjdweDtmb250LXNpemU6MTNweDtwYWRkaW5nOjZweCAxNHB4O2JvcmRlci1yYWRpdXM6MjJweDtiYWNrZ3JvdW5kOnZhcigtLXMyKTtib3JkZXI6MXB4IHNvbGlkIHJnYmEodmFyKC0tYyksLjUpO2NvbG9yOnZhcigtLWQpfQouYWNkIHN2Z3t3aWR0aDoxNXB4O2hlaWdodDoxNXB4O2ZpbGw6bm9uZTtzdHJva2U6Y3VycmVudENvbG9yO3N0cm9rZS13aWR0aDoyO3N0cm9rZS1saW5lY2FwOnJvdW5kO2ZsZXg6bm9uZX0uYWNkIGVte2ZvbnQtc3R5bGU6bm9ybWFsfQouYWNkIGJ7Zm9udDo2MDAgMTMuNXB4IHVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2U7Zm9udC12YXJpYW50LW51bWVyaWM6dGFidWxhci1udW1zO2NvbG9yOnZhcigtLXQpfQouYWNkLmRvbmUgYntjb2xvcjpyZ2IodmFyKC0tYykpfS5hY2QuZG9uZSBlbXtkaXNwbGF5Om5vbmV9Ci5zbGlkZSAuYWNke2JhY2tncm91bmQ6cmdiYSgwLDAsMCwuNDUpO2NvbG9yOiNlOGU4ZWV9LnNsaWRlIC5hY2QgYntjb2xvcjojZmZmfQouYWdyaWR7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoYXV0by1maWxsLG1pbm1heCgzMjBweCwxZnIpKTtnYXA6MTZweDttYXJnaW4tYm90dG9tOjhweH0KLmFjYXJke2JhY2tncm91bmQ6dmFyKC0tcyk7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1icyk7Ym9yZGVyLWxlZnQ6M3B4IHNvbGlkIHJnYih2YXIoLS1jKSk7Ym9yZGVyLXJhZGl1czoxNnB4O292ZXJmbG93OmhpZGRlbjthbmltYXRpb246dXAgLjM1cyBib3RofQouYWNhcmQucGFzdHtvcGFjaXR5Oi42fQouYWNhcmQgaW1ne2Rpc3BsYXk6YmxvY2s7d2lkdGg6MTAwJTthc3BlY3QtcmF0aW86MTYvODtvYmplY3QtZml0OmNvdmVyO2JhY2tncm91bmQ6dmFyKC0tczIpfQouYWNie3BhZGRpbmc6MTZweCAxOHB4IDE4cHh9Ci5haHtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDo4cHg7ZmxleC13cmFwOndyYXB9LmFoIHNtYWxse21hcmdpbi1sZWZ0OmF1dG87Y29sb3I6dmFyKC0tZik7Zm9udC1zaXplOjEycHh9Ci5hcGlsbHtmb250LXNpemU6MTEuNXB4O2ZvbnQtd2VpZ2h0OjcwMDtib3JkZXI6MXB4IHNvbGlkIHJnYmEodmFyKC0tYyksLjU1KTtjb2xvcjpyZ2IodmFyKC0tYykpO2JvcmRlci1yYWRpdXM6MTJweDtwYWRkaW5nOjJweCAxMHB4fQouYWNhcmQgaDN7Zm9udC1zaXplOjE4cHg7bGluZS1oZWlnaHQ6MS4zO21hcmdpbi10b3A6MTBweDt3b3JkLWJyZWFrOmJyZWFrLXdvcmR9Ci5hdHh7Y29sb3I6dmFyKC0tZCk7Zm9udC1zaXplOjE0LjVweDtsaW5lLWhlaWdodDoxLjc7bWFyZ2luLXRvcDo4cHg7d2hpdGUtc3BhY2U6cHJlLXdyYXA7d29yZC1icmVhazpicmVhay13b3JkfS5hdHggYXtjb2xvcjp2YXIoLS1yMil9Ci5hcGFzdHttYXJnaW4tdG9wOjIycHh9LmFwYXN0IHN1bW1hcnl7Y3Vyc29yOnBvaW50ZXI7Y29sb3I6dmFyKC0tZCk7Zm9udC1zaXplOjE0cHg7cGFkZGluZzo4cHggMDttYXJnaW4tYm90dG9tOjEwcHh9Ci5uaSBzbWFsbC5uYmR7YmFja2dyb3VuZDp2YXIoLS1yKTtjb2xvcjojZmZmO2JvcmRlci1yYWRpdXM6MTBweDtwYWRkaW5nOjAgN3B4O2ZvbnQtc2l6ZToxMXB4O2ZvbnQtd2VpZ2h0OjgwMH0KLmJuYXYgYnV0dG9ue3Bvc2l0aW9uOnJlbGF0aXZlfS5ibmF2IC5iZHtwb3NpdGlvbjphYnNvbHV0ZTt0b3A6NnB4O2xlZnQ6Y2FsYyg1MCUgKyA5cHgpO3dpZHRoOjhweDtoZWlnaHQ6OHB4O2JvcmRlci1yYWRpdXM6NTAlO2JhY2tncm91bmQ6dmFyKC0tcjIpfQouZG90c3twb3NpdGlvbjphYnNvbHV0ZTtsZWZ0OjUwJTt0cmFuc2Zvcm06dHJhbnNsYXRlWCgtNTAlKTtib3R0b206MTJweDtkaXNwbGF5OmZsZXg7Z2FwOjZweDt6LWluZGV4OjN9Ci5kb3RzIGl7d2lkdGg6N3B4O2hlaWdodDo3cHg7Ym9yZGVyLXJhZGl1czo1MCU7YmFja2dyb3VuZDpyZ2JhKDI1NSwyNTUsMjU1LC4zNSk7Y3Vyc29yOnBvaW50ZXI7dHJhbnNpdGlvbjouMnN9LmRvdHMgaS5vbntiYWNrZ3JvdW5kOiNmZmY7d2lkdGg6MjJweDtib3JkZXItcmFkaXVzOjVweH0KLmhhe3Bvc2l0aW9uOmFic29sdXRlO3RvcDo1MCU7dHJhbnNmb3JtOnRyYW5zbGF0ZVkoLTUwJSk7ei1pbmRleDozO3dpZHRoOjQycHg7aGVpZ2h0OjQycHg7Ym9yZGVyLXJhZGl1czo1MCU7Ym9yZGVyOjA7YmFja2dyb3VuZDpyZ2JhKDAsMCwwLC40NSk7Y29sb3I6I2ZmZjtmb250LXNpemU6MjJweDtvcGFjaXR5OjA7dHJhbnNpdGlvbjouMnM7YmFja2Ryb3AtZmlsdGVyOmJsdXIoNnB4KX0KLmhlcm86aG92ZXIgLmhhe29wYWNpdHk6MX0uaGEucHtsZWZ0OjEycHh9LmhhLm57cmlnaHQ6MTJweH0uaGE6aG92ZXJ7YmFja2dyb3VuZDp2YXIoLS1yKX0KLyogc2VjdGlvbnMgKi8KLnNlY3tkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMHB4O21hcmdpbjo4cHggMCAxNHB4fS5zZWMgaDJ7Zm9udC1zaXplOjIwcHh9LnNlYyBzcGFue2NvbG9yOnZhcigtLWYpO2ZvbnQtc2l6ZToxM3B4fQouc2VjIC5tb3Jle21hcmdpbi1sZWZ0OmF1dG87YmFja2dyb3VuZDpub25lO2JvcmRlcjowO2NvbG9yOnZhcigtLXIyKTtmb250LXNpemU6MTMuNXB4O2ZvbnQtd2VpZ2h0OjcwMDtwYWRkaW5nOjZweCAxMHB4O2JvcmRlci1yYWRpdXM6MTZweH0uc2VjIC5tb3JlOmhvdmVye2JhY2tncm91bmQ6cmdiYSgxOTYsNDMsMjgsLjEyKX0KLnJvd3tkaXNwbGF5OmZsZXg7Z2FwOjZweDtvdmVyZmxvdy14OmF1dG87cGFkZGluZy1ib3R0b206MTJweDttYXJnaW46MCAtNnB4IDIycHg7c2Nyb2xsLXNuYXAtdHlwZTp4IHByb3hpbWl0eX0KLnJvdz4qe3Njcm9sbC1zbmFwLWFsaWduOnN0YXJ0fQoudGlsZXt3aWR0aDoxNDZweDtmbGV4Om5vbmU7cGFkZGluZzoxMHB4IDZweDtib3JkZXItcmFkaXVzOjE2cHg7Y3Vyc29yOnBvaW50ZXI7dHJhbnNpdGlvbjouMTVzO3Bvc2l0aW9uOnJlbGF0aXZlO3RleHQtYWxpZ246bGVmdDthbmltYXRpb246dXAgLjM1cyBib3RofQoudGlsZTpob3ZlcntiYWNrZ3JvdW5kOnZhcigtLXMpfQoudGlsZSAuaWNve3dpZHRoOjEyNnB4O2hlaWdodDoxMjZweDtib3JkZXItcmFkaXVzOjI4cHg7Zm9udC1zaXplOjQ0cHg7Ym94LXNoYWRvdzowIDZweCAxOHB4IC02cHggcmdiYSgwLDAsMCwuNil9Ci50aWxlIC5ubXttYXJnaW4tdG9wOjEwcHg7d2hpdGUtc3BhY2U6bm9ybWFsO2Rpc3BsYXk6LXdlYmtpdC1ib3g7LXdlYmtpdC1saW5lLWNsYW1wOjI7LXdlYmtpdC1ib3gtb3JpZW50OnZlcnRpY2FsO292ZXJmbG93OmhpZGRlbjtsaW5lLWhlaWdodDoxLjM7Zm9udC1zaXplOjE0cHh9Ci50aWxlIC5tdHttYXJnaW4tdG9wOjNweH0KLnRpbGUgLm5ie3Bvc2l0aW9uOmFic29sdXRlO3RvcDoxMnB4O2xlZnQ6MTJweDtmb250LXNpemU6MTBweDtmb250LXdlaWdodDo4MDA7YmFja2dyb3VuZDp2YXIoLS1yKTtjb2xvcjojZmZmO2JvcmRlci1yYWRpdXM6OXB4O3BhZGRpbmc6MnB4IDhweH0KLndpZGV7d2lkdGg6MzMwcHg7ZmxleDpub25lO2JvcmRlci1yYWRpdXM6MThweDtvdmVyZmxvdzpoaWRkZW47Y3Vyc29yOnBvaW50ZXI7YmFja2dyb3VuZDp2YXIoLS1zKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWJzKTttYXJnaW46MCA2cHg7dHJhbnNpdGlvbjouMThzfQoud2lkZTpob3Zlcntib3JkZXItY29sb3I6dmFyKC0tcik7dHJhbnNmb3JtOnRyYW5zbGF0ZVkoLTNweCl9Ci53aWRlIC5zaG90e2FzcGVjdC1yYXRpbzoxNi85fQoud2lkZSAuY2l7cGFkZGluZzoxMnB4IDE0cHh9Ci5ncmlke2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KGF1dG8tZmlsbCxtaW5tYXgoMjEwcHgsMWZyKSk7Z2FwOjE2cHh9Ci5jYXJke3Bvc2l0aW9uOnJlbGF0aXZlO2JhY2tncm91bmQ6dmFyKC0tcyk7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1icyk7Ym9yZGVyLXJhZGl1czoxNnB4O292ZXJmbG93OmhpZGRlbjtjdXJzb3I6cG9pbnRlcjt0cmFuc2l0aW9uOi4xOHM7YW5pbWF0aW9uOnVwIC4zNXMgYm90aH0KQGtleWZyYW1lcyB1cHtmcm9te29wYWNpdHk6MDt0cmFuc2Zvcm06dHJhbnNsYXRlWSg4cHgpfX0KLmNhcmQ6aG92ZXJ7Ym9yZGVyLWNvbG9yOnZhcigtLXIpO3RyYW5zZm9ybTp0cmFuc2xhdGVZKC0zcHgpO2JveC1zaGFkb3c6MCAxNHB4IDMwcHggLTE0cHggcmdiYSgxOTYsNDMsMjgsLjU1KX0KLnNob3R7YXNwZWN0LXJhdGlvOjE2LzEwO2JhY2tncm91bmQ6dmFyKC0tczIpIGNlbnRlci9jb3Zlcn0KLmNpe2Rpc3BsYXk6ZmxleDtnYXA6MTFweDtwYWRkaW5nOjEycHg7YWxpZ24taXRlbXM6Y2VudGVyfQouaWNve3dpZHRoOjQ4cHg7aGVpZ2h0OjQ4cHg7Ym9yZGVyLXJhZGl1czoxMnB4O2JhY2tncm91bmQ6dmFyKC0tcikgY2VudGVyL2NvdmVyO2ZsZXg6bm9uZTtkaXNwbGF5OmdyaWQ7cGxhY2UtaXRlbXM6Y2VudGVyO2ZvbnQtd2VpZ2h0OjcwMDtmb250LXNpemU6MThweDtjb2xvcjojZmZmfQoubm17Zm9udC13ZWlnaHQ6NjAwO2ZvbnQtc2l6ZToxNC41cHg7d2hpdGUtc3BhY2U6bm93cmFwO292ZXJmbG93OmhpZGRlbjt0ZXh0LW92ZXJmbG93OmVsbGlwc2lzfQoubXR7Zm9udC1zaXplOjEycHg7Y29sb3I6dmFyKC0tZik7d2hpdGUtc3BhY2U6bm93cmFwO292ZXJmbG93OmhpZGRlbjt0ZXh0LW92ZXJmbG93OmVsbGlwc2lzfQouZmF2e3Bvc2l0aW9uOmFic29sdXRlO3RvcDo4cHg7cmlnaHQ6OHB4O3dpZHRoOjMwcHg7aGVpZ2h0OjMwcHg7Ym9yZGVyLXJhZGl1czo1MCU7YmFja2dyb3VuZDpyZ2JhKDExLDExLDEyLC42NSk7Ym9yZGVyOjA7Zm9udC1zaXplOjE1cHg7ZGlzcGxheTpncmlkO3BsYWNlLWl0ZW1zOmNlbnRlcjtvcGFjaXR5OjA7dHJhbnNpdGlvbjouMTVzO2JhY2tkcm9wLWZpbHRlcjpibHVyKDZweCk7Y29sb3I6I2ZmZn0KLmNhcmQ6aG92ZXIgLmZhdiwuZmF2Lm9ue29wYWNpdHk6MX0uZmF2Lm9ue2NvbG9yOnZhcigtLXIyKX0KQG1lZGlhKGhvdmVyOm5vbmUpey5mYXZ7b3BhY2l0eToxfX0KLmJhZGdle3Bvc2l0aW9uOmFic29sdXRlO3RvcDo5cHg7bGVmdDo5cHg7Zm9udC1zaXplOjEwLjVweDtmb250LXdlaWdodDo4MDA7YmFja2dyb3VuZDp2YXIoLS1yKTtjb2xvcjojZmZmO2JvcmRlci1yYWRpdXM6MTBweDtwYWRkaW5nOjJweCA5cHg7ei1pbmRleDoxfQouYmFkZ2UudXB7YmFja2dyb3VuZDojMWY0ZDMzO2NvbG9yOiM4YmUwYTh9Ci5jaGlwc3tkaXNwbGF5OmZsZXg7Z2FwOjhweDtvdmVyZmxvdy14OmF1dG87cGFkZGluZy1ib3R0b206NHB4O21hcmdpbi1ib3R0b206MThweDtzY3JvbGxiYXItd2lkdGg6bm9uZX0uY2hpcHM6Oi13ZWJraXQtc2Nyb2xsYmFye2Rpc3BsYXk6bm9uZX0KLmNoaXB7YmFja2dyb3VuZDp2YXIoLS1zKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWIpO2NvbG9yOnZhcigtLWQpO2JvcmRlci1yYWRpdXM6MjBweDtwYWRkaW5nOjdweCAxNnB4O2ZvbnQtc2l6ZToxMy41cHg7d2hpdGUtc3BhY2U6bm93cmFwO2ZsZXg6bm9uZTt0cmFuc2l0aW9uOi4xNXN9Ci5jaGlwOmhvdmVye2JvcmRlci1jb2xvcjojNTU1NTVjO2NvbG9yOnZhcigtLXQpfS5jaGlwLm9ue2JhY2tncm91bmQ6dmFyKC0tcik7Ym9yZGVyLWNvbG9yOnZhcigtLXIpO2NvbG9yOiNmZmZ9Ci5wdGl0bGV7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTRweDttYXJnaW4tYm90dG9tOjE2cHg7ZmxleC13cmFwOndyYXB9LnB0aXRsZSBoMXtmb250LXNpemU6MjZweH0ucHRpdGxlIHNlbGVjdHttYXJnaW4tbGVmdDphdXRvfQpzZWxlY3R7YmFja2dyb3VuZDp2YXIoLS1zKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWIpO2NvbG9yOnZhcigtLWQpO2JvcmRlci1yYWRpdXM6MjBweDtoZWlnaHQ6MzZweDtwYWRkaW5nOjAgMTRweDtmb250OmluaGVyaXQ7Zm9udC1zaXplOjEzcHg7b3V0bGluZTowfQouZHZwe2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7Z2FwOjE4cHg7bWFyZ2luLWJvdHRvbToyMnB4fS5kdnAgLmF2e3dpZHRoOjg0cHg7aGVpZ2h0Ojg0cHg7Zm9udC1zaXplOjMycHh9Ci5hdntib3JkZXItcmFkaXVzOjUwJTtvYmplY3QtZml0OmNvdmVyO2Rpc3BsYXk6Z3JpZDtwbGFjZS1pdGVtczpjZW50ZXI7Zm9udC13ZWlnaHQ6NzAwO2NvbG9yOiNmZmY7ZmxleDpub25lO2JhY2tncm91bmQ6dmFyKC0tczMpfQouZGV2c3tkaXNwbGF5OmZsZXg7Z2FwOjEycHg7b3ZlcmZsb3cteDphdXRvO3BhZGRpbmctYm90dG9tOjEwcHg7bWFyZ2luLWJvdHRvbToyMnB4fQouZHZje2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7Z2FwOjEwcHg7YmFja2dyb3VuZDp2YXIoLS1zKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWJzKTtib3JkZXItcmFkaXVzOjMwcHg7cGFkZGluZzo2cHggMThweCA2cHggNnB4O2ZsZXg6bm9uZTt0cmFuc2l0aW9uOi4xNXN9Ci5kdmM6aG92ZXJ7Ym9yZGVyLWNvbG9yOnZhcigtLXIpfS5kdmMgLmF2e3dpZHRoOjM4cHg7aGVpZ2h0OjM4cHh9Ci5kdmMgYntkaXNwbGF5OmJsb2NrO2ZvbnQtc2l6ZToxMy41cHg7dGV4dC1hbGlnbjpsZWZ0fS5kdmMgc21hbGx7Y29sb3I6dmFyKC0tZik7Zm9udC1zaXplOjExLjVweDtkaXNwbGF5OmJsb2NrO3RleHQtYWxpZ246bGVmdH0KLmVtcHR5e3RleHQtYWxpZ246Y2VudGVyO2NvbG9yOnZhcigtLWYpO3BhZGRpbmc6ODBweCAyMHB4O2xpbmUtaGVpZ2h0OjEuODtncmlkLWNvbHVtbjoxLy0xfS5lbXB0eSBie2Rpc3BsYXk6YmxvY2s7Zm9udC1zaXplOjQwcHg7bWFyZ2luLWJvdHRvbTo2cHh9Ci5idG57YmFja2dyb3VuZDp2YXIoLS1zKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWIpO2JvcmRlci1yYWRpdXM6MjJweDtwYWRkaW5nOjlweCAyMnB4O2ZvbnQtc2l6ZToxNHB4O2ZvbnQtd2VpZ2h0OjYwMDttYXJnaW4tdG9wOjEycHh9Ci5za2Vse2hlaWdodDoyMDBweDtib3JkZXItcmFkaXVzOjE2cHg7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoOTBkZWcsdmFyKC0tcyksdmFyKC0tczIpLHZhcigtLXMpKTtiYWNrZ3JvdW5kLXNpemU6MjAwJSAxMDAlO2FuaW1hdGlvbjpzayAxLjJzIGluZmluaXRlfQpAa2V5ZnJhbWVzIHNre3Rve2JhY2tncm91bmQtcG9zaXRpb246LTIwMCUgMH19Ci5mb290e3RleHQtYWxpZ246Y2VudGVyO2NvbG9yOnZhcigtLWYpO2ZvbnQtc2l6ZToxMnB4O21hcmdpbi10b3A6NDRweH0KLyogZGV0YXkgKi8KLmJhY2t7YmFja2dyb3VuZDpub25lO2JvcmRlcjowO2ZvbnQtc2l6ZToxNHB4O2NvbG9yOnZhcigtLWQpO2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7Z2FwOjZweDttYXJnaW4tYm90dG9tOjE0cHg7cGFkZGluZzo2cHggMTBweCA2cHggMH0uYmFjazpob3Zlcntjb2xvcjp2YXIoLS10KX0KLmRoe2Rpc3BsYXk6ZmxleDtnYXA6MjZweDthbGlnbi1pdGVtczpmbGV4LXN0YXJ0O21hcmdpbi1ib3R0b206MjJweH0KLmRoIC5pY297d2lkdGg6MTUwcHg7aGVpZ2h0OjE1MHB4O2JvcmRlci1yYWRpdXM6MzRweDtmb250LXNpemU6NThweDtib3gtc2hhZG93OjAgMTJweCAzNHB4IC04cHggcmdiYSgwLDAsMCwuNjUpfQouZGggaDF7Zm9udC1zaXplOjMycHg7bGluZS1oZWlnaHQ6MS4xNX0KLmRldi1se2NvbG9yOnZhcigtLXIyKTtmb250LXdlaWdodDo3MDA7Zm9udC1zaXplOjE1cHg7YmFja2dyb3VuZDpub25lO2JvcmRlcjowO3BhZGRpbmc6MDttYXJnaW4tdG9wOjZweDtkaXNwbGF5OmJsb2NrfS5kZXYtbDpob3Zlcnt0ZXh0LWRlY29yYXRpb246dW5kZXJsaW5lfQoudGFnbHtjb2xvcjp2YXIoLS1kKTtmb250LXNpemU6MTQuNXB4O21hcmdpbi10b3A6OHB4fQouc3RhdHN7ZGlzcGxheTpmbGV4O21hcmdpbjoxOHB4IDA7Ym9yZGVyLXRvcDoxcHggc29saWQgdmFyKC0tYnMpO2JvcmRlci1ib3R0b206MXB4IHNvbGlkIHZhcigtLWJzKTtwYWRkaW5nOjE0cHggMDtvdmVyZmxvdy14OmF1dG99Ci5zdGF0e2ZsZXg6MTttaW4td2lkdGg6MTEwcHg7dGV4dC1hbGlnbjpjZW50ZXI7cGFkZGluZzowIDE0cHg7Ym9yZGVyLXJpZ2h0OjFweCBzb2xpZCB2YXIoLS1icyl9LnN0YXQ6bGFzdC1jaGlsZHtib3JkZXI6MH0KLnN0YXQgYntkaXNwbGF5OmJsb2NrO2ZvbnQtc2l6ZToxNnB4fS5zdGF0IHNtYWxse2NvbG9yOnZhcigtLWYpO2ZvbnQtc2l6ZToxMnB4fQouYWdle2Rpc3BsYXk6aW5saW5lLWdyaWQ7cGxhY2UtaXRlbXM6Y2VudGVyO21pbi13aWR0aDozMHB4O2hlaWdodDoyNHB4O3BhZGRpbmc6MCA2cHg7Ym9yZGVyOjJweCBzb2xpZDtib3JkZXItcmFkaXVzOjZweDtmb250LXNpemU6MTJweDtmb250LXdlaWdodDo4MDB9Ci5hZ2UuYTB7Y29sb3I6IzVmYjg3YX0uYWdlLmE3e2NvbG9yOiM1YTlkZTB9LmFnZS5hMTJ7Y29sb3I6I2UwYTUzZn0uYWdlLmExNntjb2xvcjojZjA4YTNjfS5hZ2UuYTE4e2NvbG9yOiNlMjQwMmF9Ci5hY3Rze2Rpc3BsYXk6ZmxleDtnYXA6MTBweDthbGlnbi1pdGVtczpjZW50ZXI7ZmxleC13cmFwOndyYXA7bWFyZ2luLWJvdHRvbTo2cHh9Ci5nb3tiYWNrZ3JvdW5kOnZhcigtLXIpO2NvbG9yOiNmZmY7Ym9yZGVyOjA7Ym9yZGVyLXJhZGl1czoyNHB4O3BhZGRpbmc6MTJweCA0NnB4O2ZvbnQtd2VpZ2h0OjcwMDtmb250LXNpemU6MTVweDt0ZXh0LWRlY29yYXRpb246bm9uZTt0cmFuc2l0aW9uOi4xNXM7Ym94LXNoYWRvdzowIDZweCAxOHB4IC02cHggcmdiYSgxOTYsNDMsMjgsLjcpfS5nbzpob3ZlcntiYWNrZ3JvdW5kOnZhcigtLXIyKX0KLnBpbGx7YmFja2dyb3VuZDp2YXIoLS1zKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWIpO2JvcmRlci1yYWRpdXM6MjRweDtwYWRkaW5nOjExcHggMjBweDtmb250LXNpemU6MTRweDtmb250LXdlaWdodDo2MDA7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6N3B4fS5waWxsOmhvdmVye2JvcmRlci1jb2xvcjojNTU1NTVjfS5waWxsLm9ue2NvbG9yOnZhcigtLXIyKTtib3JkZXItY29sb3I6dmFyKC0tcil9Ci5zaG90c3tkaXNwbGF5OmZsZXg7Z2FwOjEycHg7b3ZlcmZsb3cteDphdXRvO3BhZGRpbmctYm90dG9tOjEycHg7bWFyZ2luOjE2cHggMCA4cHg7c2Nyb2xsLXNuYXAtdHlwZTp4IHByb3hpbWl0eTtwb3NpdGlvbjpyZWxhdGl2ZX0KLnNob3RzIGltZ3toZWlnaHQ6MzAwcHg7Ym9yZGVyLXJhZGl1czoxNHB4O2JvcmRlcjoxcHggc29saWQgdmFyKC0tYnMpO2N1cnNvcjp6b29tLWluO3Njcm9sbC1zbmFwLWFsaWduOnN0YXJ0O2ZsZXg6bm9uZTt0cmFuc2l0aW9uOi4xNXM7YmFja2dyb3VuZDp2YXIoLS1zMil9LnNob3RzIGltZzpob3Zlcntib3JkZXItY29sb3I6dmFyKC0tcil9Ci5ibGt7bWFyZ2luLXRvcDozMHB4fS5ibGsgaDN7Zm9udC1zaXplOjIwcHg7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6OHB4O21hcmdpbi1ib3R0b206MTJweH0uYmxrIGgzIGl7Zm9udC1zdHlsZTpub3JtYWw7Y29sb3I6dmFyKC0tZik7Zm9udC1zaXplOjE2cHh9Ci5kZXNje2NvbG9yOnZhcigtLWQpO2ZvbnQtc2l6ZToxNC41cHg7bGluZS1oZWlnaHQ6MS43NTt3aGl0ZS1zcGFjZTpwcmUtd3JhcDt3b3JkLWJyZWFrOmJyZWFrLXdvcmR9LmRlc2MuY2xhbXB7ZGlzcGxheTotd2Via2l0LWJveDstd2Via2l0LWxpbmUtY2xhbXA6Njstd2Via2l0LWJveC1vcmllbnQ6dmVydGljYWw7b3ZlcmZsb3c6aGlkZGVufQoubW9yZTJ7YmFja2dyb3VuZDpub25lO2JvcmRlcjowO2NvbG9yOnZhcigtLXIyKTtmb250LXNpemU6MTMuNXB4O2ZvbnQtd2VpZ2h0OjcwMDttYXJnaW4tdG9wOjhweDtwYWRkaW5nOjB9Ci50YWdze2Rpc3BsYXk6ZmxleDtnYXA6OHB4O2ZsZXgtd3JhcDp3cmFwO21hcmdpbi10b3A6MTRweH0udGFncyBzcGFue2JvcmRlcjoxcHggc29saWQgdmFyKC0tYik7Ym9yZGVyLXJhZGl1czoxOHB4O3BhZGRpbmc6NXB4IDE0cHg7Zm9udC1zaXplOjEyLjVweDtjb2xvcjp2YXIoLS1kKX0KLndue2JhY2tncm91bmQ6dmFyKC0tcyk7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1icyk7Ym9yZGVyLXJhZGl1czoxNnB4O3BhZGRpbmc6MTZweCAxOHB4fS53biBzbWFsbHtjb2xvcjp2YXIoLS1mKTtkaXNwbGF5OmJsb2NrO21hcmdpbi1ib3R0b206NnB4fQouaXRhYnt3aWR0aDoxMDAlO2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTtmb250LXNpemU6MTRweH0uaXRhYiB0ZHtwYWRkaW5nOjExcHggMDtib3JkZXItYm90dG9tOjFweCBzb2xpZCB2YXIoLS1icyl9Lml0YWIgdGQ6Zmlyc3QtY2hpbGR7Y29sb3I6dmFyKC0tZik7d2lkdGg6NDIlfS5pdGFiIHRyOmxhc3QtY2hpbGQgdGR7Ym9yZGVyOjB9Ci5zdXB7YmFja2dyb3VuZDp2YXIoLS1zKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWJzKTtib3JkZXItcmFkaXVzOjE2cHg7b3ZlcmZsb3c6aGlkZGVufQouc3VwIGEsLnN1cCBidXR0b257ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTJweDtwYWRkaW5nOjE0cHggMThweDtib3JkZXI6MDtiYWNrZ3JvdW5kOm5vbmU7d2lkdGg6MTAwJTt0ZXh0LWFsaWduOmxlZnQ7Zm9udC1zaXplOjE0cHg7dGV4dC1kZWNvcmF0aW9uOm5vbmU7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgdmFyKC0tYnMpfS5zdXA+KjpsYXN0LWNoaWxke2JvcmRlcjowfS5zdXAgYTpob3Zlciwuc3VwIGJ1dHRvbjpob3ZlcntiYWNrZ3JvdW5kOnZhcigtLXMzKX0KLyogbGlnaHRib3ggKi8KLmxie3Bvc2l0aW9uOmZpeGVkO2luc2V0OjA7YmFja2dyb3VuZDpyZ2JhKDAsMCwwLC45NCk7ZGlzcGxheTpub25lO2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO3otaW5kZXg6NjA7cGFkZGluZzoyMHB4fQoubGIub257ZGlzcGxheTpmbGV4fS5sYiBpbWd7bWF4LXdpZHRoOjEwMCU7bWF4LWhlaWdodDo5MnZoO2JvcmRlci1yYWRpdXM6MTBweDt1c2VyLXNlbGVjdDpub25lfQoubGIgYnV0dG9ue3Bvc2l0aW9uOmFic29sdXRlO2JhY2tncm91bmQ6cmdiYSgyNTUsMjU1LDI1NSwuMTIpO2JvcmRlcjowO2JvcmRlci1yYWRpdXM6NTAlO3dpZHRoOjQ2cHg7aGVpZ2h0OjQ2cHg7Zm9udC1zaXplOjI0cHg7Y29sb3I6I2ZmZn0KLmxiIC5se2xlZnQ6MTZweH0ubGIgLnJye3JpZ2h0OjE2cHh9LmxiIC5je3RvcDoxNnB4O3JpZ2h0OjE2cHh9LmxiIGJ1dHRvbjpob3ZlcntiYWNrZ3JvdW5kOnZhcigtLXIpfQoubGIgc3Bhbntwb3NpdGlvbjphYnNvbHV0ZTtib3R0b206MThweDtjb2xvcjojYzljOWQwO2ZvbnQtc2l6ZToxM3B4fQoudG9hc3R7cG9zaXRpb246Zml4ZWQ7bGVmdDo1MCU7Ym90dG9tOjM0cHg7dHJhbnNmb3JtOnRyYW5zbGF0ZVgoLTUwJSkgdHJhbnNsYXRlWSgyMHB4KTtiYWNrZ3JvdW5kOnZhcigtLXMzKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWIpO2JvcmRlci1yYWRpdXM6MTJweDtwYWRkaW5nOjExcHggMjBweDtmb250LXNpemU6MTMuNXB4O29wYWNpdHk6MDt0cmFuc2l0aW9uOi4yNXM7ei1pbmRleDo3MDtwb2ludGVyLWV2ZW50czpub25lfQoudG9hc3Qub257b3BhY2l0eToxO3RyYW5zZm9ybTp0cmFuc2xhdGVYKC01MCUpfQpAbWVkaWEobWF4LXdpZHRoOjk4MHB4KXsKICAucmFpbHtkaXNwbGF5Om5vbmV9LmJyYW5ke3dpZHRoOmF1dG99LmJyYW5kIC50e2Rpc3BsYXk6bm9uZX0KICBtYWlue3BhZGRpbmc6MTRweCAxNHB4IDk2cHh9CiAgLmJuYXZ7ZGlzcGxheTpmbGV4O3Bvc2l0aW9uOmZpeGVkO2xlZnQ6MDtyaWdodDowO2JvdHRvbTowO3otaW5kZXg6MzA7YmFja2dyb3VuZDp2YXIoLS1oYik7YmFja2Ryb3AtZmlsdGVyOmJsdXIoMThweCk7Ym9yZGVyLXRvcDoxcHggc29saWQgdmFyKC0tYnMpO3BhZGRpbmctYm90dG9tOmVudihzYWZlLWFyZWEtaW5zZXQtYm90dG9tKX0KICAuYm5hdiBidXR0b257ZmxleDoxO2JhY2tncm91bmQ6bm9uZTtib3JkZXI6MDtwYWRkaW5nOjlweCAwIDhweDtmb250LXNpemU6MTFweDtjb2xvcjp2YXIoLS1mKTtkaXNwbGF5OmZsZXg7ZmxleC1kaXJlY3Rpb246Y29sdW1uO2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MnB4fQogIC5ibmF2IGJ1dHRvbiAuZXtmb250LXNpemU6MTlweH0uYm5hdiBidXR0b24ub257Y29sb3I6dmFyKC0tcjIpO2ZvbnQtd2VpZ2h0OjcwMH0KfQpAbWVkaWEobWF4LXdpZHRoOjY0MHB4KXsKICBoZWFkZXJ7cGFkZGluZzo4cHggMTJweH0uc2VhcmNoIGtiZHtkaXNwbGF5Om5vbmV9CiAgLmhlcm97aGVpZ2h0OjI4MHB4O2JvcmRlci1yYWRpdXM6MThweDttYXJnaW4tYm90dG9tOjIycHh9LnNsaWRle3BhZGRpbmc6MjBweH0uc2xpZGUgaDJ7Zm9udC1zaXplOjIxcHh9LnNsaWRlIC5pY297d2lkdGg6NjJweDtoZWlnaHQ6NjJweDttYXJnaW4tcmlnaHQ6MTJweH0uc2xpZGUgLmN0YXtkaXNwbGF5Om5vbmV9CiAgLnNsaWRlLmFubiAuYmlne2Rpc3BsYXk6bm9uZX0uc2xpZGUuYW5uIC50eCwuc2xpZGUuYW5uLmltZyAudHh7bWF4LXdpZHRoOjEwMCV9LnNsaWRlLmFubiBoMntmb250LXNpemU6MjJweH0uc2xpZGUuYW5uIHB7Zm9udC1zaXplOjE0cHg7LXdlYmtpdC1saW5lLWNsYW1wOjN9LmFncmlke2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnJ9LmFjdHttYXJnaW4tdG9wOjEwcHh9Lmhhe2Rpc3BsYXk6bm9uZX0KICAuZ3JpZHtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KDIsMWZyKTtnYXA6MTBweH0udGlsZXt3aWR0aDoxMTZweH0udGlsZSAuaWNve3dpZHRoOjEwMHB4O2hlaWdodDoxMDBweDtib3JkZXItcmFkaXVzOjIzcHg7Zm9udC1zaXplOjM2cHh9LndpZGV7d2lkdGg6MjcwcHh9CiAgLmRoe2dhcDoxNnB4fS5kaCAuaWNve3dpZHRoOjk2cHg7aGVpZ2h0Ojk2cHg7Ym9yZGVyLXJhZGl1czoyM3B4O2ZvbnQtc2l6ZTozOHB4fS5kaCBoMXtmb250LXNpemU6MjJweH0uZ297ZmxleDoxO3RleHQtYWxpZ246Y2VudGVyO3BhZGRpbmc6MTJweCAxMHB4fQogIC5zaG90cyBpbWd7aGVpZ2h0OjIzMHB4fS5sYiAubCwubGIgLnJye2Rpc3BsYXk6bm9uZX0uc3RhdHttaW4td2lkdGg6OTZweDtwYWRkaW5nOjAgOHB4fQp9Cjwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CjxoZWFkZXI+CiAgPGRpdiBjbGFzcz0iYnJhbmQiIGlkPSJob21lIj48ZGl2IGNsYXNzPSJtYXJrIj7ilrY8L2Rpdj48c3BhbiBjbGFzcz0idCI+Vm9uU3RvcmU8L3NwYW4+PC9kaXY+CiAgPGxhYmVsIGNsYXNzPSJzZWFyY2giPjxzcGFuIHN0eWxlPSJvcGFjaXR5Oi42Ij7ijJU8L3NwYW4+PGlucHV0IGlkPSJxIiBwbGFjZWhvbGRlcj0iVXlndWxhbWEsIG95dW4gdmV5YSBnZWxpxZ90aXJpY2kgYXJhIiBhdXRvY29tcGxldGU9Im9mZiI+PGtiZD4vPC9rYmQ+PGRpdiBjbGFzcz0ic3VnIiBpZD0ic3VnIj48L2Rpdj48L2xhYmVsPgogIDxidXR0b24gY2xhc3M9ImhidG4iIGlkPSJ0aGVtZSIgdGl0bGU9IkHDp8SxayAvIGtveXUgdGVtYSI+4peQPC9idXR0b24+CiAgPGJ1dHRvbiBjbGFzcz0iaGJ0biIgaWQ9InJlZnJlc2giIHRpdGxlPSJZZW5pbGUiPuKGuzwvYnV0dG9uPgo8L2hlYWRlcj4KPGRpdiBjbGFzcz0ic2hlbGwiPgogIDxuYXYgY2xhc3M9InJhaWwiIGlkPSJyYWlsIj48L25hdj4KICA8bWFpbiBpZD0ibWFpbiI+PGRpdiBpZD0idmlldyI+PC9kaXY+PGRpdiBjbGFzcz0iZm9vdCIgaWQ9ImZvb3QiPjwvZGl2PjwvbWFpbj4KPC9kaXY+CjxuYXYgY2xhc3M9ImJuYXYiIGlkPSJibmF2Ij48L25hdj4KPGRpdiBjbGFzcz0ibGIiIGlkPSJsYiI+PGJ1dHRvbiBjbGFzcz0iYyIgaWQ9ImxjIj7DlzwvYnV0dG9uPjxidXR0b24gY2xhc3M9ImwiIGlkPSJscCI+4oC5PC9idXR0b24+PGltZyBpZD0ibGJpIiBhbHQ9IiI+PGJ1dHRvbiBjbGFzcz0icnIiIGlkPSJsbiI+4oC6PC9idXR0b24+PHNwYW4gaWQ9ImxibiI+PC9zcGFuPjwvZGl2Pgo8ZGl2IGNsYXNzPSJ0b2FzdCIgaWQ9InRvYXN0Ij48L2Rpdj4KPHNjcmlwdD4KLyogS3VsbGFuxLFjxLEgYWTEsSBTT1JVTE1BWjogVm9uQ29uc29sZSB5w7xrbGVya2VuIHNheWZheWEgZ8O2bWVyIC8gZ2l0aHViLmlvIGFkcmVzaW5kZW4gYnVsdW51ciAvIHlva3NhIGF5bsSxIGtsYXPDtnJkZWtpIHN0b3JlLmpzb24gb2t1bnVyLiAqLwp3aW5kb3cuVk9OU1RPUkVfQ0ZHPS8qX19WT05fQ0ZHX18qL251bGw7CmNvbnN0IExTX0NBQ0hFPSd2b25zdG9yZV9jYWNoZV92NicsTFNfRkFWPSd2b25zdG9yZV9mYXYnLExTX1VJPSd2b25zdG9yZV91aScsTFNfQU5DPSd2b25zdG9yZV9hbm5fY2FjaGUnLExTX0FOUz0ndm9uc3RvcmVfYW5uX3NlZW4nOwpjb25zdCBHQU1FUz1bJ0Frc2l5b24nLCdNYWNlcmEnLCdCdWxtYWNhJywnU3RyYXRlamknLCdTaW3DvGxhc3lvbicsJ1lhcsSxxZ8nLCdTcG9yJywnUm9sJ107CmNvbnN0IFRBQlM9W1snaG9tZScsJ/Cfj6AnLCdLZcWfZmV0J10sWydnYW1lcycsJ/Cfjq4nLCdPeXVubGFyJ10sWydhcHBzJywn8J+nqScsJ1V5Z3VsYW1hbGFyJ10sWydhbm4nLCfwn5OiJywnRHV5dXJ1bGFyJ10sWydsaWInLCfimaUnLCdLaXRhcGzEscSfxLFtJ11dOwpjb25zdCBjZmc9T2JqZWN0LmFzc2lnbih7b3duZXI6JycscmVwbzondm9uc3RvcmUnfSx3aW5kb3cuVk9OU1RPUkVfQ0ZHfHx7fSk7CmNvbnN0IGhtPWxvY2F0aW9uLmhvc3RuYW1lLm1hdGNoKC9eKC4rKVwuZ2l0aHViXC5pbyQvKTsKaWYoaG0pe2NmZy5vd25lcj1obVsxXTtjb25zdCBwPWxvY2F0aW9uLnBhdGhuYW1lLnNwbGl0KCcvJylbMV07aWYocCYmcCE9PSdpbmRleC5odG1sJyljZmcucmVwbz1wO30KY29uc3QgcXM9bmV3IFVSTFNlYXJjaFBhcmFtcyhsb2NhdGlvbi5zZWFyY2gpOwppZihxcy5nZXQoJ293bmVyJykpY2ZnLm93bmVyPXFzLmdldCgnb3duZXInKTtpZihxcy5nZXQoJ3JlcG8nKSljZmcucmVwbz1xcy5nZXQoJ3JlcG8nKTsKCmxldCBhcHBzPVtdLGFubnM9W10sdGFiPSdob21lJyxjYXQ9JycsZGV2Rj0nJyxzb3J0PSduZXcnLGhlcm9UPW51bGwsaW5BcHA9ZmFsc2U7CmxldCB1aT17fTt0cnl7dWk9SlNPTi5wYXJzZShsb2NhbFN0b3JhZ2UuZ2V0SXRlbShMU19VSSl8fCd7fScpfWNhdGNoKGUpe30KY29uc3Qgc2F2ZVVpPSgpPT57dHJ5e2xvY2FsU3RvcmFnZS5zZXRJdGVtKExTX1VJLEpTT04uc3RyaW5naWZ5KHVpKSl9Y2F0Y2goZSl7fX07CmxldCBmYXZzPVtdO3RyeXtmYXZzPUpTT04ucGFyc2UobG9jYWxTdG9yYWdlLmdldEl0ZW0oTFNfRkFWKXx8J1tdJyl9Y2F0Y2goZSl7fQpjb25zdCAkPWlkPT5kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7CmNvbnN0IGVzYz1zPT5TdHJpbmcocz09bnVsbD8nJzpzKS5yZXBsYWNlKC9bJjw+IiddL2csYz0+KHsnJic6JyZhbXA7JywnPCc6JyZsdDsnLCc+JzonJmd0OycsJyInOicmcXVvdDsnLCInIjonJiMzOTsnfVtjXSkpOwpjb25zdCBiZz11PT51P2BiYWNrZ3JvdW5kLWltYWdlOnVybCgnJHtTdHJpbmcodSkucmVwbGFjZSgvJy9nLCclMjcnKX0nKWA6Jyc7CmNvbnN0IGh1ZT1uPT57bGV0IGg9MDtmb3IoY29uc3QgYyBvZiBTdHJpbmcobnx8Jz8nKSloPShoKjMxK2MuY2hhckNvZGVBdCgwKSklMzYwO3JldHVybiBofTsKY29uc3QgaWNvU3R5bGU9YT0+YS5pY29uP2JnKGEuaWNvbik6YGJhY2tncm91bmQ6aHNsKCR7aHVlKGEubmFtZSl9LDU1JSwzOCUpYDsKY29uc3QgdHM9YT0+RGF0ZS5wYXJzZShhLnVwZGF0ZWRBdHx8YS5saXN0ZWRBdHx8JycpfHwwLCBscz1hPT5EYXRlLnBhcnNlKGEubGlzdGVkQXR8fCcnKXx8MDsKY29uc3QgREFZPTg2NGU1LCBpc0dhbWU9YT0+R0FNRVMuaW5jbHVkZXMoYS50eXBlKTsKY29uc3QgZmRhdGU9dD0+dD9uZXcgRGF0ZSh0KS50b0xvY2FsZURhdGVTdHJpbmcoJ3RyLVRSJyx7ZGF5OidudW1lcmljJyxtb250aDonbG9uZycseWVhcjonbnVtZXJpYyd9KTon4oCUJzsKZnVuY3Rpb24gYWdvKHQpe2lmKCF0KXJldHVybifigJQnO2NvbnN0IGQ9TWF0aC5mbG9vcigoRGF0ZS5ub3coKS10KS9EQVkpO2lmKGQ8MSlyZXR1cm4nQnVnw7xuJztpZihkPDIpcmV0dXJuJ0TDvG4nO2lmKGQ8MzApcmV0dXJuIGQrJyBnw7xuIMO2bmNlJztyZXR1cm4gZmRhdGUodCl9CmZ1bmN0aW9uIHRvYXN0KG0pe2NvbnN0IHQ9JCgndG9hc3QnKTt0LnRleHRDb250ZW50PW07dC5jbGFzc0xpc3QuYWRkKCdvbicpO2NsZWFyVGltZW91dCh0b2FzdC50KTt0b2FzdC50PXNldFRpbWVvdXQoKCk9PnQuY2xhc3NMaXN0LnJlbW92ZSgnb24nKSwyMjAwKX0KY29uc3QgbGlua2lmeT10PT5lc2ModCkucmVwbGFjZSgvKGh0dHBzPzpcL1wvW15cczxdKykvZywnPGEgaHJlZj0iJDEiIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj4kMTwvYT4nKTsKY29uc3QgYWdlQ2xzPWE9Pih7JzMrJzonYTAnLCc3Kyc6J2E3JywnMTIrJzonYTEyJywnMTYrJzonYTE2JywnMTgrJzonYTE4J31bYV18fCdhMCcpOwpjb25zdCBhdmF0YXI9KG4scCxjbCk9PnA/YDxpbWcgY2xhc3M9ImF2ICR7Y2x8fCcnfSIgc3JjPSIke2VzYyhwKX0iIGFsdD0iIj5gOmA8ZGl2IGNsYXNzPSJhdiAke2NsfHwnJ30iIHN0eWxlPSJiYWNrZ3JvdW5kOmhzbCgke2h1ZShuKX0sNTAlLDQwJSkiPiR7ZXNjKChufHwnPycpWzBdKX08L2Rpdj5gOwoKLyogLS0tLSB2ZXJpIC0tLS0gKi8KYXN5bmMgZnVuY3Rpb24gZ2V0SnNvbihuYW1lKXsKICBjb25zdCB1cmxzPVtdOwogIGlmKGNmZy5vd25lcil1cmxzLnB1c2goYGh0dHBzOi8vcmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbS8ke2NmZy5vd25lcn0vJHtjZmcucmVwb30vbWFpbi8ke25hbWV9P3Q9JHtEYXRlLm5vdygpfWApOwogIHVybHMucHVzaChuYW1lKyc/dD0nK0RhdGUubm93KCkpOwogIGZvcihjb25zdCB1IG9mIHVybHMpe3RyeXtjb25zdCByPWF3YWl0IGZldGNoKHUse2NhY2hlOiduby1zdG9yZSd9KTtpZighci5vayljb250aW51ZTtyZXR1cm4gYXdhaXQgci5qc29uKCl9Y2F0Y2goZSl7fX0KICByZXR1cm4gbnVsbDsKfQphc3luYyBmdW5jdGlvbiBsb2FkKGZvcmNlKXsKICBsZXQgYz1udWxsO3RyeXtjPUpTT04ucGFyc2UobG9jYWxTdG9yYWdlLmdldEl0ZW0oTFNfQ0FDSEUpfHwnbnVsbCcpfWNhdGNoKGUpe30KICB0cnl7YW5ucz1KU09OLnBhcnNlKGxvY2FsU3RvcmFnZS5nZXRJdGVtKExTX0FOQyl8fCdbXScpfWNhdGNoKGUpe30KICBpZihjJiZBcnJheS5pc0FycmF5KGMuYXBwcykmJiFmb3JjZSl7YXBwcz1jLmFwcHM7cm91dGUoKX1lbHNleyQoJ3ZpZXcnKS5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImdyaWQiPicrJzxkaXYgY2xhc3M9InNrZWwiPjwvZGl2PicucmVwZWF0KDgpKyc8L2Rpdj4nfQogIGNvbnN0IFtqLGFqXT1hd2FpdCBQcm9taXNlLmFsbChbZ2V0SnNvbignc3RvcmUuanNvbicpLGdldEpzb24oJ2Fubm91bmNlbWVudHMuanNvbicpXSk7CiAgaWYoYWomJkFycmF5LmlzQXJyYXkoYWouYW5ub3VuY2VtZW50cykpe2FubnM9YWouYW5ub3VuY2VtZW50czt0cnl7bG9jYWxTdG9yYWdlLnNldEl0ZW0oTFNfQU5DLEpTT04uc3RyaW5naWZ5KGFubnMpKX1jYXRjaChlKXt9fQogIGlmKGomJkFycmF5LmlzQXJyYXkoai5hcHBzKSl7YXBwcz1qLmFwcHMuZmlsdGVyKGE9PmEmJmEuaWQmJmEudXJsJiZhLmxpc3RlZCE9PWZhbHNlKTt0cnl7bG9jYWxTdG9yYWdlLnNldEl0ZW0oTFNfQ0FDSEUsSlNPTi5zdHJpbmdpZnkoe2FwcHMsYXQ6RGF0ZS5ub3coKX0pKX1jYXRjaChlKXt9aWYoZm9yY2UpdG9hc3QoJ0xpc3RlIHllbmlsZW5kaScpfQogIGVsc2UgaWYoIShjJiZjLmFwcHMpKXthcHBzPW51bGx9ZWxzZSBpZihmb3JjZSl0b2FzdCgnWWVuaWxlbmVtZWRpLCBrYXnEsXRsxLEgbGlzdGUgZ8O2c3RlcmlsaXlvcicpOwogIHJvdXRlKCk7Cn0KLyogLS0tLSBkdXl1cnVsYXI6IHphbWFubGFtYSwgZ8O2cnNlbCwgZMO8xJ9tZSwgZ2VyaSBzYXnEsW0gLS0tLSAqLwpjb25zdCBhdHM9KHYsZW9kKT0+e2lmKCF2KXJldHVybiBudWxsO3Y9U3RyaW5nKHYpO2lmKC9eXGR7NH0tXGR7Mn0tXGR7Mn0kLy50ZXN0KHYpKXYrPWVvZD8nVDIzOjU5OjU5JzonVDAwOjAwJztjb25zdCB0PURhdGUucGFyc2Uodik7cmV0dXJuIGlzTmFOKHQpP251bGw6dH07CmNvbnN0IGFzdGF0ZT1hPT57Y29uc3Qgbj1EYXRlLm5vdygpLGI9YXRzKGEuc3RhcnRBdCksZT1hdHMoYS51bnRpbCwxKTtpZihiIT09bnVsbCYmYj5uKXJldHVybidzY2hlZHVsZWQnO2lmKGUhPT1udWxsJiZlPG4pcmV0dXJuJ2V4cGlyZWQnO3JldHVybidsaXZlJ307CmNvbnN0IFJBTks9e2ltcG9ydGFudDozLHdhcm46MixzdWNjZXNzOjEsaW5mbzowfTsKY29uc3Qgc3ZnaT1wPT5gPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj4ke3B9PC9zdmc+YDsKY29uc3QgQU5OTFY9e2luZm86e3Q6J0JpbGdpJyxpOnN2Z2koJzxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMTIgMTF2NU0xMiA4aC4wMSIvPicpfSwKICBpbXBvcnRhbnQ6e3Q6J8OWbmVtbGknLGk6c3ZnaSgnPHBhdGggZD0iTTMgMTF2MmExIDEgMCAwMDEgMWgybDUgNFY2TDYgMTBINGExIDEgMCAwMC0xIDF6Ii8+PHBhdGggZD0iTTE1LjUgOC41YTUgNSAwIDAxMCA3TTE4IDZhOC41IDguNSAwIDAxMCAxMiIvPicpfSwKICB3YXJuOnt0OidVeWFyxLEnLGk6c3ZnaSgnPHBhdGggZD0iTTEwLjMgMy45TDIuNCAxOGEyIDIgMCAwMDEuNyAzaDE1LjhhMiAyIDAgMDAxLjctM0wxMy43IDMuOWEyIDIgMCAwMC0zLjQgMHoiLz48cGF0aCBkPSJNMTIgOXY0TTEyIDE3aC4wMSIvPicpfSwKICBzdWNjZXNzOnt0OidZZW5pbGlrJyxpOnN2Z2koJzxwYXRoIGQ9Ik0xMiAzbDEuOCA0LjdMMTguNSA5LjVsLTQuNyAxLjhMMTIgMTZsLTEuOC00LjdMNS41IDkuNWw0LjctMS44eiIvPjxwYXRoIGQ9Ik0xOSAxNWwuNyAxLjggMS44LjctMS44LjdMMTkgMjBsLS43LTEuOC0xLjgtLjcgMS44LS43eiIvPicpfX07CmNvbnN0IENMSz1zdmdpKCc8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBhdGggZD0iTTEyIDd2NWwzIDIiLz4nKTsKY29uc3QgYWx2PWE9PkFOTkxWW2EmJmEubGV2ZWxdP2EubGV2ZWw6J2luZm8nOwpjb25zdCBhaW1nPWE9Pi9eKGh0dHBzOlwvXC98ZGF0YTppbWFnZVwvKS8udGVzdChTdHJpbmcoYS5pbWFnZXx8JycpKT9hLmltYWdlOicnOwpjb25zdCBzYWZlVXJsPXU9Pi9eaHR0cHM/OlwvXC9cUyskL2kudGVzdChTdHJpbmcodXx8JycpLnRyaW0oKSk/U3RyaW5nKHUpLnRyaW0oKTonJzsKY29uc3QgYWN0aXZlQW5ucz0oKT0+YW5ucy5maWx0ZXIoYT0+YSYmYS50aXRsZSYmYXN0YXRlKGEpPT09J2xpdmUnKS5zb3J0KCh4LHkpPT4oeS5waW5uZWQ/MTowKS0oeC5waW5uZWQ/MTowKXx8UkFOS1thbHYoeSldLVJBTktbYWx2KHgpXXx8U3RyaW5nKHkuc3RhcnRBdHx8eS5hdHx8JycpLmxvY2FsZUNvbXBhcmUoU3RyaW5nKHguc3RhcnRBdHx8eC5hdHx8JycpKSk7CmNvbnN0IHBhc3RBbm5zPSgpPT5hbm5zLmZpbHRlcihhPT5hJiZhLnRpdGxlJiZhc3RhdGUoYSk9PT0nZXhwaXJlZCcpLnNvcnQoKHgseSk9PihhdHMoeS51bnRpbCwxKXx8MCktKGF0cyh4LnVudGlsLDEpfHwwKSkuc2xpY2UoMCwxMCk7CmxldCBhbm5TZWVuPVtdO3RyeXthbm5TZWVuPUpTT04ucGFyc2UobG9jYWxTdG9yYWdlLmdldEl0ZW0oTFNfQU5TKXx8J1tdJyl9Y2F0Y2goZSl7fQpjb25zdCBha2V5PWE9PmEuaWQrJ0AnKyhhLnJldnx8MCk7CmNvbnN0IHVuc2Vlbk49KCk9PmFjdGl2ZUFubnMoKS5maWx0ZXIoYT0+IWFublNlZW4uaW5jbHVkZXMoYWtleShhKSkpLmxlbmd0aDsKZnVuY3Rpb24gbWFya0FublNlZW4obCl7bC5mb3JFYWNoKGE9PntpZighYW5uU2Vlbi5pbmNsdWRlcyhha2V5KGEpKSlhbm5TZWVuLnB1c2goYWtleShhKSl9KTthbm5TZWVuPWFublNlZW4uc2xpY2UoLTMwMCk7dHJ5e2xvY2FsU3RvcmFnZS5zZXRJdGVtKExTX0FOUyxKU09OLnN0cmluZ2lmeShhbm5TZWVuKSl9Y2F0Y2goZSl7fX0KY29uc3QgY2RIdG1sPWE9Pntjb25zdCB0PWF0cyhhLmNvdW50ZG93blRvKTtyZXR1cm4gdD09PW51bGw/Jyc6YDxzcGFuIGNsYXNzPSJhY2QiIGRhdGEtY2Q9IiR7dH0iPiR7Q0xLfSR7YS5jb3VudGRvd25MYWJlbD9gPGVtPiR7ZXNjKGEuY291bnRkb3duTGFiZWwpfTwvZW0+YDonJ308Yj48L2I+PC9zcGFuPmB9Owpjb25zdCBhY3RIdG1sPShhLHUpPT57Y29uc3QgYz1jZEh0bWwoYSksYj11JiZhLmJ0blRleHQ/YDxhIGNsYXNzPSJhYnRuIiBocmVmPSIke2VzYyh1KX0iIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj4ke2VzYyhhLmJ0blRleHQpfTwvYT5gOicnO3JldHVybiBjfHxiP2A8ZGl2IGNsYXNzPSJhY3QiPiR7Y30ke2J9PC9kaXY+YDonJ307CmZ1bmN0aW9uIGNkVGV4dChtcyl7aWYobXM8PTApcmV0dXJuIG51bGw7Y29uc3Qgcz1NYXRoLmZsb29yKG1zLzEwMDApLGQ9TWF0aC5mbG9vcihzLzg2NDAwKSxoPU1hdGguZmxvb3IocyU4NjQwMC8zNjAwKSxtPU1hdGguZmxvb3IocyUzNjAwLzYwKSxwPW49PlN0cmluZyhuKS5wYWRTdGFydCgyLCcwJyk7cmV0dXJuKGQ/ZCsnIGfDvG4gJzonJykrcChoKSsnOicrcChtKSsnOicrcChzJTYwKX0KZnVuY3Rpb24gdGlja0NkKCl7Y29uc3Qgbj1EYXRlLm5vdygpO2RvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLWNkXScpLmZvckVhY2goZWw9Pntjb25zdCB0PWNkVGV4dCgrZWwuZGF0YXNldC5jZC1uKSxiPWVsLnF1ZXJ5U2VsZWN0b3IoJ2InKTtpZighYilyZXR1cm47ZWwuY2xhc3NMaXN0LnRvZ2dsZSgnZG9uZScsdD09PW51bGwpO2IudGV4dENvbnRlbnQ9dD09PW51bGw/J1phbWFuxLEgZ2VsZGknOnR9KX0KY29uc3QgYW5uU2lnPSgpPT5hbm5zLm1hcChhPT5hJiZhLmlkKyc6Jythc3RhdGUoYSkpLmpvaW4oJ3wnKTtsZXQgc2lnTGFzdD0nJzsKZnVuY3Rpb24gYW5uU2xpZGUoeCxrKXtjb25zdCBsdj1hbHYoeCksTD1BTk5MVltsdl0saW1nPWFpbWcoeCksdT1zYWZlVXJsKHguYnRuVXJsKTsKICByZXR1cm4gYDxkaXYgY2xhc3M9InNsaWRlIGFubiBsdi0ke2x2fSR7aW1nPycgaW1nJzonJ30gJHtrPycnOidvbid9IiBkYXRhLWFubj0iMSIke2ltZz9gIHN0eWxlPSIke2VzYyhiZyhpbWcpKX0iYDonJ30+PHNwYW4gY2xhc3M9ImJpZyI+JHtMLml9PC9zcGFuPjxkaXYgY2xhc3M9InR4Ij48c3BhbiBjbGFzcz0idGFnIj4ke0wudH08L3NwYW4+PGgyPiR7ZXNjKHgudGl0bGUpfTwvaDI+JHt4LnRleHQ/YDxwPiR7bGlua2lmeSh4LnRleHQpfTwvcD5gOicnfSR7YWN0SHRtbCh4LHUpfTwvZGl2PjwvZGl2PmB9CmZ1bmN0aW9uIGFjYXJkKGEsaSxwYXN0KXtjb25zdCBsdj1hbHYoYSksTD1BTk5MVltsdl0saW1nPWFpbWcoYSksdT1zYWZlVXJsKGEuYnRuVXJsKSx3PWF0cyhhLnN0YXJ0QXQpfHwoYS5hdD9EYXRlLnBhcnNlKGEuYXQpOjApOwogIHJldHVybiBgPGFydGljbGUgY2xhc3M9ImFjYXJkIGx2LSR7bHZ9JHtwYXN0PycgcGFzdCc6Jyd9IiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OiR7TWF0aC5taW4oaXx8MCwxMCkqNDB9bXMiPiR7aW1nP2A8aW1nIHNyYz0iJHtlc2MoaW1nKX0iIGFsdD0iIiBsb2FkaW5nPSJsYXp5Ij5gOicnfTxkaXYgY2xhc3M9ImFjYiI+PGRpdiBjbGFzcz0iYWgiPjxzcGFuIGNsYXNzPSJhcGlsbCI+JHtMLnR9PC9zcGFuPiR7YS5waW5uZWQ/JzxzcGFuIGNsYXNzPSJhcGlsbCI+U2FiaXQ8L3NwYW4+JzonJ308c21hbGw+JHt3P2ZkYXRlKHcpOicnfTwvc21hbGw+PC9kaXY+PGgzPiR7ZXNjKGEudGl0bGUpfTwvaDM+JHthLnRleHQ/YDxkaXYgY2xhc3M9ImF0eCI+JHtsaW5raWZ5KGEudGV4dCl9PC9kaXY+YDonJ30ke3Bhc3Q/Jyc6YWN0SHRtbChhLHUpfTwvZGl2PjwvYXJ0aWNsZT5gfQpmdW5jdGlvbiBhbm5QYWdlKCl7CiAgY29uc3QgbGl2ZT1hY3RpdmVBbm5zKCkscGFzdD1wYXN0QW5ucygpOwogIGxldCBoPWA8ZGl2IGNsYXNzPSJwdGl0bGUiPjxoMT5EdXl1cnVsYXI8L2gxPjxzcGFuIGNsYXNzPSJtdCI+JHtsaXZlLmxlbmd0aH0gYWt0aWY8L3NwYW4+PC9kaXY+YDsKICBoKz1saXZlLmxlbmd0aD9gPGRpdiBjbGFzcz0iYWdyaWQiPiR7bGl2ZS5tYXAoKGEsaSk9PmFjYXJkKGEsaSkpLmpvaW4oJycpfTwvZGl2PmA6YDxkaXYgY2xhc3M9ImVtcHR5Ij48Yj7wn5OiPC9iPsWedSBhbiBha3RpZiBkdXl1cnUgeW9rLjxicj5ZZW5pIGJpciDFn2V5IG9sdW5jYSBidXJhZGEgZ8O2csO8bsO8ci48L2Rpdj5gOwogIGlmKHBhc3QubGVuZ3RoKWgrPWA8ZGV0YWlscyBjbGFzcz0iYXBhc3QiPjxzdW1tYXJ5Pkdlw6dtacWfIGR1eXVydWxhciAoJHtwYXN0Lmxlbmd0aH0pPC9zdW1tYXJ5PjxkaXYgY2xhc3M9ImFncmlkIj4ke3Bhc3QubWFwKGE9PmFjYXJkKGEsMCwxKSkuam9pbignJyl9PC9kaXY+PC9kZXRhaWxzPmA7CiAgJCgndmlldycpLmlubmVySFRNTD1oO21hcmtBbm5TZWVuKGxpdmUpO3JlbmRlck5hdigpO3RpY2tDZCgpO2Zvb3QoKTtkb2N1bWVudC50aXRsZT0nRHV5dXJ1bGFyIMK3IFZvblN0b3JlJzsKfQoKLyogLS0tLSBnZXppbm1lIChhZHJlcyDDp3VidcSfdSAjaGFzaCBpbGU7IGdlcmkgdHXFn3Ugw6dhbMSxxZ/EsXIpIC0tLS0gKi8KZnVuY3Rpb24gZ28oaCl7aWYobG9jYXRpb24uaGFzaD09PWh8fChoPT09JyMnJiYhbG9jYXRpb24uaGFzaCkpcm91dGUoKTtlbHNlIGxvY2F0aW9uLmhhc2g9aH0KYWRkRXZlbnRMaXN0ZW5lcignaGFzaGNoYW5nZScsKCk9PntpbkFwcD10cnVlO3JvdXRlKCl9KTsKZnVuY3Rpb24gcm91dGUoKXsKICBjbGVhckludGVydmFsKGhlcm9UKTtzaWdMYXN0PWFublNpZygpOwogIGNvbnN0IGg9bG9jYXRpb24uaGFzaCxtPWgubWF0Y2goL14jYXBwPSguKykkLyk7CiAgcmVuZGVyTmF2KCk7CiAgaWYoYXBwcz09PW51bGwpeyQoJ3ZpZXcnKS5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImdyaWQiPjxkaXYgY2xhc3M9ImVtcHR5Ij48Yj7wn5OhPC9iPk1hxJ9hemEgbGlzdGVzaSDFn3UgYW4gecO8a2xlbmVtZWRpLjxicj48YnV0dG9uIGNsYXNzPSJidG4iIGlkPSJydCI+VGVrcmFyIGRlbmU8L2J1dHRvbj48L2Rpdj48L2Rpdj4nOyQoJ3J0Jykub25jbGljaz0oKT0+e2FwcHM9W107bG9hZCh0cnVlKX07cmV0dXJufQogIGlmKG0pe2NvbnN0IGE9YXBwcy5maW5kKHg9PnguaWQ9PT1kZWNvZGVVUklDb21wb25lbnQobVsxXSkpO2lmKGEpe2RldGFpbChhKTtyZXR1cm59fQogIGNvbnN0IHQ9aC5yZXBsYWNlKCcjJywnJyk7CiAgaWYoWydob21lJywnZ2FtZXMnLCdhcHBzJywnbGliJywnYW5uJ10uaW5jbHVkZXModCkmJnQhPT10YWIpe3RhYj10O2NhdD0nJztkZXZGPScnfQogIGVsc2UgaWYoIXQmJnRhYiE9PSdob21lJyYmIW0pe3RhYj0naG9tZSc7Y2F0PScnO2RldkY9Jyd9CiAgZG9jdW1lbnQudGl0bGU9J1ZvblN0b3JlJzsKICBsaXN0KCk7Cn0KZnVuY3Rpb24gc2V0VGFiKHQpe3RhYj10O2NhdD0nJztkZXZGPScnOyQoJ3EnKS52YWx1ZT0nJztzb3J0PSduZXcnO2dvKHQ9PT0naG9tZSc/JyMnOicjJyt0KTtzY3JvbGxUbygwLDApfQpmdW5jdGlvbiByZW5kZXJOYXYoKXsKICBjb25zdCBjYXRzPXt9O2FwcHMmJmFwcHMuZm9yRWFjaChhPT57Y2F0c1thLnR5cGVdPShjYXRzW2EudHlwZV18fDApKzF9KTsKICBjb25zdCBvbj1sb2NhdGlvbi5oYXNoLnN0YXJ0c1dpdGgoJyNhcHA9Jyk/Jyc6dGFiOwogICQoJ3JhaWwnKS5pbm5lckhUTUw9VEFCUy5tYXAoKFtrLGUsbF0pPT5gPGJ1dHRvbiBjbGFzcz0ibmkgJHtvbj09PWs/J29uJzonJ30iIGRhdGEtdD0iJHtrfSI+PHNwYW4gY2xhc3M9ImUiPiR7ZX08L3NwYW4+JHtsfSR7az09PSdsaWInJiZmYXZzLmxlbmd0aD9gPHNtYWxsPiR7ZmF2cy5sZW5ndGh9PC9zbWFsbD5gOicnfSR7az09PSdhbm4nJiZ1bnNlZW5OKCk/YDxzbWFsbCBjbGFzcz0ibmJkIj4ke3Vuc2Vlbk4oKX08L3NtYWxsPmA6Jyd9PC9idXR0b24+YCkuam9pbignJykKICAgICsoYXBwcyYmYXBwcy5sZW5ndGg/YDxoND5LYXRlZ29yaWxlcjwvaDQ+YCtPYmplY3Qua2V5cyhjYXRzKS5zb3J0KCkubWFwKGM9PmA8YnV0dG9uIGNsYXNzPSJuaSBzbSAke2NhdD09PWMmJiFsb2NhdGlvbi5oYXNoLnN0YXJ0c1dpdGgoJyNhcHA9Jyk/J29uJzonJ30iIGRhdGEtYz0iJHtlc2MoYyl9Ij48c3BhbiBjbGFzcz0iZSI+JHtHQU1FUy5pbmNsdWRlcyhjKT8n8J+Oric6J/Cfp6knfTwvc3Bhbj4ke2VzYyhjKX08c21hbGw+JHtjYXRzW2NdfTwvc21hbGw+PC9idXR0b24+YCkuam9pbignJyk6JycpOwogICQoJ3JhaWwnKS5xdWVyeVNlbGVjdG9yQWxsKCdbZGF0YS10XScpLmZvckVhY2goYj0+Yi5vbmNsaWNrPSgpPT5zZXRUYWIoYi5kYXRhc2V0LnQpKTsKICAkKCdyYWlsJykucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtY10nKS5mb3JFYWNoKGI9PmIub25jbGljaz0oKT0+b3BlbkNhdChiLmRhdGFzZXQuYykpOwogICQoJ2JuYXYnKS5pbm5lckhUTUw9VEFCUy5tYXAoKFtrLGUsbF0pPT5gPGJ1dHRvbiBjbGFzcz0iJHtvbj09PWs/J29uJzonJ30iIGRhdGEtdD0iJHtrfSI+PHNwYW4gY2xhc3M9ImUiPiR7ZX08L3NwYW4+JHtsfSR7az09PSdhbm4nJiZ1bnNlZW5OKCk/JzxpIGNsYXNzPSJiZCI+PC9pPic6Jyd9PC9idXR0b24+YCkuam9pbignJyk7CiAgJCgnYm5hdicpLnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRdJykuZm9yRWFjaChiPT5iLm9uY2xpY2s9KCk9PnNldFRhYihiLmRhdGFzZXQudCkpOwp9CmZ1bmN0aW9uIG9wZW5DYXQoYyl7dGFiPUdBTUVTLmluY2x1ZGVzKGMpPydnYW1lcyc6J2FwcHMnO2NhdD1jO2RldkY9Jyc7JCgncScpLnZhbHVlPScnO2dvKGxvY2F0aW9uLmhhc2g9PT0nIycrdGFiPycjJyt0YWI6JyMnK3RhYik7cm91dGUoKTtzY3JvbGxUbygwLDApfQoKLyogLS0tLSBiaWxlxZ9lbmxlciAtLS0tICovCmZ1bmN0aW9uIGJhZGdlKGEpe3JldHVybiBEYXRlLm5vdygpLWxzKGEpPDE0KkRBWT8nPHNwYW4gY2xhc3M9ImJhZGdlIj5ZZW5pPC9zcGFuPic6KERhdGUubm93KCktdHMoYSk8NypEQVkmJnRzKGEpPmxzKGEpK0RBWT8nPHNwYW4gY2xhc3M9ImJhZGdlIHVwIj5Hw7xuY2VsbGVuZGk8L3NwYW4+JzonJyl9CmZ1bmN0aW9uIHRpbGUoYSxpKXtyZXR1cm4gYDxkaXYgY2xhc3M9InRpbGUiIGRhdGEtaWQ9IiR7ZXNjKGEuaWQpfSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToke01hdGgubWluKGl8fDAsMTApKjMwfW1zIiByb2xlPSJidXR0b24iIHRhYmluZGV4PSIwIj4ke0RhdGUubm93KCktbHMoYSk8MTQqREFZPyc8c3BhbiBjbGFzcz0ibmIiPlllbmk8L3NwYW4+JzonJ308ZGl2IGNsYXNzPSJpY28iIHN0eWxlPSIke2ljb1N0eWxlKGEpfSI+JHthLmljb24/Jyc6ZXNjKChhLm5hbWV8fCc/JylbMF0pfTwvZGl2PjxkaXYgY2xhc3M9Im5tIj4ke2VzYyhhLm5hbWUpfTwvZGl2PjxkaXYgY2xhc3M9Im10Ij4ke2VzYyhhLnR5cGUpfSR7YS5kZXYmJmEuZGV2Lm5hbWU/JyDCtyAnK2VzYyhhLmRldi5uYW1lKTonJ308L2Rpdj48L2Rpdj5gfQpmdW5jdGlvbiB3aWRlKGEpe3JldHVybiBgPGRpdiBjbGFzcz0id2lkZSIgZGF0YS1pZD0iJHtlc2MoYS5pZCl9IiByb2xlPSJidXR0b24iIHRhYmluZGV4PSIwIj48ZGl2IGNsYXNzPSJzaG90IiBzdHlsZT0iJHtiZyhhLnNob3RzJiZhLnNob3RzWzBdKX0iPjwvZGl2PjxkaXYgY2xhc3M9ImNpIj48ZGl2IGNsYXNzPSJpY28iIHN0eWxlPSIke2ljb1N0eWxlKGEpfSI+JHthLmljb24/Jyc6ZXNjKChhLm5hbWV8fCc/JylbMF0pfTwvZGl2PjxkaXYgc3R5bGU9Im1pbi13aWR0aDowIj48ZGl2IGNsYXNzPSJubSI+JHtlc2MoYS5uYW1lKX08L2Rpdj48ZGl2IGNsYXNzPSJtdCI+JHtlc2MoYS50YWdsaW5lfHxhLnR5cGUpfTwvZGl2PjwvZGl2PjwvZGl2PjwvZGl2PmB9CmZ1bmN0aW9uIGNhcmQoYSxpKXtyZXR1cm4gYDxkaXYgY2xhc3M9ImNhcmQiIGRhdGEtaWQ9IiR7ZXNjKGEuaWQpfSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToke01hdGgubWluKGl8fDAsMTIpKjMwfW1zIiByb2xlPSJidXR0b24iIHRhYmluZGV4PSIwIj4ke2JhZGdlKGEpfTxidXR0b24gY2xhc3M9ImZhdiAke2ZhdnMuaW5jbHVkZXMoYS5pZCk/J29uJzonJ30iIGRhdGEtZmF2PSIke2VzYyhhLmlkKX0iIHRpdGxlPSJLaXRhcGzEscSfxLFtYSBla2xlIj4ke2ZhdnMuaW5jbHVkZXMoYS5pZCk/J+KZpSc6J+KZoSd9PC9idXR0b24+PGRpdiBjbGFzcz0ic2hvdCIgc3R5bGU9IiR7YmcoYS5zaG90cyYmYS5zaG90c1swXSl9Ij48L2Rpdj48ZGl2IGNsYXNzPSJjaSI+PGRpdiBjbGFzcz0iaWNvIiBzdHlsZT0iJHtpY29TdHlsZShhKX0iPiR7YS5pY29uPycnOmVzYygoYS5uYW1lfHwnPycpWzBdKX08L2Rpdj48ZGl2IHN0eWxlPSJtaW4td2lkdGg6MCI+PGRpdiBjbGFzcz0ibm0iPiR7ZXNjKGEubmFtZSl9PC9kaXY+PGRpdiBjbGFzcz0ibXQiPiR7ZXNjKGEudHlwZSl9IMK3ICR7ZXNjKGEuZGV2JiZhLmRldi5uYW1lKX08L2Rpdj48L2Rpdj48L2Rpdj48L2Rpdj5gfQpmdW5jdGlvbiBiaW5kKHJvb3QpewogIHJvb3QucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtaWRdJykuZm9yRWFjaChjPT57Yy5vbmNsaWNrPWU9PntpZihlLnRhcmdldC5jbG9zZXN0KCdbZGF0YS1mYXZdJykpcmV0dXJuO2dvKCcjYXBwPScrZW5jb2RlVVJJQ29tcG9uZW50KGMuZGF0YXNldC5pZCkpfTtjLm9ua2V5ZG93bj1lPT57aWYoZS5rZXk9PT0nRW50ZXInKWMub25jbGljayhlKX19KTsKICByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLWZhdl0nKS5mb3JFYWNoKGI9PmIub25jbGljaz1lPT57ZS5zdG9wUHJvcGFnYXRpb24oKTt0b2dnbGVGYXYoYi5kYXRhc2V0LmZhdil9KTsKICByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLWRldl0nKS5mb3JFYWNoKGI9PmIub25jbGljaz0oKT0+e2RldkY9Yi5kYXRhc2V0LmRldjtjYXQ9Jyc7dGFiPSdob21lJztnbygnIycpO3JvdXRlKCk7c2Nyb2xsVG8oMCwwKX0pOwogIHJvb3QucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtbW9yZV0nKS5mb3JFYWNoKGI9PmIub25jbGljaz0oKT0+e2NvbnN0IHY9Yi5kYXRhc2V0Lm1vcmU7aWYodi5zdGFydHNXaXRoKCdjOicpKW9wZW5DYXQodi5zbGljZSgyKSk7ZWxzZSBpZih2LnN0YXJ0c1dpdGgoJ2Q6Jykpe2RldkY9di5zbGljZSgyKTtnbygnIycpO3JvdXRlKCk7c2Nyb2xsVG8oMCwwKX1lbHNlIHNldFRhYih2KX0pOwp9CmZ1bmN0aW9uIHRvZ2dsZUZhdihpZCl7Y29uc3QgaT1mYXZzLmluZGV4T2YoaWQpO2k+LTE/ZmF2cy5zcGxpY2UoaSwxKTpmYXZzLnB1c2goaWQpO3RyeXtsb2NhbFN0b3JhZ2Uuc2V0SXRlbShMU19GQVYsSlNPTi5zdHJpbmdpZnkoZmF2cykpfWNhdGNoKGUpe310b2FzdChpPi0xPydLaXRhcGzEscSfxLFuZGFuIMOnxLFrYXLEsWxkxLEnOidLaXRhcGzEscSfxLFuYSBla2xlbmRpJyk7aWYobG9jYXRpb24uaGFzaC5zdGFydHNXaXRoKCcjYXBwPScpKXJvdXRlKCk7ZWxzZSBsaXN0KCk7cmVuZGVyTmF2KCl9CmNvbnN0IHNlYz0odCxtb3JlLG1rKT0+YDxkaXYgY2xhc3M9InNlYyI+PGgyPiR7ZXNjKHQpfTwvaDI+JHttb3JlP2A8YnV0dG9uIGNsYXNzPSJtb3JlIiBkYXRhLW1vcmU9IiR7ZXNjKG1vcmUpfSI+VMO8bcO8bsO8IGfDtnIg4oC6PC9idXR0b24+YDonJ308L2Rpdj5gOwoKLyogLS0tLSBiw7x5w7xrIHBhbm86IGR1eXVydWxhciArIMO2bmUgw6fEsWthbmxhciAtLS0tICovCmZ1bmN0aW9uIGhlcm8oaXRlbXMpewogIGlmKCFpdGVtcy5sZW5ndGgpcmV0dXJuJyc7CiAgc2V0VGltZW91dCgoKT0+ewogICAgY29uc3Qgc2w9Wy4uLmRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJy5zbGlkZScpXSxkdD1bLi4uZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLmRvdHMgaScpXTtsZXQgaT0wOwogICAgY29uc3QgZz1uPT57aT0obitzbC5sZW5ndGgpJXNsLmxlbmd0aDtzbC5mb3JFYWNoKChzLGspPT5zLmNsYXNzTGlzdC50b2dnbGUoJ29uJyxrPT09aSkpO2R0LmZvckVhY2goKHMsayk9PnMuY2xhc3NMaXN0LnRvZ2dsZSgnb24nLGs9PT1pKSl9OwogICAgZHQuZm9yRWFjaCgoZCxrKT0+ZC5vbmNsaWNrPSgpPT5nKGspKTsKICAgIGNvbnN0IHA9ZG9jdW1lbnQucXVlcnlTZWxlY3RvcignLmhhLnAnKSxuPWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJy5oYS5uJyk7aWYocCl7cC5vbmNsaWNrPSgpPT57ZyhpLTEpO3JzKCl9O24ub25jbGljaz0oKT0+e2coaSsxKTtycygpfX0KICAgIHNsLmZvckVhY2gocz0+e2lmKHMuZGF0YXNldC5pZClzLm9uY2xpY2s9KCk9PmdvKCcjYXBwPScrZW5jb2RlVVJJQ29tcG9uZW50KHMuZGF0YXNldC5pZCkpO2Vsc2UgaWYocy5kYXRhc2V0LmFubil7cy5zdHlsZS5jdXJzb3I9J3BvaW50ZXInO3Mub25jbGljaz1lPT57aWYoIWUudGFyZ2V0LmNsb3Nlc3QoJ2EnKSlnbygnI2FubicpfX19KTt0aWNrQ2QoKTsKICAgIGNvbnN0IHJzPSgpPT57Y2xlYXJJbnRlcnZhbChoZXJvVCk7aWYoc2wubGVuZ3RoPjEpaGVyb1Q9c2V0SW50ZXJ2YWwoKCk9PmcoaSsxKSw2NTAwKX07cnMoKTsKICB9KTsKICByZXR1cm4gYDxkaXYgY2xhc3M9Imhlcm8iPiR7aXRlbXMubWFwKCh4LGspPT54LmFubj9hbm5TbGlkZSh4LGspCiAgICA6YDxkaXYgY2xhc3M9InNsaWRlIGFwcCAke2s/Jyc6J29uJ30iIGRhdGEtaWQ9IiR7ZXNjKHguaWQpfSIgc3R5bGU9IiR7YmcoeC5zaG90c1swXSl9Ij48ZGl2IGNsYXNzPSJpY28iIHN0eWxlPSIke2ljb1N0eWxlKHgpfSI+JHt4Lmljb24/Jyc6ZXNjKCh4Lm5hbWV8fCc/JylbMF0pfTwvZGl2PjxkaXY+PHNwYW4gY2xhc3M9InRhZyI+JHtEYXRlLm5vdygpLWxzKHgpPDE0KkRBWT8nWWVuaSc6J8OWbmUgw6fEsWthbid9IMK3ICR7ZXNjKHgudHlwZSl9PC9zcGFuPjxoMj4ke2VzYyh4Lm5hbWUpfTwvaDI+PHA+JHtlc2MoeC50YWdsaW5lfHx4LmRlc2MpfTwvcD48L2Rpdj48c3BhbiBjbGFzcz0iZ28gY3RhIj4ke2lzR2FtZSh4KT8nT3luYSc6J0HDpyd9PC9zcGFuPjwvZGl2PmApLmpvaW4oJycpfQogICAgJHtpdGVtcy5sZW5ndGg+MT9gPGJ1dHRvbiBjbGFzcz0iaGEgcCI+4oC5PC9idXR0b24+PGJ1dHRvbiBjbGFzcz0iaGEgbiI+4oC6PC9idXR0b24+PGRpdiBjbGFzcz0iZG90cyI+JHtpdGVtcy5tYXAoKF8sayk9PmA8aSBjbGFzcz0iJHtrPycnOidvbid9Ij48L2k+YCkuam9pbignJyl9PC9kaXY+YDonJ308L2Rpdj5gOwp9CgovKiAtLS0tIGxpc3RlIHNheWZhbGFyxLEgLS0tLSAqLwpmdW5jdGlvbiBsaXN0KCl7CiAgY2xlYXJJbnRlcnZhbChoZXJvVCk7CiAgY29uc3QgcT0kKCdxJykudmFsdWUudHJpbSgpLnRvTG93ZXJDYXNlKCksdmlldz0kKCd2aWV3Jyk7CiAgaWYodGFiPT09J2FubicmJiFxJiYhZGV2RiYmIWNhdCl7YW5uUGFnZSgpO3JldHVybn0KICBjb25zdCBiYXNlPWFwcHMuZmlsdGVyKGE9PnRhYj09PSdnYW1lcyc/aXNHYW1lKGEpOnRhYj09PSdhcHBzJz8haXNHYW1lKGEpOnRydWUpOwogIGxldCBoPScnOwogIGNvbnN0IHNydD1sPT5bLi4ubF0uc29ydChzb3J0PT09J2F6Jz8oYSxiKT0+U3RyaW5nKGEubmFtZSkubG9jYWxlQ29tcGFyZShiLm5hbWUsJ3RyJyk6c29ydD09PSd1cGQnPyhhLGIpPT50cyhiKS10cyhhKTooYSxiKT0+bHMoYiktbHMoYSkpOwogIGNvbnN0IHNvcnRTZWw9YDxzZWxlY3QgaWQ9InNydCI+PG9wdGlvbiB2YWx1ZT0ibmV3Ij5FbiB5ZW5pPC9vcHRpb24+PG9wdGlvbiB2YWx1ZT0idXBkIj5Tb24gZ8O8bmNlbGxlbmVuPC9vcHRpb24+PG9wdGlvbiB2YWx1ZT0iYXoiPkEg4oaSIFo8L29wdGlvbj48L3NlbGVjdD5gOwogIGlmKHF8fGRldkZ8fGNhdHx8dGFiPT09J2xpYicpewogICAgbGV0IGw9YXBwcy5maWx0ZXIoYT0+KCFjYXR8fGEudHlwZT09PWNhdCkmJighZGV2Rnx8KGEuZGV2JiZhLmRldi5uYW1lKT09PWRldkYpJiYodGFiIT09J2xpYid8fGZhdnMuaW5jbHVkZXMoYS5pZCkpJiYodGFiPT09J2dhbWVzJyYmIXEmJiFkZXZGP2lzR2FtZShhKTp0YWI9PT0nYXBwcycmJiFxJiYhZGV2Rj8haXNHYW1lKGEpOnRydWUpJiYoIXF8fChhLm5hbWUrJyAnKyhhLmRldiYmYS5kZXYubmFtZSkrJyAnK2EudHlwZSsnICcrKGEudGFnbGluZXx8JycpKycgJysoYS5kZXNjfHwnJykrJyAnKyhhLnRhZ3N8fFtdKS5qb2luKCcgJykpLnRvTG93ZXJDYXNlKCkuaW5jbHVkZXMocSkpKTsKICAgIGw9c3J0KGwpOwogICAgaWYoZGV2Ril7Y29uc3QgZD0oYXBwcy5maW5kKGE9PmEuZGV2JiZhLmRldi5uYW1lPT09ZGV2Ril8fHt9KS5kZXZ8fHt9O2grPWA8ZGl2IGNsYXNzPSJkdnAiPiR7YXZhdGFyKGRldkYsZC5waG90bywnJyl9PGRpdj48aDEgc3R5bGU9ImZvbnQtc2l6ZToyNnB4Ij4ke2VzYyhkZXZGKX08L2gxPjxkaXYgY2xhc3M9Im10IiBzdHlsZT0iZm9udC1zaXplOjEzLjVweCI+JHtsLmxlbmd0aH0gdXlndWxhbWE8L2Rpdj48L2Rpdj48L2Rpdj5gfQogICAgZWxzZSBoKz1gPGRpdiBjbGFzcz0icHRpdGxlIj48aDE+JHtxPyfigJwnK2VzYygkKCdxJykudmFsdWUudHJpbSgpKSsn4oCdIGnDp2luIHNvbnXDp2xhcic6dGFiPT09J2xpYic/J0tpdGFwbMSxxJ/EsW0nOmVzYyhjYXQpfTwvaDE+PHNwYW4gY2xhc3M9Im10Ij4ke2wubGVuZ3RofSBzb251w6c8L3NwYW4+JHtzb3J0U2VsfTwvZGl2PmA7CiAgICBjb25zdCB0eXBlcz1bLi4ubmV3IFNldCgocXx8ZGV2Rj9hcHBzOmJhc2UpLm1hcChhPT5hLnR5cGUpLmZpbHRlcihCb29sZWFuKSldLnNvcnQoKTsKICAgIGlmKChxfHxkZXZGKSYmdHlwZXMubGVuZ3RoPjEpaCs9YDxkaXYgY2xhc3M9ImNoaXBzIj48YnV0dG9uIGNsYXNzPSJjaGlwICR7Y2F0PycnOidvbid9IiBkYXRhLWN0PSIiPlTDvG3DvDwvYnV0dG9uPiR7dHlwZXMubWFwKHQ9PmA8YnV0dG9uIGNsYXNzPSJjaGlwICR7Y2F0PT09dD8nb24nOicnfSIgZGF0YS1jdD0iJHtlc2ModCl9Ij4ke2VzYyh0KX08L2J1dHRvbj5gKS5qb2luKCcnKX08L2Rpdj5gOwogICAgZWxzZSBpZihjYXQmJiFxKWgrPWA8ZGl2IGNsYXNzPSJjaGlwcyI+PGJ1dHRvbiBjbGFzcz0iY2hpcCIgZGF0YS1jdD0iIj7igLkgVMO8bSAke3RhYj09PSdnYW1lcyc/J295dW5sYXInOid1eWd1bGFtYWxhcid9PC9idXR0b24+PC9kaXY+YDsKICAgIGgrPWA8ZGl2IGNsYXNzPSJncmlkIj4ke2wubGVuZ3RoP2wubWFwKGNhcmQpLmpvaW4oJycpOmA8ZGl2IGNsYXNzPSJlbXB0eSI+PGI+JHt0YWI9PT0nbGliJz8n4pmhJzon8J+UjSd9PC9iPiR7dGFiPT09J2xpYic/J0tpdGFwbMSxxJ/EsW4gYm/Fny4gS2FydGxhcmRha2kg4pmhIGlsZSB1eWd1bGFtYSBla2xleWViaWxpcnNpbi4nOidBcmFtYW5hIHV5YW4gdXlndWxhbWEgeW9rLid9PC9kaXY+YH08L2Rpdj5gOwogICAgdmlldy5pbm5lckhUTUw9aDtiaW5kKHZpZXcpOwogICAgY29uc3Qgcz0kKCdzcnQnKTtpZihzKXtzLnZhbHVlPXNvcnQ7cy5vbmNoYW5nZT0oKT0+e3NvcnQ9cy52YWx1ZTtsaXN0KCl9fQogICAgdmlldy5xdWVyeVNlbGVjdG9yQWxsKCdbZGF0YS1jdF0nKS5mb3JFYWNoKGI9PmIub25jbGljaz0oKT0+e2NhdD1iLmRhdGFzZXQuY3Q7bGlzdCgpfSk7CiAgICBmb290KCk7cmV0dXJuOwogIH0KICAvKiBhbmEgc2F5ZmEgLyBveXVubGFyIC8gdXlndWxhbWFsYXIgKi8KICBsZXQgaXRlbXM9W107CiAgaWYodGFiPT09J2hvbWUnKWFjdGl2ZUFubnMoKS5mb3JFYWNoKGE9Pml0ZW1zLnB1c2goT2JqZWN0LmFzc2lnbih7YW5uOjF9LGEpKSk7CiAgc3J0KGJhc2UpLmZpbHRlcihhPT5hLnNob3RzJiZhLnNob3RzLmxlbmd0aCkuc2xpY2UoMCw1KS5mb3JFYWNoKGE9Pml0ZW1zLnB1c2goYSkpOwogIGgrPWhlcm8oaXRlbXMuc2xpY2UoMCw4KSk7CiAgaWYodGFiIT09J2hvbWUnKXtjb25zdCB0PVsuLi5uZXcgU2V0KGJhc2UubWFwKGE9PmEudHlwZSkpXS5zb3J0KCk7aWYodC5sZW5ndGg+MSloKz1gPGRpdiBjbGFzcz0iY2hpcHMiPiR7dC5tYXAoYz0+YDxidXR0b24gY2xhc3M9ImNoaXAiIGRhdGEtY3Q9IiR7ZXNjKGMpfSI+JHtlc2MoYyl9PC9idXR0b24+YCkuam9pbignJyl9PC9kaXY+YH0KICBpZighYmFzZS5sZW5ndGgpaCs9YDxkaXYgY2xhc3M9ImVtcHR5Ij48Yj7wn46uPC9iPiR7YXBwcy5sZW5ndGg/J0J1IGLDtmzDvG1kZSBoZW7DvHogYmlyIMWfZXkgeW9rLic6J0hlbsO8eiB5YXnEsW5sYW5txLHFnyB1eWd1bGFtYSB5b2suJ308L2Rpdj5gOwogIGNvbnN0IG53PVsuLi5iYXNlXS5zb3J0KChhLGIpPT5scyhiKS1scyhhKSk7CiAgaWYobncubGVuZ3RoKWgrPXNlYyh0YWI9PT0nZ2FtZXMnPydZZW5pIG95dW5sYXInOnRhYj09PSdhcHBzJz8nWWVuaSB1eWd1bGFtYWxhcic6J1llbmkgw6fEsWthbmxhcicsbnVsbCkrYDxkaXYgY2xhc3M9InJvdyI+JHtudy5zbGljZSgwLDEyKS5tYXAodGlsZSkuam9pbignJyl9PC9kaXY+YDsKICBjb25zdCB3ZD1iYXNlLmZpbHRlcihhPT5hLnNob3RzJiZhLnNob3RzLmxlbmd0aCYmYS50YWdsaW5lKTsKICBpZih3ZC5sZW5ndGg+PTIpaCs9c2VjKCfDlm5lIMOnxLFrYW5sYXInLG51bGwpK2A8ZGl2IGNsYXNzPSJyb3ciPiR7d2Quc2xpY2UoMCw4KS5tYXAod2lkZSkuam9pbignJyl9PC9kaXY+YDsKICBjb25zdCB1cD1iYXNlLmZpbHRlcihhPT50cyhhKT5scyhhKStEQVkmJkRhdGUubm93KCktdHMoYSk8MzAqREFZKS5zb3J0KChhLGIpPT50cyhiKS10cyhhKSk7CiAgaWYodXAubGVuZ3RoKWgrPXNlYygnR8O8bmNlbGxlbmVubGVyJyxudWxsKStgPGRpdiBjbGFzcz0icm93Ij4ke3VwLnNsaWNlKDAsMTIpLm1hcCh0aWxlKS5qb2luKCcnKX08L2Rpdj5gOwogIGNvbnN0IGJ5PXt9O2Jhc2UuZm9yRWFjaChhPT4oYnlbYS50eXBlXT1ieVthLnR5cGVdfHxbXSkucHVzaChhKSk7CiAgT2JqZWN0LmtleXMoYnkpLnNvcnQoKGEsYik9PmJ5W2JdLmxlbmd0aC1ieVthXS5sZW5ndGgpLnNsaWNlKDAsdGFiPT09J2hvbWUnPzQ6OCkuZm9yRWFjaChjPT57CiAgICBoKz1zZWMoYysoR0FNRVMuaW5jbHVkZXMoYyk/JyBveXVubGFyxLEnOicgdXlndWxhbWFsYXLEsScpLCdjOicrYykrYDxkaXYgY2xhc3M9InJvdyI+JHtzcnQoYnlbY10pLm1hcCh0aWxlKS5qb2luKCcnKX08L2Rpdj5gfSk7CiAgY29uc3QgbT17fTtiYXNlLmZvckVhY2goYT0+e2NvbnN0IG49YS5kZXYmJmEuZGV2Lm5hbWU7aWYoIW4pcmV0dXJuOyhtW25dPW1bbl18fHtuLHA6YS5kZXYucGhvdG8sYzowfSkuYysrfSk7CiAgY29uc3QgZHM9T2JqZWN0LnZhbHVlcyhtKTsKICBpZihkcy5sZW5ndGg+MSloKz1zZWMoJ0dlbGnFn3RpcmljaWxlcicsbnVsbCkrYDxkaXYgY2xhc3M9ImRldnMiPiR7ZHMubWFwKGQ9PmA8YnV0dG9uIGNsYXNzPSJkdmMiIGRhdGEtZGV2PSIke2VzYyhkLm4pfSI+JHthdmF0YXIoZC5uLGQucCwnJyl9PHNwYW4+PGI+JHtlc2MoZC5uKX08L2I+PHNtYWxsPiR7ZC5jfSB1eWd1bGFtYTwvc21hbGw+PC9zcGFuPjwvYnV0dG9uPmApLmpvaW4oJycpfTwvZGl2PmA7CiAgdmlldy5pbm5lckhUTUw9aDtiaW5kKHZpZXcpOwogIHZpZXcucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtY3RdJykuZm9yRWFjaChiPT5iLm9uY2xpY2s9KCk9PntjYXQ9Yi5kYXRhc2V0LmN0O2xpc3QoKTtyZW5kZXJOYXYoKTtzY3JvbGxUbygwLDApfSk7CiAgZm9vdCgpOwp9CmZ1bmN0aW9uIGZvb3QoKXtsZXQgYXQ9MDt0cnl7YXQ9SlNPTi5wYXJzZShsb2NhbFN0b3JhZ2UuZ2V0SXRlbShMU19DQUNIRSkpLmF0fWNhdGNoKGUpe30kKCdmb290JykudGV4dENvbnRlbnQ9YXBwcyYmYXBwcy5sZW5ndGg/YCR7YXBwcy5sZW5ndGh9IHV5Z3VsYW1hIMK3IFZvbkxhYiBnZWxpxZ90aXJpY2lsZXJpJHthdD8nIMK3IHNvbiB5ZW5pbGVtZSAnK25ldyBEYXRlKGF0KS50b0xvY2FsZVRpbWVTdHJpbmcoJ3RyLVRSJyx7aG91cjonMi1kaWdpdCcsbWludXRlOicyLWRpZ2l0J30pOicnfWA6Jyd9CgovKiAtLS0tIGF5csSxbnTEsSBzYXlmYXPEsSAoUGxheSBTdG9yZSB0YXJ6xLEpIC0tLS0gKi8KZnVuY3Rpb24gZGV0YWlsKGEpewogIGNvbnN0IGQ9YS5kZXZ8fHt9LGZhdj1mYXZzLmluY2x1ZGVzKGEuaWQpLGc9aXNHYW1lKGEpOwogIGNvbnN0IG90aGVycz1hcHBzLmZpbHRlcih4PT54LmlkIT09YS5pZCYmZC5uYW1lJiZ4LmRldiYmeC5kZXYubmFtZT09PWQubmFtZSk7CiAgY29uc3QgbGlrZT1hcHBzLmZpbHRlcih4PT54LmlkIT09YS5pZCYmeC50eXBlPT09YS50eXBlJiYhb3RoZXJzLmluY2x1ZGVzKHgpKTsKICBjb25zdCBhZ2U9YS5hZ2V8fCczKyc7CiAgY29uc3Qgcm93PShrLHYpPT52P2A8dHI+PHRkPiR7a308L3RkPjx0ZD4ke3Z9PC90ZD48L3RyPmA6Jyc7CiAgJCgndmlldycpLmlubmVySFRNTD1gPGJ1dHRvbiBjbGFzcz0iYmFjayIgaWQ9ImJrIj7ihpAgR2VyaTwvYnV0dG9uPgogICAgPGRpdiBjbGFzcz0iZGgiPjxkaXYgY2xhc3M9ImljbyIgc3R5bGU9IiR7aWNvU3R5bGUoYSl9Ij4ke2EuaWNvbj8nJzplc2MoKGEubmFtZXx8Jz8nKVswXSl9PC9kaXY+CiAgICAgIDxkaXYgc3R5bGU9Im1pbi13aWR0aDowO2ZsZXg6MSI+PGgxPiR7ZXNjKGEubmFtZSl9PC9oMT48YnV0dG9uIGNsYXNzPSJkZXYtbCIgZGF0YS1kZXY9IiR7ZXNjKGQubmFtZSl9Ij4ke2VzYyhkLm5hbWUpfTwvYnV0dG9uPiR7YS50YWdsaW5lP2A8ZGl2IGNsYXNzPSJ0YWdsIj4ke2VzYyhhLnRhZ2xpbmUpfTwvZGl2PmA6Jyd9CiAgICAgICAgPGRpdiBjbGFzcz0iYWN0cyIgc3R5bGU9Im1hcmdpbi10b3A6MThweCI+PGEgY2xhc3M9ImdvIiBocmVmPSIke2VzYyhhLnVybCl9IiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+JHtnPydPeW5hJzonQcOnJ308L2E+PGJ1dHRvbiBjbGFzcz0icGlsbCAke2Zhdj8nb24nOicnfSIgaWQ9ImZ2Ij4ke2Zhdj8n4pmlIEtpdGFwbMSxxJ/EsW1kYSc6J+KZoSBLaXRhcGzEscSfxLFtYSBla2xlJ308L2J1dHRvbj48YnV0dG9uIGNsYXNzPSJwaWxsIiBpZD0ic2giPuKktCBQYXlsYcWfPC9idXR0b24+PC9kaXY+PC9kaXY+PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJzdGF0cyI+PGRpdiBjbGFzcz0ic3RhdCI+PGI+JHtlc2MoYS50eXBlKX08L2I+PHNtYWxsPiR7Zz8nT3l1bic6J1V5Z3VsYW1hJ308L3NtYWxsPjwvZGl2PjxkaXYgY2xhc3M9InN0YXQiPjxiPjxzcGFuIGNsYXNzPSJhZ2UgJHthZ2VDbHMoYWdlKX0iPiR7ZXNjKGFnZSl9PC9zcGFuPjwvYj48c21hbGw+WWHFnyBzxLFuxLFyxLE8L3NtYWxsPjwvZGl2PiR7YS52ZXJzaW9uP2A8ZGl2IGNsYXNzPSJzdGF0Ij48Yj4ke2VzYyhhLnZlcnNpb24pfTwvYj48c21hbGw+U8O8csO8bTwvc21hbGw+PC9kaXY+YDonJ308ZGl2IGNsYXNzPSJzdGF0Ij48Yj4ke2VzYyhhZ28odHMoYSkpKX08L2I+PHNtYWxsPlNvbiBnw7xuY2VsbGVtZTwvc21hbGw+PC9kaXY+PC9kaXY+CiAgICAke2Euc2hvdHMmJmEuc2hvdHMubGVuZ3RoP2A8ZGl2IGNsYXNzPSJzaG90cyI+JHthLnNob3RzLm1hcCgocyxpKT0+YDxpbWcgc3JjPSIke2VzYyhzKX0iIGRhdGEtaT0iJHtpfSIgYWx0PSJFa3JhbiBnw7Zyw7xudMO8c8O8ICR7aSsxfSIgbG9hZGluZz0ibGF6eSI+YCkuam9pbignJyl9PC9kaXY+YDonJ30KICAgIDxkaXYgY2xhc3M9ImJsayI+PGgzPiR7Zz8nQnUgb3l1biBoYWtrxLFuZGEnOidCdSB1eWd1bGFtYSBoYWtrxLFuZGEnfTwvaDM+JHthLnRhZ2xpbmU/YDxkaXYgc3R5bGU9ImZvbnQtd2VpZ2h0OjcwMDttYXJnaW4tYm90dG9tOjhweCI+JHtlc2MoYS50YWdsaW5lKX08L2Rpdj5gOicnfTxkaXYgY2xhc3M9ImRlc2MgY2xhbXAiIGlkPSJkcyI+JHtlc2MoYS5kZXNjKX08L2Rpdj48YnV0dG9uIGNsYXNzPSJtb3JlMiIgaWQ9Im1yIiBzdHlsZT0iZGlzcGxheTpub25lIj5EYWhhIGZhemxhIGfDtnN0ZXI8L2J1dHRvbj4KICAgICAgJHthLnRhZ3MmJmEudGFncy5sZW5ndGg/YDxkaXYgY2xhc3M9InRhZ3MiPiR7YS50YWdzLm1hcCh0PT5gPHNwYW4+JHtlc2ModCl9PC9zcGFuPmApLmpvaW4oJycpfTwvZGl2PmA6Jyd9PC9kaXY+CiAgICAke2Eud2hhdHNOZXc/YDxkaXYgY2xhc3M9ImJsayI+PGgzPlllbmlsaWtsZXI8L2gzPjxkaXYgY2xhc3M9InduIj48c21hbGw+JHthLnZlcnNpb24/J1PDvHLDvG0gJytlc2MoYS52ZXJzaW9uKSsnIMK3ICc6Jyd9JHtlc2MoYWdvKHRzKGEpKSl9PC9zbWFsbD48ZGl2IGNsYXNzPSJkZXNjIj4ke2VzYyhhLndoYXRzTmV3KX08L2Rpdj48L2Rpdj48L2Rpdj5gOicnfQogICAgPGRpdiBjbGFzcz0iYmxrIj48aDM+VXlndWxhbWEgYmlsZ2lsZXJpPC9oMz48dGFibGUgY2xhc3M9Iml0YWIiPiR7cm93KCdTw7xyw7xtJyxlc2MoYS52ZXJzaW9uKSl9JHtyb3coJ1lhecSxbiB0YXJpaGknLGVzYyhmZGF0ZShscyhhKSkpKX0ke3JvdygnU29uIGfDvG5jZWxsZW1lJyxlc2MoZmRhdGUodHMoYSkpKSl9JHtyb3coJ1TDvHInLGVzYyhhLnR5cGUpKX0ke3JvdygnWWHFnyBzxLFuxLFyxLEnLGA8c3BhbiBjbGFzcz0iYWdlICR7YWdlQ2xzKGFnZSl9Ij4ke2VzYyhhZ2UpfTwvc3Bhbj5gKX0ke3JvdygnR2VsacWfdGlyaWNpJyxlc2MoZC5uYW1lKSl9JHtyb3coJ8OHYWzEscWfbWEgYmnDp2ltaScsJ1RhcmF5xLFjxLFkYSDDp2FsxLHFn8Sxciwga3VydWx1bSBnZXJla21leicpfSR7cm93KCdGaXlhdCcsJ8OcY3JldHNpeicpfTwvdGFibGU+PC9kaXY+CiAgICAke2Eud2Vic2l0ZXx8YS5lbWFpbD9gPGRpdiBjbGFzcz0iYmxrIj48aDM+VXlndWxhbWEgZGVzdGXEn2k8L2gzPjxkaXYgY2xhc3M9InN1cCI+JHthLndlYnNpdGU/YDxhIGhyZWY9IiR7ZXNjKGEud2Vic2l0ZSl9IiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+8J+MkCBXZWIgc2l0ZXNpPHNwYW4gY2xhc3M9Im10IiBzdHlsZT0ibWFyZ2luLWxlZnQ6YXV0byI+JHtlc2MoYS53ZWJzaXRlLnJlcGxhY2UoL15odHRwcz86XC9cLy8sJycpKX08L3NwYW4+PC9hPmA6Jyd9JHthLmVtYWlsP2A8YSBocmVmPSJtYWlsdG86JHtlc2MoYS5lbWFpbCl9Ij7inInvuI8gRS1wb3N0YTxzcGFuIGNsYXNzPSJtdCIgc3R5bGU9Im1hcmdpbi1sZWZ0OmF1dG8iPiR7ZXNjKGEuZW1haWwpfTwvc3Bhbj48L2E+YDonJ308L2Rpdj48L2Rpdj5gOicnfQogICAgJHtvdGhlcnMubGVuZ3RoP2A8ZGl2IGNsYXNzPSJibGsiPjxkaXYgY2xhc3M9InNlYyI+PGgyPiR7ZXNjKGQubmFtZSl9IGdlbGnFn3RpcmljaXNpbmluIGRpxJ9lciB1eWd1bGFtYWxhcsSxPC9oMj48YnV0dG9uIGNsYXNzPSJtb3JlIiBkYXRhLW1vcmU9ImQ6JHtlc2MoZC5uYW1lKX0iPlTDvG3DvG7DvCBnw7ZyIOKAujwvYnV0dG9uPjwvZGl2PjxkaXYgY2xhc3M9InJvdyI+JHtvdGhlcnMuc2xpY2UoMCwxMikubWFwKHRpbGUpLmpvaW4oJycpfTwvZGl2PjwvZGl2PmA6Jyd9CiAgICAke2xpa2UubGVuZ3RoP2A8ZGl2IGNsYXNzPSJibGsiPjxkaXYgY2xhc3M9InNlYyI+PGgyPkJlbnplciAke2c/J295dW5sYXInOid1eWd1bGFtYWxhcid9PC9oMj48YnV0dG9uIGNsYXNzPSJtb3JlIiBkYXRhLW1vcmU9ImM6JHtlc2MoYS50eXBlKX0iPlTDvG3DvG7DvCBnw7ZyIOKAujwvYnV0dG9uPjwvZGl2PjxkaXYgY2xhc3M9InJvdyI+JHtsaWtlLnNsaWNlKDAsMTIpLm1hcCh0aWxlKS5qb2luKCcnKX08L2Rpdj48L2Rpdj5gOicnfQogICAgPGRpdiBjbGFzcz0iYmxrIiBzdHlsZT0iZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTJweCI+JHthdmF0YXIoZC5uYW1lLGQucGhvdG8sJycpfTxkaXY+PGRpdiBjbGFzcz0ibXQiPkdlbGnFn3RpcmljaTwvZGl2PjxiPiR7ZXNjKGQubmFtZSl9PC9iPjwvZGl2PjwvZGl2PmA7CiAgZG9jdW1lbnQudGl0bGU9YS5uYW1lKycgwrcgVm9uU3RvcmUnOwogIGNvbnN0IGRzPSQoJ2RzJyk7aWYoZHMuc2Nyb2xsSGVpZ2h0PmRzLmNsaWVudEhlaWdodCsyKXskKCdtcicpLnN0eWxlLmRpc3BsYXk9J2Jsb2NrJzskKCdtcicpLm9uY2xpY2s9KCk9Pntjb25zdCBjPWRzLmNsYXNzTGlzdC50b2dnbGUoJ2NsYW1wJyk7JCgnbXInKS50ZXh0Q29udGVudD1jPydEYWhhIGZhemxhIGfDtnN0ZXInOidEYWhhIGF6IGfDtnN0ZXInfX0KICAkKCd2aWV3JykucXVlcnlTZWxlY3RvckFsbCgnLnNob3RzIGltZycpLmZvckVhY2goaT0+aS5vbmNsaWNrPSgpPT5sYihhLnNob3RzLCtpLmRhdGFzZXQuaSkpOwogICQoJ2JrJykub25jbGljaz0oKT0+e2lmKGluQXBwKWhpc3RvcnkuYmFjaygpO2Vsc2UgZ28oJyMnKX07CiAgJCgnZnYnKS5vbmNsaWNrPSgpPT50b2dnbGVGYXYoYS5pZCk7CiAgJCgnc2gnKS5vbmNsaWNrPWFzeW5jKCk9Pntjb25zdCB1PWxvY2F0aW9uLmhyZWYuc3BsaXQoJyMnKVswXSsnI2FwcD0nK2VuY29kZVVSSUNvbXBvbmVudChhLmlkKTt0cnl7aWYobmF2aWdhdG9yLnNoYXJlKWF3YWl0IG5hdmlnYXRvci5zaGFyZSh7dGl0bGU6YS5uYW1lLHVybDp1fSk7ZWxzZXthd2FpdCBuYXZpZ2F0b3IuY2xpcGJvYXJkLndyaXRlVGV4dCh1KTt0b2FzdCgnQmHEn2xhbnTEsSBrb3B5YWxhbmTEsScpfX1jYXRjaChlKXt9fTsKICBiaW5kKCQoJ3ZpZXcnKSk7Zm9vdCgpO3Njcm9sbFRvKDAsMCk7Cn0KCi8qIC0tLS0gbGlnaHRib3ggLS0tLSAqLwpsZXQgTD17YTpbXSxpOjB9OwpmdW5jdGlvbiBsYihhLGkpe0w9e2EsaX07c2hvd0xiKCk7JCgnbGInKS5jbGFzc0xpc3QuYWRkKCdvbicpfQpmdW5jdGlvbiBzaG93TGIoKXskKCdsYmknKS5zcmM9TC5hW0wuaV07JCgnbGJuJykudGV4dENvbnRlbnQ9KEwuaSsxKSsnIC8gJytMLmEubGVuZ3RofQpjb25zdCBsYkdvPW49PntMLmk9KEwuaStuK0wuYS5sZW5ndGgpJUwuYS5sZW5ndGg7c2hvd0xiKCl9OwokKCdscCcpLm9uY2xpY2s9ZT0+e2Uuc3RvcFByb3BhZ2F0aW9uKCk7bGJHbygtMSl9OyQoJ2xuJykub25jbGljaz1lPT57ZS5zdG9wUHJvcGFnYXRpb24oKTtsYkdvKDEpfTskKCdsYycpLm9uY2xpY2s9KCk9PiQoJ2xiJykuY2xhc3NMaXN0LnJlbW92ZSgnb24nKTsKJCgnbGInKS5vbmNsaWNrPWU9PntpZihlLnRhcmdldC5pZCE9PSdsYmknKSQoJ2xiJykuY2xhc3NMaXN0LnJlbW92ZSgnb24nKX07CmxldCB0eD0wOyQoJ2xiJykuYWRkRXZlbnRMaXN0ZW5lcigndG91Y2hzdGFydCcsZT0+e3R4PWUudG91Y2hlc1swXS5jbGllbnRYfSx7cGFzc2l2ZTp0cnVlfSk7CiQoJ2xiJykuYWRkRXZlbnRMaXN0ZW5lcigndG91Y2hlbmQnLGU9Pntjb25zdCBkPWUuY2hhbmdlZFRvdWNoZXNbMF0uY2xpZW50WC10eDtpZihNYXRoLmFicyhkKT41MClsYkdvKGQ8MD8xOi0xKX0pOwoKLyogLS0tLSBhcmFtYSwgdGVtYSwga8Sxc2F5b2xsYXIgLS0tLSAqLwpsZXQgc2VsPS0xOwpmdW5jdGlvbiBzdWdnZXN0KCl7CiAgY29uc3QgcT0kKCdxJykudmFsdWUudHJpbSgpLnRvTG93ZXJDYXNlKCksYm94PSQoJ3N1ZycpO3NlbD0tMTsKICBjb25zdCBtPXEmJmFwcHM/YXBwcy5maWx0ZXIoYT0+KGEubmFtZSsnICcrKGEuZGV2JiZhLmRldi5uYW1lKSkudG9Mb3dlckNhc2UoKS5pbmNsdWRlcyhxKSkuc2xpY2UoMCw2KTpbXTsKICBib3guY2xhc3NMaXN0LnRvZ2dsZSgnb24nLCEhbS5sZW5ndGgpOwogIGJveC5pbm5lckhUTUw9bS5tYXAoYT0+YDxkaXYgZGF0YS1pZD0iJHtlc2MoYS5pZCl9Ij48c3BhbiBjbGFzcz0iaWNvIiBzdHlsZT0iJHtpY29TdHlsZShhKX0iPiR7YS5pY29uPycnOmVzYygoYS5uYW1lfHwnPycpWzBdKX08L3NwYW4+JHtlc2MoYS5uYW1lKX08c21hbGw+JHtlc2MoYS50eXBlKX08L3NtYWxsPjwvZGl2PmApLmpvaW4oJycpOwogIGJveC5xdWVyeVNlbGVjdG9yQWxsKCdkaXYnKS5mb3JFYWNoKGQ9PmQub25tb3VzZWRvd249ZT0+e2UucHJldmVudERlZmF1bHQoKTtib3guY2xhc3NMaXN0LnJlbW92ZSgnb24nKTtnbygnI2FwcD0nK2VuY29kZVVSSUNvbXBvbmVudChkLmRhdGFzZXQuaWQpKX0pOwp9CiQoJ3EnKS5hZGRFdmVudExpc3RlbmVyKCdpbnB1dCcsKCk9PntzdWdnZXN0KCk7aWYoIWFwcHMpcmV0dXJuO2lmKGxvY2F0aW9uLmhhc2guc3RhcnRzV2l0aCgnI2FwcD0nKSloaXN0b3J5LnJlcGxhY2VTdGF0ZShudWxsLCcnLGxvY2F0aW9uLnBhdGhuYW1lK2xvY2F0aW9uLnNlYXJjaCk7Y2F0PScnO2xpc3QoKTtyZW5kZXJOYXYoKX0pOwokKCdxJykuYWRkRXZlbnRMaXN0ZW5lcignYmx1cicsKCk9PnNldFRpbWVvdXQoKCk9PiQoJ3N1ZycpLmNsYXNzTGlzdC5yZW1vdmUoJ29uJyksMTIwKSk7CiQoJ3EnKS5hZGRFdmVudExpc3RlbmVyKCdrZXlkb3duJyxlPT57Y29uc3QgaXQ9Wy4uLiQoJ3N1ZycpLmNoaWxkcmVuXTtpZighaXQubGVuZ3RoKXJldHVybjsKICBpZihlLmtleT09PSdBcnJvd0Rvd24nfHxlLmtleT09PSdBcnJvd1VwJyl7ZS5wcmV2ZW50RGVmYXVsdCgpO3NlbD0oc2VsKyhlLmtleT09PSdBcnJvd0Rvd24nPzE6LTEpK2l0Lmxlbmd0aCklaXQubGVuZ3RoO2l0LmZvckVhY2goKHgsaSk9PnguY2xhc3NMaXN0LnRvZ2dsZSgnc2VsJyxpPT09c2VsKSl9CiAgZWxzZSBpZihlLmtleT09PSdFbnRlcicmJnNlbD4tMSl7ZS5wcmV2ZW50RGVmYXVsdCgpOyQoJ3N1ZycpLmNsYXNzTGlzdC5yZW1vdmUoJ29uJyk7Z28oJyNhcHA9JytlbmNvZGVVUklDb21wb25lbnQoaXRbc2VsXS5kYXRhc2V0LmlkKSl9ZWxzZSBpZihlLmtleT09PSdFc2NhcGUnKSQoJ3N1ZycpLmNsYXNzTGlzdC5yZW1vdmUoJ29uJyl9KTsKZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigna2V5ZG93bicsZT0+ewogIGlmKCQoJ2xiJykuY2xhc3NMaXN0LmNvbnRhaW5zKCdvbicpKXtpZihlLmtleT09PSdFc2NhcGUnKSQoJ2xiJykuY2xhc3NMaXN0LnJlbW92ZSgnb24nKTtpZihlLmtleT09PSdBcnJvd0xlZnQnKWxiR28oLTEpO2lmKGUua2V5PT09J0Fycm93UmlnaHQnKWxiR28oMSk7cmV0dXJufQogIGlmKGUua2V5PT09Jy8nJiZkb2N1bWVudC5hY3RpdmVFbGVtZW50LnRhZ05hbWUhPT0nSU5QVVQnJiZkb2N1bWVudC5hY3RpdmVFbGVtZW50LnRhZ05hbWUhPT0nU0VMRUNUJyl7ZS5wcmV2ZW50RGVmYXVsdCgpOyQoJ3EnKS5mb2N1cygpfQp9KTsKaWYodWkudGhlbWU9PT0nbGlnaHQnKWRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5kYXRhc2V0LnRoZW1lPSdsaWdodCc7CiQoJ3RoZW1lJykub25jbGljaz0oKT0+e2NvbnN0IGw9ZG9jdW1lbnQuZG9jdW1lbnRFbGVtZW50LmRhdGFzZXQudGhlbWUhPT0nbGlnaHQnO2RvY3VtZW50LmRvY3VtZW50RWxlbWVudC5kYXRhc2V0LnRoZW1lPWw/J2xpZ2h0JzonJzt1aS50aGVtZT1sPydsaWdodCc6J2RhcmsnO3NhdmVVaSgpO2RvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJ21ldGFbbmFtZT10aGVtZS1jb2xvcl0nKS5jb250ZW50PWw/JyNmZmZmZmYnOicjMGIwYjBjJ307CnNldEludGVydmFsKCgpPT57dGlja0NkKCk7aWYoKyt3aW5kb3cuX3RuJTU9PT0wJiZhcHBzJiZhbm5TaWcoKSE9PXNpZ0xhc3QmJiFsb2NhdGlvbi5oYXNoLnN0YXJ0c1dpdGgoJyNhcHA9Jykpcm91dGUoKX0sMTAwMCk7d2luZG93Ll90bj0wOwokKCdyZWZyZXNoJykub25jbGljaz0oKT0+bG9hZCh0cnVlKTsKJCgnaG9tZScpLm9uY2xpY2s9KCk9PnNldFRhYignaG9tZScpOwpsb2FkKCk7Cjwvc2NyaXB0Pgo8L2JvZHk+CjwvaHRtbD4K';
+function builtinStoreHtml(){ return new TextDecoder().decode(Uint8Array.from(atob(STORE_HTML_B64), c => c.charCodeAt(0))); }
+/* GitHub kullanıcı adını sayfaya gömer (yüklenen kendi dosyan dahil), ziyaretçiye hiçbir şey sorulmaz. */
+function injectStoreCfg(html){
+  const cfgJson = JSON.stringify({ owner: settings.username, repo: STORE_REPO });
+  if(html.includes('/*__VON_CFG__*/null')) return html.replace('/*__VON_CFG__*/null', () => cfgJson);
+  const tag = `<script>window.VONSTORE_CFG=${cfgJson};<\/script>`;
+  return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + '\n' + tag) : tag + html;
+}
+async function storeStatus(){
+  let f = null;
+  try{ f = await ghGetFile(STORE_REPO, 'index.html'); }catch(e){ return { state:'error' }; }
+  if(!f) return { state:'missing' };
+  let html = '';
+  try{ const full = f.content ? f : await ghGetBlob(STORE_REPO, f.sha); html = fromB64Utf8(full.content); }catch(e){}
+  const m = html.match(/vonstore-version:(\d+)/);
+  if(!m) return { state:'custom' };
+  const okOwner = html.includes('"owner":"' + settings.username + '"');
+  return { state: (m[1] === STORE_VER && okOwner) ? 'ok' : 'old' };
+}
+async function deployStore(customHtml){
+  await ghEnsureRepo(STORE_REPO);
+  await ghPutFile(STORE_REPO, 'index.html', injectStoreCfg(customHtml || builtinStoreHtml()), customHtml ? 'mağaza sayfası yüklendi' : 'mağaza sayfası yayınlandı');
+  await ghEnablePages(STORE_REPO);
+}
+let _storeAutoDone = false;
+async function autoStoreDeploy(){
+  if(_storeAutoDone || !settings.isAdmin || !settings.token || !settings.username) return;
+  _storeAutoDone = true;
+  try{
+    const s = await storeStatus();
+    if(s.state === 'missing'){ await deployStore(); toast('Mağaza sayfası yayınlandı. Canlıya alınması birkaç dakika sürebilir.'); }
+    else if(s.state === 'old'){ await deployStore(); toast('VonStore yeni sürüme güncellendi. Canlıya alınması birkaç dakika sürebilir.'); }
+  }catch(e){ /* sessiz geç; Geliştirici hesabı sekmesinden elle yenilenebilir */ }
+}
+const storeUrl = ()=> `https://${settings.username}.github.io/${STORE_REPO}/`;
+
+/* ---------------- Görsel seçiciler ---------------- */
+function shotEditor(host, list, max, onChange){
+  const addFiles = async files => {
+    const room = max - list.length;
+    for(const f of Array.from(files).filter(f => /^image\//.test(f.type)).slice(0, room)){
+      try{ list.push(await imgToDataURL(f, 720, .72)); }catch(err){ toast(err.message, 'err'); }
+    }
+    draw(); onChange && onChange();
+  };
+  const draw = ()=>{
+    host.innerHTML = `<div class="shot-grid">${list.map((s, i) => `<div class="shot-tile" data-i="${i}"><img src="${s}" alt="">
+      ${i === 0 ? '<span class="shot-cover">Kapak</span>' : ''}
+      <div class="shot-bar"><button type="button" data-mv="-1" title="Sola al" ${i === 0 ? 'disabled' : ''}>‹</button><button type="button" data-rm title="Kaldır">✕</button><button type="button" data-mv="1" title="Sağa al" ${i === list.length - 1 ? 'disabled' : ''}>›</button></div></div>`).join('')}
+      ${list.length < max ? `<label class="shot-add"><input type="file" class="file-hidden" accept="image/*" multiple><span>＋</span><small>Görsel ekle</small><small class="dim">${list.length}/${max} · sürükleyip bırakabilirsin</small></label>` : ''}</div>`;
+    const inp = host.querySelector('input[type=file]');
+    if(inp) inp.onchange = ()=>{ addFiles(inp.files); inp.value = ''; };
+    host.querySelectorAll('.shot-tile').forEach(t => {
+      const i = +t.dataset.i;
+      t.querySelector('[data-rm]').onclick = ()=>{ list.splice(i, 1); draw(); onChange && onChange(); };
+      t.querySelectorAll('[data-mv]').forEach(b => b.onclick = ()=>{
+        const j = i + +b.dataset.mv; if(j < 0 || j >= list.length) return;
+        [list[i], list[j]] = [list[j], list[i]]; draw(); onChange && onChange();
+      });
+    });
+  };
+  host.ondragover = e => { e.preventDefault(); host.classList.add('drag'); };
+  host.ondragleave = ()=> host.classList.remove('drag');
+  host.ondrop = e => { e.preventDefault(); host.classList.remove('drag'); if(e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); };
+  draw();
+}
+
+function storePreviewHtml(e){
+  const d = e.dev || {};
+  return `<div class="sp">
+    <div class="sp-hd"><div class="sp-ico" style="${bgUrl(e.icon)}">${e.icon ? '' : escapeHtml((e.name || '?')[0])}</div>
+      <div style="min-width:0;"><div class="sp-nm">${escapeHtml(e.name || 'Uygulama adı')}</div><div class="sp-mt">${escapeHtml(e.type || '')}</div></div><span class="sp-go">Aç</span></div>
+    ${e.shots && e.shots.length ? `<div class="sp-shots">${e.shots.map(s => `<img src="${s}" alt="">`).join('')}</div>` : ''}
+    ${e.tagline ? `<div style="font-weight:700;margin-bottom:6px;">${escapeHtml(e.tagline)}</div>` : ''}
+    <div class="sp-desc">${escapeHtml(e.desc || '')}</div>
+    ${e.age || e.version ? `<div class="meta-text" style="margin-top:10px;">${e.age ? 'Yaş sınırı: <b>' + escapeHtml(e.age) + '</b>' : ''}${e.age && e.version ? ' · ' : ''}${e.version ? 'Sürüm: <b>' + escapeHtml(e.version) + '</b>' : ''}</div>` : ''}
+    ${e.whatsNew ? `<div class="note" style="margin-top:10px;"><b>Yenilikler:</b> ${escapeHtml(e.whatsNew)}</div>` : ''}
+    <div class="sp-dev">${d.photo ? `<img src="${d.photo}" alt="">` : `<i>${escapeHtml((d.name || '?')[0] || '?')}</i>`}<span>Geliştirici: <b>${escapeHtml(d.name || '')}</b></span></div></div>`;
+}
+
+/* ---------------- Yayınlama ---------------- */
+async function doPublish(app, ch, store){
+  let url = app.pagesUrl;
+  if(!(app.published && url)){
+    const pages = await ghEnablePages(app.repo);
+    url = pages.html_url || `https://${settings.username}.github.io/${app.repo}/`;
+    if(app.mode === 'single') url = url.replace(/\/?$/, '/') + `apps/${app.id}/`;
+  }
+  const prod = ch === 'production';
+  const upd = await patchApp(app.id, a => {
+    a.published = true; a.pagesUrl = url; a.track = prod ? 'production' : 'beta';
+    a.store = prod
+      ? Object.assign({}, a.store, store, { listed:true, listedAt: (a.store && a.store.listedAt) || new Date().toISOString() })
+      : Object.assign({}, a.store, { listed:false });
+  });
+  logActivity('publish', app.name, (prod ? 'Üretim · ' : 'Kapalı Beta · ') + url);
+  return upd;
+}
+function afterPublish(u){ renderDetail(u); renderStats(); renderFilterBar(); renderGrid(); }
+
+let pubState = null;
+function openPublishModal(app, step){
+  pubState = { app, ch: app.published ? (app.track === 'production' ? 'production' : 'beta') : 'beta', me:null, icon:'', shots:[], cur:null };
+  openOverlay('pubOverlay');
+  if(step === 'store'){ pubState.ch = 'production'; pubGoStore(); } else pubStepChannel();
+}
+function pubStepChannel(){
+  const app = pubState.app, was = app.published ? (app.track === 'production' ? 'production' : 'beta') : null;
+  document.getElementById('pubTitle').textContent = app.published ? 'Yayın ayarları' : 'Nasıl yayınlansın?';
+  document.getElementById('pubBody').innerHTML = `
+    <div class="pub-opt ${pubState.ch === 'beta' ? 'on' : ''}" data-ch="beta">${was === 'beta' ? '<span class="pub-now">Şu an</span>' : ''}<b>Kapalı Beta</b><span>Mağazada görünmez. Bağlantıyı bilenler girebilir. İstediğin zaman Üretime alabilirsin.</span></div>
+    <div class="pub-opt ${pubState.ch === 'production' ? 'on' : ''}" data-ch="production">${was === 'production' ? '<span class="pub-now">Şu an</span>' : ''}<b>Üretim</b><span>VonStore'da herkese açık yayınlanır. Onaylı geliştirici hesabı gerekir. Sonradan Betaya alabilir ve bilgileri değiştirebilirsin.</span></div>`;
+  document.querySelectorAll('#pubBody .pub-opt').forEach(el => el.onclick = ()=>{ pubState.ch = el.dataset.ch; pubStepChannel(); });
+  const same = was && was === pubState.ch && was === 'beta';
+  const label = pubState.ch === 'production' ? (was === 'production' ? 'Mağaza bilgilerini düzenle' : 'Devam') : (was === 'production' ? 'Betaya al' : (was === 'beta' ? 'Kapalı Beta' : 'Yayınla'));
+  document.getElementById('pubFoot').innerHTML = `<button class="btn btn-ghost" id="pubCancel">Vazgeç</button><button class="btn btn-primary" id="pubNext" ${same ? 'disabled' : ''}>${label}</button>`;
+  document.getElementById('pubCancel').onclick = ()=> closeOverlay('pubOverlay');
+  document.getElementById('pubNext').onclick = async (e)=>{
+    const btn = e.currentTarget; btn.disabled = true;
+    try{
+      if(pubState.ch === 'beta'){
+        if(was === 'production'){
+          if(!confirm('Uygulama mağazadan kaldırılacak. Bağlantı Kapalı Beta olarak çalışmaya devam eder, mağaza bilgilerin taslak olarak saklanır. Devam edilsin mi?')){ btn.disabled = false; return; }
+          const cur = await getStoreEntry(app.id).catch(()=>null);
+          await syncStore(app.id, null, cur ? Object.assign({}, cur, { url:'', _listed:undefined }) : undefined);
+        }
+        const u = await doPublish(app, 'beta');
+        closeOverlay('pubOverlay');
+        toast(was === 'production' ? 'Mağazadan kaldırıldı, Kapalı Beta olarak devam ediyor.' : 'Kapalı beta olarak yayınlandı.');
+        afterPublish(u);
+      }else{
+        await pubGoStore();
+      }
+    }catch(err){ toast('Hata: ' + err.message, 'err'); btn.disabled = false; }
+  };
+}
+async function pubGoStore(){
+  const app = pubState.app;
+  document.getElementById('pubTitle').textContent = 'Mağaza bilgileri';
+  document.getElementById('pubBody').innerHTML = '<div class="cred-empty-hint">Yükleniyor…</div>';
+  document.getElementById('pubFoot').innerHTML = '';
+  try{
+    const me = await myDev();
+    if(me.status !== 'approved'){
+      closeOverlay('pubOverlay'); showView('account');
+      toast('Üretim için önce geliştirici hesabının onaylanması gerekir.', 'err');
+      return;
+    }
+    pubState.me = me;
+    pubState.cur = await getStoreEntry(app.id).catch(()=>null);
+    pubStepStore();
+  }catch(err){ toast('Hata: ' + err.message, 'err'); pubStepChannel(); }
+}
+function pubStepStore(){
+  const app = pubState.app, me = pubState.me, cur = pubState.cur;
+  const base = cur || {};
+  if(pubState.icon === '') pubState.icon = base.icon || app.icon || '';
+  if(!pubState.shots.length && base.shots) pubState.shots = base.shots.slice();
+  const f = pubState.form || (pubState.form = {
+    name: base.name || app.name,
+    type: base.type || (app.store && app.store.type) || APP_TYPES[0],
+    desc: base.desc || (app.store && app.store.desc) || app.description || '',
+    tagline: base.tagline || '', age: base.age || '3+', whatsNew: base.whatsNew || '',
+    tags: (base.tags || []).join(', '), website: base.website || '', email: base.email || ''
+  });
+  const dev = (cur && cur.dev && me.admin && cur.dev.username && cur.dev.username !== settings.loginUser) ? cur.dev : { name: me.name, photo: me.photo, username: settings.loginUser };
+  pubState.dev = dev;
+  document.getElementById('pubBody').innerHTML = `
+    <div class="field"><label>Uygulama / oyun adı</label><input type="text" id="pf_name" value="${escapeHtml(f.name)}" maxlength="60"></div>
+    <div class="field"><label>Tür</label><select id="pf_type">${APP_TYPES.map(t => `<option ${f.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    <div class="field"><label>Açıklama</label><textarea id="pf_desc" rows="4">${escapeHtml(f.desc)}</textarea></div>
+    <div class="field"><label>Kısa açıklama <span style="color:var(--text-faint);font-weight:400;">(mağazada isminin altında görünür, en çok 80 karakter)</span></label><input type="text" id="pf_tag" maxlength="80" value="${escapeHtml(f.tagline)}" placeholder="ör. Hızlı tempolu uzay macerası"></div>
+    <div class="field-row" style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div class="field" style="flex:1;min-width:140px;"><label>Yaş sınırı</label><select id="pf_age">${['3+','7+','12+','16+','18+'].map(x => `<option ${f.age === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div class="field" style="flex:2;min-width:200px;"><label>Etiketler <span style="color:var(--text-faint);font-weight:400;">(virgülle ayır, en çok 8)</span></label><input type="text" id="pf_tags" value="${escapeHtml(f.tags)}" placeholder="ör. çevrimdışı, tek kişilik, retro"></div></div>
+    <div class="field"><label>Yenilikler <span style="color:var(--text-faint);font-weight:400;">(bu sürümde ne değişti?)</span></label><textarea id="pf_wn" rows="3">${escapeHtml(f.whatsNew)}</textarea></div>
+    <div class="field-row" style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div class="field" style="flex:1;min-width:200px;"><label>Web sitesi <span style="color:var(--text-faint);font-weight:400;">(isteğe bağlı)</span></label><input type="text" id="pf_web" value="${escapeHtml(f.website)}" placeholder="https://"></div>
+      <div class="field" style="flex:1;min-width:200px;"><label>Destek e-postası <span style="color:var(--text-faint);font-weight:400;">(isteğe bağlı)</span></label><input type="text" id="pf_mail" value="${escapeHtml(f.email)}"></div></div>
+    <div class="field"><label>Simge</label>
+      <div class="pick-row"><div class="pick-icon ${pubState.icon ? 'has' : ''}" id="pf_iconprev" style="${bgUrl(pubState.icon)}">${pubState.icon ? '' : '▣'}</div>
+        <div><label class="btn btn-sm" for="pf_icon">Simge seç</label><input type="file" class="file-hidden" id="pf_icon" accept="image/*"><div class="meta-text" style="margin-top:6px;">Kare bir görsel en iyisi.</div></div></div></div>
+    <div class="field"><label>Uygulama içi görseller <span style="color:var(--text-faint);font-weight:400;">(en az 1, en çok 8 · ilki kapak olur)</span></label><div id="pf_shots"></div></div>
+    <div class="meta-text">Yayınlayan: <b>${escapeHtml(dev.name)}</b></div>
+    <div class="sc-label" style="margin-top:6px;">Mağazada böyle görünecek</div><div id="pf_preview"></div>`;
+  const readForm = ()=>{
+    f.name = document.getElementById('pf_name').value;
+    f.type = document.getElementById('pf_type').value;
+    f.desc = document.getElementById('pf_desc').value;
+    f.tagline = document.getElementById('pf_tag').value; f.age = document.getElementById('pf_age').value;
+    f.tags = document.getElementById('pf_tags').value; f.whatsNew = document.getElementById('pf_wn').value;
+    f.website = document.getElementById('pf_web').value; f.email = document.getElementById('pf_mail').value;
+  };
+  const updatePreview = ()=>{
+    readForm();
+    document.getElementById('pf_preview').innerHTML = storePreviewHtml({ name: f.name.trim() || app.name, type: f.type, desc: f.desc.trim(), icon: pubState.icon, shots: pubState.shots, dev, tagline: f.tagline.trim(), age: f.age, whatsNew: f.whatsNew.trim(), version: app.version });
+  };
+  ['pf_name','pf_type','pf_desc','pf_tag','pf_age','pf_tags','pf_wn'].forEach(id => document.getElementById(id).addEventListener('input', updatePreview));
+  document.getElementById('pf_icon').onchange = async e => {
+    try{
+      if(e.target.files[0]){
+        pubState.icon = await imgToDataURL(e.target.files[0], 160, .85);
+        const p = document.getElementById('pf_iconprev'); p.style.cssText = bgUrl(pubState.icon); p.textContent = ''; p.classList.add('has');
+        updatePreview();
+      }
+    }catch(err){ toast(err.message, 'err'); }
+    e.target.value = '';
+  };
+  shotEditor(document.getElementById('pf_shots'), pubState.shots, 8, updatePreview);
+  updatePreview();
+  const listed = !!(app.published && app.track === 'production');
+  document.getElementById('pubFoot').innerHTML = `<button class="btn btn-ghost" id="pubBack">Geri</button><button class="btn btn-primary" id="pubGo">${listed ? 'Değişiklikleri kaydet' : 'Üretimde yayınla'}</button>`;
+  document.getElementById('pubBack').onclick = ()=>{ readForm(); pubStepChannel(); };
+  document.getElementById('pubGo').onclick = async (e)=>{
+    readForm();
+    const name = f.name.trim(), desc = f.desc.trim(), type = f.type, icon = pubState.icon || app.icon || '';
+    if(!name){ toast('Ad boş olamaz.', 'err'); return; }
+    if(!desc){ toast('Açıklama yaz.', 'err'); return; }
+    if(!icon){ toast('Bir simge seç.', 'err'); return; }
+    if(!pubState.shots.length){ toast('En az 1 uygulama içi görsel ekle.', 'err'); return; }
+    const website = f.website.trim(), email = f.email.trim();
+    if(website && !/^https?:\/\//i.test(website)){ toast('Web sitesi http:// veya https:// ile başlamalı.', 'err'); return; }
+    if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast('E-posta adresi geçersiz.', 'err'); return; }
+    const tags = f.tags.split(',').map(x => x.trim()).filter(Boolean).slice(0, 8);
+    const extra = { tagline: f.tagline.trim(), age: f.age, whatsNew: f.whatsNew.trim(), tags, website, email };
+    const btn = e.currentTarget; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Kaydediliyor';
+    try{
+      const upd = await doPublish(app, 'production', { type, desc, name, dev:{ name: dev.name, username: dev.username } });
+      await syncStore(app.id, { id:app.id, name, type, desc, icon, shots: pubState.shots.slice(), url: upd.pagesUrl, dev, version: upd.version || app.version, ...extra,
+        listedAt: (cur && cur.listedAt) || new Date().toISOString(), updatedAt: new Date().toISOString() }, null);
+      closeOverlay('pubOverlay');
+      toast(listed ? 'Mağaza bilgileri güncellendi.' : 'Üretimde yayınlandı. Mağazada görünecek.');
+      afterPublish(upd);
+    }catch(err){ toast('Yayınlama hatası: ' + err.message, 'err'); btn.disabled = false; btn.textContent = listed ? 'Değişiklikleri kaydet' : 'Üretimde yayınla'; }
+  };
+}
+
+/* Uygulama detayındaki "Yayın ve mağaza" kartı: mağazadaki görünümün aynısı */
+async function loadStoreCard(app){
+  const host = document.getElementById('storeCard');
+  if(!host) return;
+  const prod = !!(app.published && app.track === 'production');
+  let entry = null;
+  try{ entry = await getStoreEntry(app.id); }catch(e){}
+  if(!document.getElementById('storeCard')) return;
+  const stateTxt = !app.published ? 'Yayında değil' : (prod ? 'Üretim · mağazada herkese açık' : 'Kapalı Beta · mağazada görünmüyor');
+  host.className = '';
+  host.innerHTML = `<div class="sc-top"><span class="track-badge ${app.published ? app.track : 'internal'}">${app.published ? TRACK_LABEL[app.track] : 'Taslak'}</span><span class="meta-text">${stateTxt}</span>
+      <div class="sc-btns pub-actions"><button class="btn btn-sm" id="scStoreBtn">Mağaza bilgilerini düzenle</button><button class="btn btn-sm btn-primary" id="scPubBtn">${app.published ? 'Yayın ayarları' : 'Yayınla'}</button></div></div>
+    ${entry ? `<div class="sc-label">Mağazadaki görünüm${prod ? '' : ' · taslak, mağazada görünmüyor'}</div>${storePreviewHtml(entry)}`
+      : `<div class="cred-empty-hint">Henüz mağaza bilgisi yok. Üretime alırken ad, tür, açıklama, simge ve uygulama içi görselleri girersin; burada mağazadaki hâli görünür.</div>`}`;
+  document.getElementById('scPubBtn').onclick = ()=> openPublishModal(app);
+  document.getElementById('scStoreBtn').onclick = ()=> openPublishModal(app, 'store');
+}
+
+/* ---------------- Geliştirici hesabı sekmesi ---------------- */
+const DEV_LABEL = { none:'Başvuru yok', pending:'Onay bekliyor', approved:'Onaylı geliştirici', rejected:'Reddedildi' };
+function devAvatar(d){ return d.photo ? `<img class="dev-av" src="${d.photo}" alt="">` : `<div class="dev-av">${escapeHtml((d.name || '?')[0].toUpperCase())}</div>`; }
+async function renderAccount(){
+  const v = document.getElementById('accountView');
+  v.innerHTML = `<div class="page-head"><div><div class="page-title">Geliştirici hesabı</div><div class="page-desc">Mağazada görünen geliştirici profilini buradan yönetirsin.</div></div></div><div id="accBody"><div class="cred-empty-hint">Yükleniyor…</div></div>`;
+  let me;
+  try{ me = await myDev(); }
+  catch(e){ document.getElementById('accBody').innerHTML = `<div class="cred-empty-hint">Hesap okunamadı: ${escapeHtml(e.message)}</div>`; return; }
+  const st = me.status, admin = !!me.admin;
+  const myUser = (me.data.users || []).find(x => x && x.username === settings.loginUser);
+  if(myUser){ captureDev(myUser); renderIdentity(); }
+  const hint = admin ? 'Yönetici hesabısın: geliştirici hesabı otomatik açık, başvuru gerekmez. İsmini onay beklemeden değiştirebilirsin.'
+    : st === 'approved' ? 'Uygulamalarını Üretim olarak mağazada yayınlayabilirsin. Profil resmini istediğin zaman değiştirebilirsin; isim değişikliği yönetici onayına gider.'
+    : st === 'pending' ? 'Başvurun yöneticiye iletildi. Onaylanınca Üretim yayını açılır.'
+    : st === 'rejected' ? 'Başvurun reddedildi. Bilgileri düzeltip tekrar başvurabilirsin.'
+    : 'Üretimde (mağazada) yayınlamak için geliştirici hesabı gerekir. İsim ve resim ekleyip başvur.';
+  const reqName = me.nameRequest && me.nameRequest.name;
+  let html = `<div class="section-card">
+    <div class="acc-hero"><span id="dv_prevwrap"><span id="dv_prev"></span></span>
+      <div><div class="nm">${escapeHtml(me.name || settings.loginUser || '')}</div>
+      <div class="meta-text">Hesap: <b>${escapeHtml(settings.loginUser || '')}</b>${admin ? ' · Yönetici' : ''}</div></div>
+      <span class="dev-st ${st}" style="margin-left:auto;">${DEV_LABEL[st]}</span></div>
+    <div class="note">${hint}</div>
+    ${reqName ? `<div class="note warn" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">“${escapeHtml(reqName)}” isim değişikliği onay bekliyor. <button class="btn btn-sm" id="dv_cancelreq" style="margin-left:auto;">İsteği geri çek</button></div>` : ''}
+    <div class="field"><label>Geliştirici adı</label><input type="text" id="dv_name" value="${escapeHtml(me.name)}" placeholder="ör. VonLab" maxlength="40"></div>
+    <div class="field"><label>Geliştirici resmi</label>
+      <div class="pick-row"><label class="btn btn-sm" for="dv_photo">Resim seç</label><input type="file" class="file-hidden" id="dv_photo" accept="image/*"><span class="meta-text" id="dv_photohint">${me.photo ? 'Mevcut resim kullanılıyor.' : (admin ? 'İstersen resim ekle; yoksa baş harfin görünür.' : 'Resim gerekli.')}</span></div></div>
+    <button class="btn btn-primary" id="dv_save" style="align-self:flex-start;">${admin || st === 'approved' ? 'Kaydet' : (st === 'pending' ? 'Başvuruyu güncelle' : 'Başvur')}</button>
+  </div>`;
+  if(admin){
+    const users = (me.data.users || []).filter(u => u && !isAdminUser(u) && u.developer && u.developer.name);
+    const pend = users.filter(u => u.developer.status === 'pending');
+    const done = users.filter(u => u.developer.status === 'approved');
+    const nreq = users.filter(u => u.developer.status === 'approved' && u.developer.nameRequest && u.developer.nameRequest.name);
+    const row = (u, btns, sub) => `<div class="dev-row">${devAvatar(u.developer)}<div style="flex:1;min-width:0;"><div style="font-weight:600;">${sub || escapeHtml(u.developer.name)}</div><div class="meta-text">@${escapeHtml(u.username)}</div></div>${btns}</div>`;
+    html += annAdminCard(me.data.announcements);
+    html += `<div class="section-card"><h3>Geliştirici başvuruları (${pend.length})</h3>
+      ${pend.length ? pend.map(u => row(u, `<button class="btn btn-sm btn-primary" data-dv="approved" data-u="${escapeHtml(u.username)}">Kabul et</button><button class="btn btn-sm btn-danger" data-dv="rejected" data-u="${escapeHtml(u.username)}">Reddet</button>`)).join('') : '<div class="cred-empty-hint">Bekleyen başvuru yok.</div>'}</div>`;
+    html += `<div class="section-card"><h3>İsim değişikliği istekleri (${nreq.length})</h3>
+      ${nreq.length ? nreq.map(u => row(u, `<button class="btn btn-sm btn-primary" data-nr="approve" data-u="${escapeHtml(u.username)}">Onayla</button><button class="btn btn-sm btn-danger" data-nr="reject" data-u="${escapeHtml(u.username)}">Reddet</button>`, `${escapeHtml(u.developer.name)} → <span style="color:var(--amber);">${escapeHtml(u.developer.nameRequest.name)}</span>`)).join('') : '<div class="cred-empty-hint">Bekleyen isim değişikliği yok.</div>'}</div>`;
+    if(done.length) html += `<div class="section-card"><h3>Onaylı geliştiriciler</h3>${done.map(u => row(u, `<button class="btn btn-sm btn-danger" data-dv="rejected" data-u="${escapeHtml(u.username)}">Yetkiyi al</button>`)).join('')}</div>`;
+    html += `<div class="section-card"><h3>Mağaza sayfası (VonStore)</h3>
+      <div class="sub">Hazır VonStore konsolun içinde gelir; istersen kendi VonStore.html dosyanı da yükleyebilirsin. İkisi de GitHub'a kaydedilir, sayfayı yenilemekle kaybolmaz. GitHub kullanıcı adı sayfaya otomatik gömülür, ziyaretçiden hiçbir şey sorulmaz.</div>
+      <div id="storeStat" class="meta-text">Durum kontrol ediliyor…</div>
+      <div class="live-link-box"><a href="${storeUrl()}" target="_blank">${storeUrl()}</a></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <label class="btn btn-primary btn-sm" for="store_file">VonStore.html yükle</label><input type="file" class="file-hidden" id="store_file" accept=".html,text/html">
+        <button class="btn btn-sm" id="store_deploy">Hazır VonStore'u yükle</button></div>
+      <div class="meta-text">Kendi dosyanı yüklersen otomatik güncelleme onu ezmez; hazır sürüme dönmek için sağdaki düğmeyi kullan.</div></div>`;
+  }
+  document.getElementById('accBody').innerHTML = html;
+  if(admin) annAdminBind(me.data.announcements);
+
+  let newPhoto = null;
+  const showPrev = ()=>{ document.getElementById('dv_prev').outerHTML = `<span id="dv_prev">${(newPhoto || me.photo) ? `<img class="pick-av" src="${newPhoto || me.photo}" alt="">` : `<div class="pick-av">${escapeHtml(((document.getElementById('dv_name').value || me.name || settings.loginUser || '?')[0] || '?').toUpperCase())}</div>`}</span>`; };
+  showPrev();
+  document.getElementById('dv_name').addEventListener('input', ()=>{ if(!newPhoto && !me.photo) showPrev(); });
+  document.getElementById('dv_photo').onchange = async e => {
+    try{ if(e.target.files[0]){ newPhoto = await imgToDataURL(e.target.files[0], 256, .85); document.getElementById('dv_photohint').textContent = 'Yeni resim seçildi. Kaydet ile uygulanır.'; showPrev(); } }
+    catch(err){ toast(err.message, 'err'); }
+    e.target.value = '';
+  };
+  const cr = document.getElementById('dv_cancelreq');
+  if(cr) cr.onclick = async ()=>{
+    cr.disabled = true;
+    try{ await mutateAccountFile(d => { const u = (d.users || []).find(x => x && x.username === settings.loginUser); if(u && u.developer) delete u.developer.nameRequest; }); toast('İstek geri çekildi.'); renderAccount(); }
+    catch(err){ toast('Hata: ' + err.message, 'err'); cr.disabled = false; }
+  };
+  document.getElementById('dv_save').onclick = async e => {
+    const name = document.getElementById('dv_name').value.trim();
+    const photo = newPhoto || me.photo || '';
+    if(!name){ toast('Geliştirici adı gerekli.', 'err'); return; }
+    if(!admin && !photo){ toast('Geliştirici resmi gerekli.', 'err'); return; }
+    const btn = e.currentTarget; btn.disabled = true;
+    let msg = 'Kaydedildi.', nameNow = me.name;
+    try{
+      const data = await mutateAccountFile(d => {
+        const u = (d.users || []).find(x => x && x.username === settings.loginUser);
+        if(!u) throw new Error('Kullanıcı bulunamadı.');
+        const dv = Object.assign({}, u.developer);
+        if(isAdminUser(u)){
+          Object.assign(dv, { name, photo, status:'approved' }); delete dv.nameRequest; nameNow = name;
+        }else if(dv.status === 'approved'){
+          dv.photo = photo;
+          if(name !== dv.name){ dv.nameRequest = { name, at:new Date().toISOString() }; msg = 'Resim kaydedildi. İsim değişikliği yönetici onayına gönderildi.'; }
+          else delete dv.nameRequest;
+          nameNow = dv.name;
+        }else{
+          Object.assign(dv, { name, photo, status:'pending', requestedAt:new Date().toISOString() }); msg = 'Başvurun yöneticiye gönderildi.';
+        }
+        u.developer = dv;
+      });
+      const mine = (data.users || []).find(x => x && x.username === settings.loginUser);
+      if(mine){ captureDev(mine); renderIdentity(); }
+      if(admin || st === 'approved') syncDevToStore(settings.loginUser, me.name, nameNow, photo);
+      toast(msg);
+      renderAccount();
+    }catch(err){ toast('Hata: ' + err.message, 'err'); btn.disabled = false; }
+  };
+  document.querySelectorAll('[data-dv]').forEach(b => b.onclick = async ()=>{
+    b.disabled = true;
+    try{
+      await mutateAccountFile(d => {
+        const u = (d.users || []).find(x => x && x.username === b.dataset.u);
+        if(u && u.developer){ u.developer.status = b.dataset.dv; u.developer.decidedAt = new Date().toISOString(); }
+      });
+      toast(b.dataset.dv === 'approved' ? 'Geliştirici hesabı onaylandı.' : 'Geliştirici yetkisi kapatıldı.');
+      renderAccount();
+    }catch(err){ toast('Hata: ' + err.message, 'err'); b.disabled = false; }
+  });
+  document.querySelectorAll('[data-nr]').forEach(b => b.onclick = async ()=>{
+    b.disabled = true;
+    let oldName = '', newName = '', photo = '';
+    try{
+      await mutateAccountFile(d => {
+        const u = (d.users || []).find(x => x && x.username === b.dataset.u);
+        const dv = u && u.developer;
+        if(!dv || !dv.nameRequest) return;
+        oldName = dv.name; photo = dv.photo || '';
+        if(b.dataset.nr === 'approve'){ newName = dv.nameRequest.name; dv.name = newName; }
+        delete dv.nameRequest; dv.decidedAt = new Date().toISOString();
+      });
+      if(b.dataset.nr === 'approve' && newName) await syncDevToStore(b.dataset.u, oldName, newName, photo);
+      toast(b.dataset.nr === 'approve' ? 'İsim değişikliği onaylandı.' : 'İsim değişikliği reddedildi.');
+      renderAccount();
+    }catch(err){ toast('Hata: ' + err.message, 'err'); b.disabled = false; }
+  });
+  const sd = document.getElementById('store_deploy');
+  if(sd){
+    const stat = document.getElementById('storeStat'), sf = document.getElementById('store_file');
+    const paint = async ()=>{
+      const x = await storeStatus();
+      stat.textContent = x.state === 'ok' ? '✓ Hazır VonStore yayında ve güncel.' : x.state === 'custom' ? '✓ Yüklediğin özel VonStore sayfası yayında.' : x.state === 'missing' ? 'Mağaza sayfası henüz yüklenmemiş.' : x.state === 'old' ? 'Yüklü hazır sürüm eski. "Hazır VonStore\'u yükle" ile güncelle.' : 'Durum okunamadı.';
+    };
+    paint();
+    const run = async (btn, fn, okMsg)=>{
+      sd.disabled = true; btn.classList.add('disabled'); stat.textContent = 'Yayınlanıyor…';
+      try{ await fn(); toast(okMsg + ' Canlıya alınması birkaç dakika sürebilir.'); }
+      catch(err){ toast('Mağaza yüklenemedi: ' + err.message, 'err'); }
+      finally{ sd.disabled = false; btn.classList.remove('disabled'); await paint(); }
+    };
+    sd.onclick = ()=> run(sd, ()=> deployStore(), 'Hazır VonStore yüklendi.');
+    sf.onchange = async ()=>{
+      const f = sf.files[0]; sf.value = '';
+      if(!f) return;
+      try{
+        const text = await f.text();
+        if(!/<html|<!doctype/i.test(text)){ toast('Bu bir HTML dosyası gibi görünmüyor.', 'err'); return; }
+        if(text.length > 900000){ toast('Dosya çok büyük (en fazla ~900 KB).', 'err'); return; }
+        await run(sd, ()=> deployStore(text), '"' + f.name + '" yüklendi.');
+      }catch(err){ toast('Dosya okunamadı: ' + err.message, 'err'); }
+    };
+  }
+}
+
+/* ============================= DUYURULAR (v2) =============================
+   Yönetici, Geliştirici hesabı sekmesinden yazar; Account dosyasındaki announcements[] içinde saklanır.
+   { id, title, text, level:'info'|'important'|'warn'|'success',
+     status:'draft'|'published'            (yoksa yayında sayılır: eski kayıtlar)
+     startAt:'YYYY-MM-DDTHH:mm'|''         (boşsa hemen)   until:'YYYY-MM-DDTHH:mm'|'YYYY-MM-DD'|''
+     image:url|dataURL|'', btnText, btnUrl, countdownTo:'YYYY-MM-DDTHH:mm'|'', countdownLabel,
+     pinned, nodismiss, store, rev, at, edited, by }
+   Zamanlama sunucusuz çalışır: her istemci saati kendi kontrol eder (başlangıç gelince çıkar, bitişte kalkar). */
+const LS_ANN = 'vonlab_console_ann', LS_ANN_SEEN = 'vonlab_console_ann_seen';
+let announcements = []; try{ announcements = JSON.parse(localStorage.getItem(LS_ANN) || '[]'); }catch(e){}
+let annSeen = []; try{ annSeen = JSON.parse(localStorage.getItem(LS_ANN_SEEN) || '[]'); }catch(e){}
+const annSvg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const ANN_LVL = {
+  info:      { t:'Bilgi',  ico: annSvg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>') },
+  important: { t:'Önemli', ico: annSvg('<path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12"/>') },
+  warn:      { t:'Uyarı',  ico: annSvg('<path d="M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/>') },
+  success:   { t:'Yenilik', ico: annSvg('<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>') }
+};
+const ANN_RANK = { important:3, warn:2, success:1, info:0 };
+const ANN_CLOCK = annSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
+const annLvl = a => (a && ANN_LVL[a.level]) ? a.level : 'info';
+const annPad = n => String(n).padStart(2, '0');
+
+/* ---- zaman yardımcıları ---- */
+function annTs(s, endOfDay){
+  if(!s) return null; s = String(s);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) s += endOfDay ? 'T23:59:59' : 'T00:00';
+  const t = Date.parse(s); return isNaN(t) ? null : t;
+}
+function annIso(ms){ const d = new Date(ms); return d.getFullYear() + '-' + annPad(d.getMonth()+1) + '-' + annPad(d.getDate()) + 'T' + annPad(d.getHours()) + ':' + annPad(d.getMinutes()); }
+function annToInput(s, endOfDay){ if(!s) return ''; s = String(s); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s + (endOfDay ? 'T23:59' : 'T00:00') : s.slice(0, 16); }
+function annFmt(ms){ return new Date(ms).toLocaleString('tr-TR', { day:'numeric', month:'long', hour:'2-digit', minute:'2-digit' }); }
+/* draft | scheduled | live | expired */
+function annState(a, now){
+  now = now || Date.now();
+  if(!a || a.status === 'draft') return 'draft';
+  const s = annTs(a.startAt), e = annTs(a.until, true);
+  if(s !== null && s > now) return 'scheduled';
+  if(e !== null && e < now) return 'expired';
+  return 'live';
+}
+function annSort(x, y){
+  return (y.pinned ? 1 : 0) - (x.pinned ? 1 : 0) || ANN_RANK[annLvl(y)] - ANN_RANK[annLvl(x)]
+    || String(y.startAt || y.at || '').localeCompare(String(x.startAt || x.at || ''));
+}
+/* Gösterim yeri: 'console' | 'store' | 'both'  (eski kayıtlarda store:true ise ikisi de) */
+const annTarget = a => (a && a.target) || (a && a.store ? 'both' : 'console');
+const annOnConsole = a => annTarget(a) !== 'store';
+const ANN_TG = { console:'Sadece konsol', store:'Sadece VonStore', both:'Konsol + VonStore' };
+const annLive = () => announcements.filter(a => a && a.title && annOnConsole(a) && annState(a) === 'live').sort(annSort);
+const annKey = a => a.id + '@' + (a.rev || 0);
+const annIsSeen = a => annSeen.includes(annKey(a)) || (!a.rev && annSeen.includes(a.id));
+function annSaveSeen(){ annSeen = annSeen.slice(-300); try{ localStorage.setItem(LS_ANN_SEEN, JSON.stringify(annSeen)); }catch(e){} }
+
+/* ---- güvenli içerik ---- */
+function annHtml(t){ return escapeHtml(t || '').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, '<br>'); }
+const annSafeUrl = u => /^https?:\/\/\S+$/i.test(String(u || '').trim()) ? String(u).trim() : '';
+const annImg = a => /^(https:\/\/|data:image\/)/.test(String((a && a.image) || '')) ? a.image : '';
+
+/* ---- geri sayım ---- */
+function annCdText(ms){
+  if(ms <= 0) return null;
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (d ? d + ' gün ' : '') + annPad(h) + ':' + annPad(m) + ':' + annPad(x);
+}
+function annCdHtml(a){
+  const t = annTs(a.countdownTo); if(t === null) return '';
+  return `<span class="ann-cd" data-cd="${t}">${ANN_CLOCK}${a.countdownLabel ? '<em>' + escapeHtml(a.countdownLabel) + '</em>' : ''}<b></b></span>`;
+}
+function tickCountdowns(){
+  const now = Date.now();
+  document.querySelectorAll('[data-cd]').forEach(el => {
+    const txt = annCdText(+el.dataset.cd - now), b = el.querySelector('b'); if(!b) return;
+    el.classList.toggle('done', txt === null); b.textContent = txt === null ? 'Zamanı geldi' : txt;
+  });
+}
+
+/* ---- görünüm parçaları ---- */
+function annActHtml(a, url){
+  const cd = annCdHtml(a), btn = (url && a.btnText) ? `<a class="ann-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(a.btnText)}</a>` : '';
+  return (cd || btn) ? `<div class="ann-act">${cd}${btn}</div>` : '';
+}
+function annBannerHtml(a, opt){
+  opt = opt || {};
+  const lv = annLvl(a), L = ANN_LVL[lv], img = annImg(a), url = annSafeUrl(a.btnUrl), x = !opt.preview && !a.nodismiss;
+  return `<div class="ann lv-${lv}${x ? ' has-x' : ''}"${opt.preview ? '' : ` data-id="${escapeHtml(a.id)}"`}>
+    <span class="ann-ico">${L.ico}</span>
+    <div class="ann-main"><div class="ann-head"><b>${escapeHtml(a.title || 'Duyuru başlığı')}</b>${a.pinned ? '<span class="ann-pin">Sabit</span>' : ''}</div>
+      ${a.text ? `<div class="ann-body">${annHtml(a.text)}</div>` : ''}${annActHtml(a, url)}</div>
+    ${img ? `<img class="ann-img" src="${escapeHtml(img)}" alt="" loading="lazy">` : ''}
+    ${x ? `<button class="ann-x" title="Kapat" aria-label="Kapat" data-annx="${escapeHtml(a.id)}">×</button>` : ''}</div>`;
+}
+function annCardHtml(a, opt){
+  opt = opt || {};
+  const lv = annLvl(a), L = ANN_LVL[lv], img = annImg(a), url = annSafeUrl(a.btnUrl);
+  const when = annTs(a.startAt) || (a.at ? Date.parse(a.at) : null);
+  const date = when ? new Date(when).toLocaleDateString('tr-TR', { day:'numeric', month:'long' }) : '';
+  return `<article class="ann-card lv-${lv}${opt.past ? ' past' : ''}">${img ? `<img class="ann-card-img" src="${escapeHtml(img)}" alt="" loading="lazy">` : ''}
+    <div class="ann-card-b"><div class="ann-item-h"><span class="ann-pill">${L.t}</span>${a.pinned ? '<span class="ann-pill">Sabit</span>' : ''}<span class="meta-text" style="margin-left:auto;">${date}</span></div>
+      <h4>${escapeHtml(a.title || 'Duyuru başlığı')}</h4>${a.text ? `<div class="ann-item-t">${annHtml(a.text)}</div>` : ''}${opt.past ? '' : annActHtml(a, url)}</div></article>`;
+}
+
+/* ---- konsolun üstündeki bant, zil ve liste ---- */
+let annSig = '';
+const annSigNow = () => announcements.map(a => a && (a.id + ':' + annState(a))).join('|');
+function setAnnouncements(list){
+  announcements = Array.isArray(list) ? list : [];
+  try{ localStorage.setItem(LS_ANN, JSON.stringify(announcements)); }catch(e){}
+  renderAnnouncements();
+}
+function renderAnnouncements(){
+  const bar = document.getElementById('annBar'); if(!bar) return;
+  annSig = annSigNow();
+  const live = annLive(), banners = live.filter(a => a.nodismiss || !annIsSeen(a)), show = banners.slice(0, 2);
+  bar.innerHTML = show.map(a => annBannerHtml(a)).join('')
+    + (live.length > show.length ? `<div class="ann-more"><button id="annAll">Tüm duyurular (${live.length})</button></div>` : '');
+  bar.querySelectorAll('[data-annx]').forEach(b => b.onclick = ()=>{ const a = announcements.find(x => x.id === b.dataset.annx); if(a) annSeen.push(annKey(a)); annSaveSeen(); renderAnnouncements(); });
+  const aa = document.getElementById('annAll'); if(aa) aa.onclick = openAnnouncements;
+  const dot = document.getElementById('annDot'); if(dot) dot.style.display = live.some(a => !annIsSeen(a)) ? 'block' : 'none';
+  tickCountdowns();
+}
+function openAnnouncements(){
+  const live = annLive();
+  const past = announcements.filter(a => a && a.title && annOnConsole(a) && annState(a) === 'expired').sort((x, y) => (annTs(y.until, true) || 0) - (annTs(x.until, true) || 0)).slice(0, 10);
+  document.getElementById('annBody').innerHTML = (live.length ? live.map(a => annCardHtml(a)).join('') : '<div class="cred-empty-hint">Şu an aktif duyuru yok.</div>')
+    + (past.length ? `<details class="ann-past"><summary>Geçmiş duyurular (${past.length})</summary><div class="ann-past-l">${past.map(a => annCardHtml(a, { past:true })).join('')}</div></details>` : '');
+  document.getElementById('annFoot').innerHTML = (settings.isAdmin ? '<button class="btn btn-sm" id="annManage">Duyuruları yönet</button>' : '') + '<button class="btn btn-primary btn-sm" id="annOk">Tamam</button>';
+  document.getElementById('annOk').onclick = ()=> closeOverlay('annOverlay');
+  const m = document.getElementById('annManage'); if(m) m.onclick = ()=>{ closeOverlay('annOverlay'); showView('account'); setTimeout(()=>{ const c = document.getElementById('annCard'); if(c) c.scrollIntoView({ behavior:'smooth' }); }, 700); };
+  live.forEach(a => { if(!annIsSeen(a)) annSeen.push(annKey(a)); }); annSaveSeen();
+  renderAnnouncements(); tickCountdowns();
+  openOverlay('annOverlay');
+}
+async function loadAnnouncementsNow(){
+  try{ const d = await readAccountData(); setAnnouncements(d.announcements); }catch(e){}
+}
+document.getElementById('annBell').addEventListener('click', openAnnouncements);
+setInterval(()=>{ if(settings.loginUser && document.visibilityState === 'visible') loadAnnouncementsNow(); }, 180000);
+let annTickN = 0;
+setInterval(()=>{ tickCountdowns(); if(++annTickN % 5 === 0 && annSigNow() !== annSig) renderAnnouncements(); }, 1000);
+renderAnnouncements();
+
+/* ---- VonStore ile eşitleme + görsel yükleme ---- */
+async function ghPutB64(repo, path, b64, message, attempt){
+  attempt = attempt || 0;
+  try{ return await ghFetch(`/repos/${settings.username}/${repo}/contents/${path}`, { method:'PUT', body: JSON.stringify({ message, content: b64, branch:'main' }) }); }
+  catch(e){ if(e.status === 404 && attempt < 3){ await sleep(1200 * (attempt + 1)); return ghPutB64(repo, path, b64, message, attempt + 1); } throw e; }
+}
+async function annUploadImage(id, dataUrl){
+  await ghEnsureRepo(STORE_REPO);
+  const path = `ann/${id}-${Date.now().toString(36)}.jpg`;
+  await ghPutB64(STORE_REPO, path, dataUrl.split(',')[1], 'duyuru görseli');
+  return `https://raw.githubusercontent.com/${settings.username}/${STORE_REPO}/main/${path}`;
+}
+function annDropImage(url){
+  if(!url || announcements.some(x => x.image === url)) return;
+  const m = String(url).match(new RegExp('/' + STORE_REPO + '/main/(ann/[^/?#]+)$'));
+  if(m) ghDeleteFile(STORE_REPO, m[1], 'duyuru görseli silindi').catch(()=>{});
+}
+async function syncAnnToStore(list){
+  try{
+    await ghEnsureRepo(STORE_REPO);
+    const pub = (list || []).filter(a => annTarget(a) !== 'console' && a.status !== 'draft').map(a => ({
+      id:a.id, title:a.title, text:a.text, level:annLvl(a), startAt:a.startAt || '', until:a.until || '', image:a.image || '',
+      btnText:a.btnText || '', btnUrl:a.btnUrl || '', countdownTo:a.countdownTo || '', countdownLabel:a.countdownLabel || '',
+      pinned:!!a.pinned, rev:a.rev || 0, at:a.at }));
+    await ghPutFile(STORE_REPO, 'announcements.json', JSON.stringify({ version:2, announcements: pub, updated: new Date().toISOString() }), 'duyurular güncellendi');
+  }catch(e){ /* mağaza deposu yoksa/yazılamıyorsa konsol duyurusu yine de yayında */ }
+}
+async function annPersist(mut, okMsg){
+  const data = await mutateAccountFile(d => { d.announcements = Array.isArray(d.announcements) ? d.announcements : []; mut(d.announcements, d); });
+  setAnnouncements(data.announcements); syncAnnToStore(data.announcements); toast(okMsg); renderAccount();
+  return data;
+}
+
+/* ---- Yönetici: duyuru listesi (Geliştirici hesabı sekmesi) ---- */
+let annAdminList = [], annFilter = 'all';
+const ANN_ST = { live:'Yayında', scheduled:'Zamanlandı', draft:'Taslak', expired:'Süresi doldu' };
+function annAdminCard(list){
+  annAdminList = Array.isArray(list) ? list : [];
+  return `<div class="section-card" id="annCard">
+    <div class="ann-adm-head"><div><h3>Duyurular</h3><div class="sub">Yayındaki duyurular herkesin konsolunda görünür. Zamanlananlar saati gelince kendiliğinden yayına girer, taslakları kimse görmez.</div></div>
+      <button class="btn btn-primary btn-sm" id="an_new">Yeni duyuru</button></div>
+    <div class="ann-filters" id="an_filters"></div><div id="an_list"></div></div>`;
+}
+function annRowHtml(a){
+  const st = annState(a), lv = annLvl(a), L = ANN_LVL[lv], img = annImg(a), s = annTs(a.startAt), e = annTs(a.until, true);
+  const when = st === 'scheduled' ? 'Başlangıç: ' + annFmt(s)
+    : st === 'draft' ? 'Son düzenleme: ' + annFmt(Date.parse(a.edited || a.at || Date.now()))
+    : st === 'expired' ? 'Bitti: ' + annFmt(e)
+    : (e !== null ? 'Bitiş: ' + annFmt(e) : 'Süresiz');
+  const tags = [a.countdownTo ? 'Geri sayım' : '', (a.btnText && a.btnUrl) ? 'Düğme' : '', ANN_TG[annTarget(a)], a.pinned ? 'Sabit' : ''].filter(Boolean).map(t => `<span class="ann-tag">${t}</span>`).join('');
+  const id = escapeHtml(a.id);
+  return `<div class="ann-row lv-${lv}"><div class="ann-thumb">${img ? `<img src="${escapeHtml(img)}" alt="">` : L.ico}</div>
+    <div class="ann-row-m"><div class="ann-row-t">${escapeHtml(a.title)}</div><div class="ann-row-s"><span class="ann-st ${st}">${ANN_ST[st]}</span><span class="meta-text">${when}</span>${tags}</div></div>
+    <div class="ann-row-a"><button class="btn btn-sm" data-an-edit="${id}">Düzenle</button>
+      <button class="btn btn-sm" data-an-pub="${id}">${a.status === 'draft' ? 'Yayınla' : 'Taslağa al'}</button>
+      <button class="btn btn-sm" data-an-dup="${id}">Çoğalt</button><button class="btn btn-sm btn-danger" data-an-del="${id}">Sil</button></div></div>`;
+}
+function annAdminBind(list){
+  annAdminList = Array.isArray(list) ? list : [];
+  const $ = id => document.getElementById(id);
+  const run = (p) => p.catch(err => toast('Hata: ' + err.message, 'err'));
+  const draw = ()=>{
+    const all = annAdminList.filter(a => a && a.id), cnt = { all:all.length, live:0, scheduled:0, draft:0, expired:0 };
+    all.forEach(a => cnt[annState(a)]++);
+    $('an_filters').innerHTML = [['all','Tümü'], ['live','Yayında'], ['scheduled','Zamanlanan'], ['draft','Taslak'], ['expired','Geçmiş']]
+      .map(([k, t]) => `<button class="ann-fchip${annFilter === k ? ' on' : ''}" data-f="${k}">${t}<small>${cnt[k]}</small></button>`).join('');
+    const order = { live:0, scheduled:1, draft:2, expired:3 };
+    const rows = all.filter(a => annFilter === 'all' || annState(a) === annFilter)
+      .sort((x, y) => order[annState(x)] - order[annState(y)] || String(y.edited || y.at || '').localeCompare(String(x.edited || x.at || '')));
+    $('an_list').innerHTML = rows.length ? rows.map(annRowHtml).join('') : `<div class="cred-empty-hint" style="padding:14px 0;">${all.length ? 'Bu filtrede duyuru yok.' : 'Henüz duyuru yok. “Yeni duyuru” ile ilkini oluştur.'}</div>`;
+    $('an_filters').querySelectorAll('[data-f]').forEach(b => b.onclick = ()=>{ annFilter = b.dataset.f; draw(); });
+    const find = id => annAdminList.find(a => a.id === id);
+    $('an_list').querySelectorAll('[data-an-edit]').forEach(b => b.onclick = ()=> annOpenEditor(find(b.dataset.anEdit)));
+    $('an_list').querySelectorAll('[data-an-pub]').forEach(b => b.onclick = ()=>{
+      const a = find(b.dataset.anPub); if(!a) return;
+      if(a.status === 'draft'){
+        const e = annTs(a.until, true);
+        if(e !== null && e <= Date.now()){ toast('Bitiş zamanı geçmiş. Düzenleyip yeni tarih seç.', 'err'); return; }
+        if((a.btnText || a.btnUrl) && (!a.btnText || !annSafeUrl(a.btnUrl))){ toast('Düğme bilgisi eksik. Düzenleyip tamamla.', 'err'); return; }
+      }
+      const toDraft = a.status !== 'draft';
+      run(annPersist(arr => { const x = arr.find(z => z.id === a.id); if(x){ x.status = toDraft ? 'draft' : 'published'; x.rev = (x.rev || 0) + 1; x.edited = new Date().toISOString(); } }, toDraft ? 'Taslağa alındı.' : 'Duyuru yayınlandı.'));
+    });
+    $('an_list').querySelectorAll('[data-an-dup]').forEach(b => b.onclick = ()=>{
+      const a = find(b.dataset.anDup); if(!a) return;
+      run(annPersist(arr => { arr.push(Object.assign({}, a, { id:uid(), title:a.title + ' (kopya)', status:'draft', rev:0, at:new Date().toISOString(), edited:'', by:settings.loginUser })); }, 'Kopya taslak olarak eklendi.'));
+    });
+    $('an_list').querySelectorAll('[data-an-del]').forEach(b => b.onclick = ()=>{
+      const a = find(b.dataset.anDel); if(!a || !confirm('“' + a.title + '” silinsin mi?')) return;
+      run(annPersist(arr => { const i = arr.findIndex(z => z.id === a.id); if(i > -1) arr.splice(i, 1); }, 'Duyuru silindi.').then(()=> annDropImage(a.image)));
+    });
+  };
+  $('an_new').onclick = ()=> annOpenEditor(null);
+  draw();
+}
+
+/* ---- Yönetici: duyuru editörü (canlı önizlemeli) ---- */
+function annOpenEditor(src){
+  const g = id => document.getElementById(id);
+  const a = src || { level:'info' };
+  let level = ANN_LVL[a.level] ? a.level : 'info', mode = a.startAt ? 'later' : 'now', target = src ? annTarget(a) : 'console';
+  const img = { src: a.image || '', big:'', small:'', pending:false };
+  const wasPub = !!src && src.status !== 'draft';
+  const F = g('annEdForm'), checked = v => v ? ' checked' : '';
+  g('annEdTitle').textContent = src ? 'Duyuruyu düzenle' : 'Yeni duyuru';
+  F.innerHTML = `
+    <div class="field"><label for="ae_title">Başlık</label><input type="text" id="ae_title" maxlength="80" placeholder="ör. Cuma gecesi planlı bakım" value="${escapeHtml(a.title || '')}"><div class="ann-count" id="ae_tc"></div></div>
+    <div class="field"><label for="ae_text">Metin <span class="ann-opt">isteğe bağlı</span></label><textarea id="ae_text" rows="4" maxlength="600" placeholder="Ne olacağını ve kullanıcının ne yapması gerektiğini yaz. Bağlantılar tıklanabilir olur.">${escapeHtml(a.text || '')}</textarea><div class="ann-count" id="ae_xc"></div></div>
+    <div class="field"><label>Tür</label><div class="ann-seg" id="ae_lv">${Object.keys(ANN_LVL).map(k => `<button type="button" class="lv-${k}${k === level ? ' on' : ''}" data-lv="${k}">${ANN_LVL[k].t}</button>`).join('')}</div></div>
+    <div class="field"><label>Nerede gösterilsin?</label><div class="ann-seg" id="ae_tg">${['console','store','both'].map(k => `<button type="button" data-tg="${k}" class="${k === target ? 'on' : ''}">${ANN_TG[k]}</button>`).join('')}</div>
+      <div class="hint" id="ae_tgh" style="font-size:11.5px;color:var(--text-faint);"></div></div>
+    <div class="ann-sec"><div class="ann-sec-h">Görsel</div>
+      <div class="ann-img-pick"><div class="ann-img-prev" id="ae_ip"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1;"><div style="display:flex;gap:8px;flex-wrap:wrap;"><label class="btn btn-sm" for="ae_file">Görsel seç</label><input type="file" class="file-hidden" id="ae_file" accept="image/*"><button type="button" class="btn btn-sm btn-ghost" id="ae_irm">Kaldır</button></div>
+          <input type="url" id="ae_iurl" placeholder="veya https:// ile görsel bağlantısı" value="${/^https?:/.test(img.src) ? escapeHtml(img.src) : ''}"></div></div>
+      <div class="hint">Yatay (16:9) görsel en iyi görünür. Seçtiğin görsel küçültülüp mağaza deposuna yüklenir.</div></div>
+    <div class="ann-sec"><div class="ann-sec-h">Düğme</div>
+      <div class="ann-two"><div class="field"><label for="ae_bt">Düğme metni</label><input type="text" id="ae_bt" maxlength="24" placeholder="ör. Ayrıntılar" value="${escapeHtml(a.btnText || '')}"></div>
+        <div class="field"><label for="ae_bu">Bağlantı</label><input type="url" id="ae_bu" placeholder="https://" value="${escapeHtml(a.btnUrl || '')}"></div></div></div>
+    <div class="ann-sec"><div class="ann-sec-h">Zamanlama</div>
+      <div class="ann-seg" id="ae_md"><button type="button" data-md="now" class="${mode === 'now' ? 'on' : ''}">Yayınlayınca hemen başlasın</button><button type="button" data-md="later" class="${mode === 'later' ? 'on' : ''}">Başlangıç zamanı seç</button></div>
+      <div class="field" id="ae_sw" style="display:${mode === 'later' ? '' : 'none'};"><label for="ae_start">Başlangıç</label><input type="datetime-local" id="ae_start" value="${annToInput(a.startAt)}"></div>
+      <div class="field"><label for="ae_until">Bitiş <span class="ann-opt">boşsa sen kaldırana kadar durur</span></label><input type="datetime-local" id="ae_until" value="${annToInput(a.until, true)}">
+        <div class="ann-chips" id="ae_uq" style="margin-top:6px;"><button type="button" data-add="1">+1 gün</button><button type="button" data-add="7">+7 gün</button><button type="button" data-add="30">+30 gün</button><button type="button" data-add="0">Süresiz</button></div></div></div>
+    <div class="ann-sec"><div class="ann-switch"><span>Geri sayım<small>Banner ve listede kalan süreyi canlı gösterir.</small></span><label class="switch"><input type="checkbox" id="ae_cdon"${checked(a.countdownTo)}><span class="slider"></span></label></div>
+      <div id="ae_cdw" style="display:${a.countdownTo ? 'flex' : 'none'};flex-direction:column;gap:10px;">
+        <div class="ann-two"><div class="field"><label for="ae_cd">Hedef zaman</label><input type="datetime-local" id="ae_cd" value="${annToInput(a.countdownTo)}"></div>
+          <div class="field"><label for="ae_cdl">Etiket</label><input type="text" id="ae_cdl" maxlength="32" placeholder="ör. Bakım başlıyor" value="${escapeHtml(a.countdownLabel || '')}"></div></div>
+        <div class="ann-chips"><button type="button" id="ae_cdu">Bitiş zamanını kullan</button><button type="button" id="ae_cds">Başlangıç zamanını kullan</button></div></div></div>
+    <div class="ann-sec"><div class="ann-sec-h">Seçenekler</div>
+      <div class="ann-switch"><span>Üstte sabit tut<small>Diğer duyuruların önünde gösterilir.</small></span><label class="switch"><input type="checkbox" id="ae_pin"${checked(a.pinned)}><span class="slider"></span></label></div>
+      <div class="ann-switch"><span>Kapatılamasın<small>Kullanıcı bandı kapatamaz, süre dolunca kalkar.</small></span><label class="switch"><input type="checkbox" id="ae_nod"${checked(a.nodismiss)}><span class="slider"></span></label></div>
+      </div>`;
+
+  const readV = ()=>({
+    title:g('ae_title').value.trim(), text:g('ae_text').value.trim(), level, image:img.src.trim(),
+    btnText:g('ae_bt').value.trim(), btnUrl:g('ae_bu').value.trim(),
+    startAt: mode === 'later' ? g('ae_start').value : '', until:g('ae_until').value,
+    countdownTo: g('ae_cdon').checked ? g('ae_cd').value : '', countdownLabel: g('ae_cdon').checked ? g('ae_cdl').value.trim() : '',
+    pinned:g('ae_pin').checked, nodismiss:g('ae_nod').checked, target, store: target !== 'console' });
+  const setIp = ()=>{ g('ae_ip').innerHTML = img.src ? `<img src="${escapeHtml(img.src)}" alt="">` : 'Görsel yok'; };
+  const whenText = v => {
+    const s = annTs(v.startAt), e = annTs(v.until, true);
+    return (s !== null && s > Date.now() ? 'Başlangıç: ' + annFmt(s) + ' (kendiliğinden yayına girer)' : 'Yayınlayınca hemen görünür')
+      + ' · ' + (e !== null ? 'Bitiş: ' + annFmt(e) : 'Bitiş yok');
+  };
+  const isScheduled = v => { const s = annTs(v.startAt); return s !== null && s > Date.now(); };
+  const drawPrev = ()=>{
+    const v = readV(), p = Object.assign({ id:'preview', at:new Date().toISOString(), status:'published' }, v);
+    g('ae_tc').textContent = v.title.length + ' / 80'; g('ae_xc').textContent = v.text.length + ' / 600';
+    const hints = { console:'Sadece konsolda görünür, VonStore’a gitmez.', store:'Sadece VonStore’da görünür, konsolda çıkmaz.', both:'Hem konsolda hem VonStore’da görünür.' };
+    g('ae_tgh').textContent = hints[target];
+    g('annEdPrev').innerHTML = (target === 'store' ? '' : `<div class="ann-prev-lab">Konsolda üst bant</div><div class="ann-prev-frame">${annBannerHtml(p, { preview:true })}</div>`)
+      + `<div class="ann-prev-lab">${target === 'console' ? 'Duyurular listesi (konsol)' : 'Duyurular sayfası kartı'}</div>${annCardHtml(p)}<div class="note">${whenText(v)}</div>`;
+    g('ae_pub').textContent = isScheduled(v) ? 'Zamanla' : (wasPub ? 'Güncelle' : 'Yayınla');
+    tickCountdowns();
+  };
+  let raf = 0; const sched = ()=>{ cancelAnimationFrame(raf); raf = requestAnimationFrame(drawPrev); };
+
+  g('annEdFoot').innerHTML = `<button class="btn btn-ghost" id="ae_cancel">Vazgeç</button><button class="btn" id="ae_draft">${wasPub ? 'Taslağa çevir' : 'Taslak olarak kaydet'}</button><button class="btn btn-primary" id="ae_pub">Yayınla</button>`;
+  g('ae_cancel').onclick = ()=> closeOverlay('annEditOverlay');
+  g('annEdPrev').innerHTML = '';
+  setIp();
+
+  g('ae_lv').querySelectorAll('[data-lv]').forEach(b => b.onclick = ()=>{ level = b.dataset.lv; g('ae_lv').querySelectorAll('[data-lv]').forEach(x => x.classList.toggle('on', x === b)); sched(); });
+  g('ae_tg').querySelectorAll('[data-tg]').forEach(b => b.onclick = ()=>{ target = b.dataset.tg; g('ae_tg').querySelectorAll('[data-tg]').forEach(x => x.classList.toggle('on', x === b)); sched(); });
+  g('ae_md').querySelectorAll('[data-md]').forEach(b => b.onclick = ()=>{
+    mode = b.dataset.md; g('ae_md').querySelectorAll('[data-md]').forEach(x => x.classList.toggle('on', x === b));
+    g('ae_sw').style.display = mode === 'later' ? '' : 'none';
+    if(mode === 'later' && !g('ae_start').value) g('ae_start').value = annIso(Date.now() + 3600e3);
+    sched();
+  });
+  g('ae_uq').querySelectorAll('[data-add]').forEach(b => b.onclick = ()=>{
+    const d = +b.dataset.add; if(!d){ g('ae_until').value = ''; sched(); return; }
+    const s = mode === 'later' ? annTs(g('ae_start').value) : null;
+    g('ae_until').value = annIso((s !== null && s > Date.now() ? s : Date.now()) + d * 864e5); sched();
+  });
+  g('ae_cdon').onchange = ()=>{
+    g('ae_cdw').style.display = g('ae_cdon').checked ? 'flex' : 'none';
+    if(g('ae_cdon').checked && !g('ae_cd').value){ const e = annTs(g('ae_start').value) || annTs(g('ae_until').value, true); g('ae_cd').value = annIso(e || Date.now() + 864e5); }
+    sched();
+  };
+  g('ae_cdu').onclick = ()=>{ if(!g('ae_until').value){ toast('Önce bitiş zamanını seç.', 'err'); return; } g('ae_cd').value = g('ae_until').value; sched(); };
+  g('ae_cds').onclick = ()=>{ if(mode !== 'later' || !g('ae_start').value){ toast('Önce başlangıç zamanını seç.', 'err'); return; } g('ae_cd').value = g('ae_start').value; sched(); };
+  g('ae_file').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+    if(f.size > 12 * 1024 * 1024){ toast('Görsel çok büyük (en fazla 12 MB).', 'err'); return; }
+    try{ img.big = await imgToDataURL(f, 1280, .82); img.small = await imgToDataURL(f, 720, .6); img.src = img.big; img.pending = true; g('ae_iurl').value = ''; setIp(); sched(); }
+    catch(err){ toast(err.message, 'err'); }
+  };
+  g('ae_iurl').addEventListener('input', ()=>{ img.src = g('ae_iurl').value.trim(); img.pending = false; img.big = img.small = ''; setIp(); sched(); });
+  g('ae_irm').onclick = ()=>{ img.src = ''; img.pending = false; img.big = img.small = ''; g('ae_iurl').value = ''; setIp(); sched(); };
+  F.addEventListener('input', sched); F.addEventListener('change', sched);
+
+  const validate = (v, status)=>{
+    if(!v.title) return 'Başlık gerekli.';
+    if(v.image && !/^(https:\/\/|data:image\/)/.test(v.image)) return 'Görsel bağlantısı https:// ile başlamalı.';
+    if(status === 'draft') return '';
+    if(v.btnText || v.btnUrl){ if(!v.btnText) return 'Düğme metni gerekli.'; if(!annSafeUrl(v.btnUrl)) return 'Düğme bağlantısı http:// veya https:// ile başlamalı.'; }
+    if(mode === 'later' && !v.startAt) return 'Başlangıç zamanını seç.';
+    const s = annTs(v.startAt), e = annTs(v.until, true);
+    if(s !== null && e !== null && e <= s) return 'Bitiş zamanı başlangıçtan sonra olmalı.';
+    if(e !== null && e <= Date.now()) return 'Bitiş zamanı geçmişte.';
+    if(g('ae_cdon').checked && !v.countdownTo) return 'Geri sayım için hedef zamanı seç.';
+    return '';
+  };
+  const save = async status => {
+    const v = readV(), err = validate(v, status);
+    if(err){ toast(err, 'err'); return; }
+    const btns = [g('ae_draft'), g('ae_pub'), g('ae_cancel')]; btns.forEach(b => b.disabled = true);
+    try{
+      const id = src ? src.id : uid(), oldImg = src && src.image; let image = v.image;
+      if(img.pending){
+        try{ image = await annUploadImage(id, img.big); }
+        catch(e){ image = img.small; toast('Görsel mağaza deposuna yüklenemedi, duyuruya gömüldü.', 'err'); }
+      }
+      const rec = Object.assign({}, v, { image, status });
+      const msg = status === 'draft' ? 'Taslak kaydedildi.' : isScheduled(v) ? 'Duyuru zamanlandı.' : wasPub ? 'Duyuru güncellendi.' : 'Duyuru yayınlandı.';
+      await annPersist(arr => {
+        const x = src && arr.find(z => z.id === id);
+        if(x) Object.assign(x, rec, { edited:new Date().toISOString(), rev:(x.rev || 0) + 1 });
+        else arr.push(Object.assign({ id, at:new Date().toISOString(), by:settings.loginUser, rev:0 }, rec));
+      }, msg);
+      if(oldImg && oldImg !== image) annDropImage(oldImg);
+      closeOverlay('annEditOverlay');
+    }catch(e){ toast('Hata: ' + e.message, 'err'); btns.forEach(b => b.disabled = false); }
+  };
+  g('ae_draft').onclick = ()=> save('draft');
+  g('ae_pub').onclick = ()=> save('published');
+  drawPrev();
+  openOverlay('annEditOverlay');
+  setTimeout(()=> g('ae_title').focus(), 200);
+}
 
 if(settings.token && settings.username && !settings.loginUser){
   // Yetki sistemi öncesi açılmış eski oturum: izin bilgisi yok, tekrar giriş şart
