@@ -1846,7 +1846,7 @@ function logActivity(type, appName, detail){
 const ACT_LABEL = {
   create:'oluşturuldu', publish:'yayınlandı', unpublish:'yayından kaldırıldı', update:'güncellendi',
   rollback:'geri alındı', rename:'yeniden adlandırıldı', archive:'arşivlendi', unarchive:'arşivden çıkarıldı',
-  delete:'silindi', domain:'domain güncellendi', analytics:'analitik güncellendi', track:'yayın kanalı değişti'
+  delete:'silindi', cleanup:'eski sürümler temizlendi', domain:'domain güncellendi', analytics:'analitik güncellendi', track:'yayın kanalı değişti'
 };
 const ACT_ICON = {
   create:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
@@ -3906,6 +3906,17 @@ function renderReleases(){
       <div class="page-title">Sürümler</div>
       <div class="page-desc">Tüm uygulamalardaki sürüm geçmişi, en yeniden en eskiye.</div>
     </div></div>
+    <div class="section-card" id="cleanCard">
+      <h3>Eski sürümleri temizle</h3>
+      <div class="sub">Her uygulamanın <b>son sürümü her zaman korunur</b>. Seçtiğin eski sürüm kayıtları listeden kaldırılır.</div>
+      <div class="field-row" style="gap:10px;flex-wrap:wrap;margin:12px 0;">
+        <select id="cl_app" style="flex:1;min-width:180px;"><option value="">Tüm uygulamalar</option>${apps.filter(a=>canEditApp(a.id)&&(a.versionHistory||[]).length>1).map(a=>`<option value="${a.id}">${escapeHtml(a.name)} (${a.versionHistory.length} sürüm)</option>`).join('')}</select>
+        <select id="cl_days" style="flex:1;min-width:180px;"><option value="0">Son sürüm hariç hepsi</option><option value="7">7 günden eski olanlar</option><option value="14">14 günden eski olanlar</option><option value="30" selected>30 günden eski olanlar</option><option value="60">60 günden eski olanlar</option><option value="90">90 günden eski olanlar</option></select>
+        <button class="btn btn-danger" id="cl_btn">Temizle</button>
+      </div>
+      <div class="meta-text" id="cl_info"></div>
+      <div class="meta-text" style="margin-top:6px;opacity:.75;">Not: Kaldırılan sürümlere Console'dan artık "Geri Al / İndir" yapılamaz. GitHub'daki commit geçmişi silinmez; temizlik sürüm listesini ve manifest dosyasını küçültür.</div>
+    </div>
     <div class="section-card">
       ${rows.length===0 ? `<div class="empty-mini">Henüz yayınlanmış bir sürüm yok.</div>` :
         rows.slice(0,60).map(r => `
@@ -3925,6 +3936,45 @@ function renderReleases(){
     </div>
   `;
   el.querySelectorAll('.rel-row[data-id]').forEach(row => row.addEventListener('click', ()=> openDetail(row.dataset.id)));
+  wireCleanup(el);
+}
+/* ---- eski sürüm temizliği ---- */
+function cleanTargets(appId){ return apps.filter(a => (!appId || a.id === appId) && canEditApp(a.id)); }
+function cleanPick(app, days){
+  const h = app.versionHistory || [];
+  if(h.length < 2) return [];
+  const cut = Date.now() - days*864e5;
+  return h.slice(0, -1).filter(v => days > 0 ? new Date(v.date).getTime() < cut : true);
+}
+function wireCleanup(el){
+  const sa = el.querySelector('#cl_app'), sd = el.querySelector('#cl_days'), info = el.querySelector('#cl_info'), btn = el.querySelector('#cl_btn');
+  if(!sa) return;
+  const calc = () => {
+    const d = +sd.value; let n = 0, na = 0;
+    cleanTargets(sa.value).forEach(a => { const k = cleanPick(a, d).length; if(k){ n += k; na++; } });
+    info.textContent = n ? `${n} eski sürüm kaldırılacak (${na} uygulama). Son sürümler korunur.` : 'Kaldırılacak eski sürüm yok.';
+    btn.disabled = !n; return n;
+  };
+  sa.onchange = sd.onchange = calc; calc();
+  btn.onclick = async () => {
+    const d = +sd.value, n = calc(); if(!n) return;
+    const what = sa.value ? `"${(apps.find(a=>a.id===sa.value)||{}).name}"` : 'tüm uygulamalardaki';
+    if(!confirm(`${what} ${d ? d+' günden eski ' : ''}${n} eski sürüm kaydı kaldırılsın mı? Son sürümler korunur. Bu işlem geri alınamaz.`)) return;
+    btn.disabled = true;
+    try{
+      const ids = new Set(cleanTargets(sa.value).map(a => a.id));
+      const list = await loadManifest(); let removed = 0;
+      list.forEach(a => {
+        if(!ids.has(a.id)) return;
+        const rm = new Set(cleanPick(a, d)); if(!rm.size) return;
+        removed += rm.size; a.versionHistory = a.versionHistory.filter(v => !rm.has(v));
+      });
+      await saveManifest(list);
+      logActivity('cleanup', sa.value ? (list.find(a=>a.id===sa.value)||{}).name : 'Tüm uygulamalar', removed + ' eski sürüm kaldırıldı');
+      toast(removed + ' eski sürüm kaldırıldı.');
+      renderReleases();
+    }catch(e){ toast('Hata: ' + e.message, 'err'); btn.disabled = false; }
+  };
 }
 
 /* ============================= ACTIVITY PAGE ============================= */
